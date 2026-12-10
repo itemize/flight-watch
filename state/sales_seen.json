@@ -5,6 +5,12 @@
   "notified": false,
   "title": "진에어, 2006~2008년생 대상 항공권 할인 쿠폰팩 제공"
  },
+ "CBMi3gJBVV95cUxON1JDd1g4M2FPNUdVUV9sNWhZcDBGUTBwSDQyYVg1X2RMN1pLMHVfWHZkZ0k0b0RnVDNfLTNNQ041R3NUcGRSM2NCM3hJMVZZSGNjbmRPRWxucnQ4ZExSUnBlWjVJZ0hXTU9HOTJrVE5ZOXY5U3YxUm1DQlEyUVQ3R2gzdG9YX1UzQ1pFZ2kzcGhmX2U5ZXczSGExZGZacE04aEtBWnhSRGZHWnRBY29GOFphanRKWkItTFU4X2RaRnE0ZEdKaWxtUmNDSGo3TE1uVTdQd1B0UURyMDF4aEwwbTk3VUdwaTBaYlBScTZDQnRQeXlWTDYxUEZBUkN2cnBzTkJhTmlGVHR0X281RUpmMUl6OGZpWG9nWGNONU5iOE5XSGhSdV9rczByUlNtak1RYWoxTHUwUlMxZV9jY1ZPNkNKOTJsZmpNRGJfWmRvaUVvbTFOdWV2dVhvQzd0QQ": {
+  "airline": "에어프레미아",
+  "date": "2026-12-10",
+  "notified": false,
+  "title": "에어프레미아, 한국행 항공권 할인"
+ },
  "CBMiQkFVX3lxTE1JUXNieXQ5dEd4NGhTa3k5TUFSWWllTDJrZFFSN3ctcnpKUWRxX0FWamxRNi12S3I5eXR2Z1pDRS1zdw": {
   "airline": "대한항공",
   "date": "2026-11-26",
@@ -101,12 +107,6 @@
   "notified": false,
   "title": "트리니티항공, 연말연초 해외여행객 대상 '항공권 할인' 나서"
  },
- "CBMiVkFVX3lxTE1xNktyNEZZdjJyOUxscmQ3a1BabXhfOXFKYTQ1OERBR0ktc240VEloMEhma2xqQ2tJSmgzTUJfY3VyeE84X2lLMGZvd0V3NjlsZVFlM2dR": {
-  "airline": "트리니티",
-  "date": "2026-11-18",
-  "notified": false,
-  "title": "한국 오는 외국인 항공권 최대 9% 할인…트리니티항공, 페이팔과 제휴"
- },
  "CBMiVkFVX3lxTE5sZ2I0OFk5ZHAxZ3dodWg4OFc1aVpjVEYzWjB1WjM3MTh0d0x2b2pxZC1PR2I5Z1AtU2dqcXYtUWVhMk5ONDA1cjFxaUxQMXdkTDN4QWdn": {
   "airline": "에어프레미아",
   "date": "2026-12-08",
@@ -118,18 +118,6 @@
   "date": "2026-12-06",
   "notified": false,
   "title": "에어프레미아, ‘크리스마스 맞이 미주발 한국행 항공권 할인’"
- },
- "CBMiVkFVX3lxTE9yeS0zY0JKRVlneksxaDRBeVgtR25FZ290WWR2ZG11TE9MYkdyLTJiT0l0bDZxVkZIemJHc29Yd2JBaHQyY0ZvWUJDUnVsN3dzT3dWQTVn": {
-  "airline": "제주항공",
-  "date": "2026-11-18",
-  "notified": false,
-  "title": "수험생·동반 1명 항공권 20% 할인…제주항공, 내년 2월까지 혜택"
- },
- "CBMiW0FVX3lxTE1ZdkJEaUUxR2taWGdOWFlwR2UzdXVUTkJ0S0dQUndWQmJTdUswTG9TZUlrUlMyZ3FjUTB2STluc2hCQ29fVkpzQldWbXUxam5RVnc0MXNmTFRBU3M": {
-  "airline": "트리니티",
-  "date": "2026-11-18",
-  "notified": false,
-  "title": "트리니티항공, 페이팔 손잡고 해외 고객 항공권 할인"
  },
  "CBMiW0FVX3lxTE5MYzl4OFR3RUVGY3owOFp3eFRRMmF4amszRkROWnVfMlZFSGJQSjJTTHVMTFYtMjdvQXhHd1BqeUt5SUZuTjB3WVFGXy05UU9JMEN5NTRpeFhfYjg": {
   "airline": "파라타항공",
@@ -166,12 +154,6 @@
   "date": "2026-11-24",
   "notified": false,
   "title": "트리니티항공, 인천-나고야 신규 취항 기념 항공권 할인"
- },
- "CBMiWkFVX3lxTE9LdlppSzBBZ2E4MXhWMW94TEVOSGpaZTl1ZFRwX3ZXcUN5LVE4eEFLSVVMVWdjREFad0lGandzY0p1U2pKTlFWMU1aQ2lkTGFDTlZwc3VrNThUdw": {
-  "airline": "제주항공",
-  "date": "2026-11-18",
-  "notified": false,
-  "title": "제주항공, 수능 수험생 대상 국내선 항공권 20% 할인"
  },
  "CBMiWkFVX3lxTE9adE8yZ2lvN2VDR2U2WTVxQ0luUWRnZFBPRExiVEpaTXB0VkJLQ1FkRmdxZldPTUhZWGE0a2JRXzlqTGh4TVhyMVlOX0ZJTGJsS3MzeXRYZ3BMdw": {
   "airline": "파라타항공",
@@ -251,6 +233,12 @@
   "notified": false,
   "title": "트리니티항공, 12월 결제 프로모션…국제선 항공권 최대 8만원 할인"
  },
+ "CBMiXkFVX3lxTFBmRW14cFRCSzVVS1V6ODQzZzVIMV9TVUpSR0RKTk9rNGk2dXRTRG1hTm1KbVMxWXc2N0M2akNiU09GNi1SRUpMUVM5YTVjR2NjdXB5dGQweFdpOEdySUE": {
+  "airline": "에어서울",
+  "date": "2026-12-10",
+  "notified": false,
+  "title": "일본행 8만원대에 수하물까지 무료…에어서울 연말 특가"
+ },
  "CBMiY0FVX3lxTE1ZVDdkWE5xQU1JTWNxQlgzWDUyNjNIY2pOT1Jva0IzMkh2RUdnTTViQ1hGcUpYTWZtUkREM0Z4SFZDSUUzdnctamNXdFg3cVdwLUl6TDFlZnJWcnUtZFlPLS0zWQ": {
   "airline": "트리니티",
   "date": "2026-11-19",
@@ -323,23 +311,11 @@
   "notified": false,
   "title": "파라타항공, LA노선 예매 시작…24일부터 특가 프로모션"
  },
- "CBMiYkFVX3lxTFBvcmRIOU1XVDg3LUh6amp0SmJZWFZVSVB4VUFxZGlhbkdrQTZZR2piV1hFNlNyZWZMRVlVYWhSNDBQS3dqbTRzMEdpQ0lHdHh4Yzh3Q0NyVjRmZ29MVThmbXB3": {
-  "airline": "트리니티",
-  "date": "2026-11-18",
-  "notified": false,
-  "title": "트리니티항공, 페이팔 결제 시 항공권 최대 9% 할인"
- },
  "CBMiZ0FVX3lxTE4tZF9Ta0xMOU1fenp6c2xESFFUWTRvWWFORTF5c0NvcFR2Nl9QTkRQdGx6dVQyWEN1VkJGb0tDV0lTaDFtZi1EcTRZam5NTFcwVDVnTm8xMXVVeFBZQWtjNFlJZmFrWmPSAWtBVV95cUxOVUc0b004TzZSWmZqOEVfRjRZRnpSVmxYRERjTWE2TUMxOWJseGR3OU85Wk5aQjZIWlJfVDZlMWRwYTdWb1lmVk9WQzNqUXp4di0yLXF4YWZ5aWhuRTI4X1NZaUpFR25kVDdBOA": {
   "airline": "트리니티",
   "date": "2026-11-21",
   "notified": false,
   "title": "트리니티항공, 국제선 최대 25% 할인 & 네이버페이 혜택으로 여행 물가 내린다"
- },
- "CBMiZ0FVX3lxTE9GdlI1MjlQd1hSZ0Nta0wydkt0WVZyZGhRWWVqbk5Telk5eFRyTlZrNENpaEpreHdKVS1XSmhkVC1uTmpLVDBYZVhRUHE1UG93T01xTU50NEZiYXVQa1JjeV9jVWU2dVE": {
-  "airline": "트리니티",
-  "date": "2026-11-18",
-  "notified": false,
-  "title": "트리니티항공, 페이팔 손잡고 해외 고객 유치...\"항공권 할인 제공\""
  },
  "CBMiZ0FVX3lxTE9SajhSYUktbkJpNS1WWUE2WUkyUzR1Y2pvYjlHNFVqUGM3TlEtX0dZLUxJOFB1bENBN0Fqc09yUG52XzRzelRwdnNFenZEcDhYc3ZwZWpMclIwOTdTOUlDXzBEdGhRd1k": {
   "airline": "트리니티",
@@ -358,12 +334,6 @@
   "date": "2026-12-02",
   "notified": false,
   "title": "진에어, 연말 국내선 10개 노선 특가…제주행 2만원대부터"
- },
- "CBMiZEFVX3lxTE0tRUk5ZUdfSFQzc1NaWnlpenZleklqcFItOVJ2ZGhuVlpRUnl5UC1EOHVpY2FISTJVV2JMOHFrNEwwSkpEQzYyeXNtVVFBWlZCX3lOeVBiT0x6UzhfSnhkejlsTmw": {
-  "airline": "트리니티",
-  "date": "2026-11-18",
-  "notified": false,
-  "title": "트리니티항공, 페이팔과 제휴…해외 고객 항공권 최대 9% 할인"
  },
  "CBMiZEFVX3lxTE1YSmEwOWlyRXZyQ3FmSTYwOGJMTVd6OVBXczZKU3phMWc4UGtYVk90bWJKRWc5WHJ3c29aTEV5azdRNm52dzRqYmZDTF96N0Vmd2VGdXpObG1jVXBvLU9tMWtwQXk": {
   "airline": "에어서울",
@@ -419,12 +389,6 @@
   "notified": false,
   "title": "에어프레미아, 크리스마스 맞아 미주·아시아 전 노선 프로모션"
  },
- "CBMiZEFVX3lxTE9ZTW1JWmJlZm91VkU5Z0NERDhKRHV6VVJzNnpXTWRQbUFMSGNMQWhMSVZWOFl5WkN3Z0JZX1pWR1htVTUzbzdLRW1fWnZnVGVxcktZOHVqTTVoX2cwUHBaMGU3eVY": {
-  "airline": "트리니티",
-  "date": "2026-11-18",
-  "notified": false,
-  "title": "트리니티항공, 간편결제 '페이팔'과 맞손…방한객 항공권 할인"
- },
  "CBMiZEFVX3lxTFBMNVY4bDg2VHNRdFl3cl94TGZMcGZmRDRaS3o0Z2k5MWZJd0RpZXg4Q3JSS09WVmR3MFNUNGpNUEJSQzRBLV8zZGVuNjlPMjZpTDVaNkpqdVJsVTFXUGM1MWFYMk4": {
   "airline": "트리니티",
   "date": "2026-11-27",
@@ -436,12 +400,6 @@
   "date": "2026-12-02",
   "notified": false,
   "title": "진에어, 제주행 항공권 2만원대 특가…국제선 부가서비스도 할인"
- },
- "CBMiZkFVX3lxTE1pdFVMdDRFQVpVZHZad0Rob1Q5SVZvS2pBdkhWaXpPaEMya1BXRkwwSzR2UkhvcXBQekdVR2dxSzczYzdJS0ZrNGFMZ2RBeWh5N2JNajFwbmdROEEzTW9wdGFILTNldw": {
-  "airline": "제주항공",
-  "date": "2026-11-18",
-  "notified": false,
-  "title": "제주항공, 일본 노선 역대 최대 여객→대입 수험생·동반자 국내선 20% 할인 실시"
  },
  "CBMiZkFVX3lxTE5xM0ZQU2JfVDY3VG9GMlo0TmFDbG1XaUtUNl9UZ0FSUTNzTms4bUlNRnJvZzVtTm84YWF6OHhEbDJzM1lmR2ptYkhPTnJDYzlqckZFZUV6NDUwNkl1dkdPZzZYSEVudw": {
   "airline": "진에어",
@@ -959,12 +917,6 @@
   "notified": false,
   "title": "트리니티항공, 겨울철 해외여행 프로모션...국제선 항공권 최대 25% 할인"
  },
- "CBMickFVX3lxTE1mallDSFNGaFl5Qmd5VzNucnRjRVVMT2VnQUI1OWl5RUZjZkR0OUVDQzRvTUtzOEplbEpUZUc2XzMwcS1neXp0Um1Yb1FpaTBwR01VZENlOUVDRTBmbVZGNjhtVW56c3NJR3I5cU16N1hNQQ": {
-  "airline": "트리니티",
-  "date": "2026-11-18",
-  "notified": false,
-  "title": "트리니티항공, 페이팔 결제 시 항공권 최대 9% 할인...해외 고객 공략"
- },
  "CBMickFVX3lxTE1uNzFtemNjWnh1bWZ5eGFwRC1EZ2ZiQW9jM05hMkpYM3YwUGdXN0RIZUQybnhJSWVJMUVUTmwyaGpMUWRUWXJENl9TV2pHTU1kb2toODQzTmJ3VGc3VVBmbEZMZUV4cXJuRmtXOGwya0ZRZw": {
   "airline": "트리니티",
   "date": "2026-11-21",
@@ -1114,6 +1066,12 @@
   "date": "2026-11-21",
   "notified": false,
   "title": "트리니티항공, 페이팔 결제 항공권 최대 9% 할인… 해외 7개 지역 대상"
+ },
+ "CBMiiAFBVV95cUxNbXR6QTNjNnNBc2xhdjMzUlpVOTFKdVJWdjVocFRRWDZDcFRsZ1c2VDJfNkJISGt6UW55VUFkU1BjZUhaYmlreUlYbGF5Rld3Q0FvbTdYQkdZdkE4dVhhU1Y0aHZyMnpEYlR0bGphU3hKSWdSWnU5NlpwcUV3QTAtX183T0tELXlB": {
+  "airline": "에어서울",
+  "date": "2026-12-10",
+  "notified": false,
+  "title": "에어서울, 다카마쓰 편도 8만9200원부터…특가에도 수하물 15kg 무료"
  },
  "CBMijAFBVV95cUxOS1h5Y1VfMzJZT2VNdEtyVFY0RTFvWDNJdmo3MjJoMDBvcGRQZjhmYXRvNVQxOUREckxyQUdqaXNfenJDLVoyS2tnZTY3YWZybURCMlhsUnk2amp1UjBiQ190bFh5ZUFVN1VENUtESlB5cnppdFo5cTdIZHpHcVdWQmlYcFpKaXFNdS1zVw": {
   "airline": "트리니티",
