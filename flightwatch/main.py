@@ -70,9 +70,16 @@ def main() -> int:
     pool = ThreadPoolExecutor(max_workers=int(cfg.get("workers", 3)))
     stats = {"ok": 0, "fail": 0}
     errors: list[str] = []
+    # 이 시간이 지나면 남은 조회를 건너뜀 (Actions 제한 시간 전에 기록을 저장하도록)
+    deadline = time.time() + float(cfg.get("time_budget_min", 30)) * 60
+
+    def search(*a):
+        if time.time() > deadline:
+            raise TimeoutError("검색 시간 초과로 건너뜀")
+        return search_one_way(*a, delay=delay)
 
     def run(jobs: dict) -> dict:
-        futures = {k: pool.submit(search_one_way, *k[:3], pax, k[3], delay=delay) for k in jobs}
+        futures = {k: pool.submit(search, *k[:3], pax, k[3]) for k in jobs}
         out = {}
         for k, f in futures.items():
             try:

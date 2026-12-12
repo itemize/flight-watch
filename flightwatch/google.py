@@ -9,8 +9,12 @@ import random
 import time
 from dataclasses import dataclass
 
-from fast_flights import FlightQuery, Passengers, create_query, fetch_flights_html
+from fast_flights import FlightQuery, Passengers, create_query
+from primp import Client
 from selectolax.lexbor import LexborHTMLParser
+
+URL = "https://www.google.com/travel/flights"
+TIMEOUT_SEC = 30  # 라이브러리 기본값은 무제한이라 응답이 없으면 실행 전체가 멈춤
 
 
 @dataclass(frozen=True)
@@ -104,6 +108,13 @@ def parse_html(html: str) -> list[Leg]:
     return sorted(best.values(), key=lambda l: l.price)
 
 
+def fetch_html(q) -> str:
+    """fast_flights.fetch_flights_html과 같은 요청, 시간 제한만 추가."""
+    client = Client(impersonate="chrome_145", impersonate_os="macos", referer=True,
+                    cookie_store=True, timeout=TIMEOUT_SEC)
+    return client.get(URL, params=q.params()).text
+
+
 def search_one_way(origin: str, dest: str, date: str, passengers: dict,
                    min_depart_hour: int | None = None, retries: int = 3,
                    delay: float = 1.0) -> list[Leg]:
@@ -112,7 +123,7 @@ def search_one_way(origin: str, dest: str, date: str, passengers: dict,
     for attempt in range(retries):
         try:
             time.sleep(delay * random.uniform(0.5, 1.5))
-            return parse_html(fetch_flights_html(q))
+            return parse_html(fetch_html(q))
         except Exception as e:  # 네트워크 오류, 차단, 파싱 오류
             last = e
             time.sleep(2 ** attempt * 2)
