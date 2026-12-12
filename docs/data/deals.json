@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T16:25+09:00",
+ "updated": "2026-12-12T16:53+09:00",
  "budget": 1000000,
  "passengers": {
   "adults": 2,
@@ -8,37 +8,6 @@
  "end_date": "2027-03-01",
  "partial": true,
  "deals": [
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "TAK",
-   "city": "다카마쓰",
-   "japan": true,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-01-02",
-   "ret": "2027-01-04",
-   "total": 964525,
-   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDEtMDIoAGoFEgNJQ05yBRIDVEFLGhwSCjIwMjctMDEtMDQoAGoFEgNUQUtyBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
-   "new": false,
-   "out": {
-    "date": "2027-01-02",
-    "dep": "08:45",
-    "arr": "10:30",
-    "duration": 105,
-    "airline": "에어서울",
-    "flight_no": "RS297",
-    "price": 579600
-   },
-   "back": {
-    "date": "2027-01-04",
-    "dep": "11:40",
-    "arr": "13:20",
-    "duration": 100,
-    "airline": "에어서울",
-    "flight_no": "RS298",
-    "price": 384925
-   }
-  },
   {
    "origin": "ICN",
    "origin_name": "인천",
@@ -76,99 +45,6 @@
    "dest": "TAO",
    "city": "칭다오",
    "japan": false,
-   "trip": "1박2일(토~일)",
-   "depart": "2027-01-09",
-   "ret": "2027-01-10",
-   "total": 836620,
-   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDEtMDkoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDEtMTAoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
-   "new": false,
-   "out": {
-    "date": "2027-01-09",
-    "dep": "20:00",
-    "arr": "20:50",
-    "duration": 110,
-    "airline": "제주항공",
-    "flight_no": "7C8403",
-    "price": 425400
-   },
-   "back": {
-    "date": "2027-01-10",
-    "dep": "09:50",
-    "arr": "12:20",
-    "duration": 90,
-    "airline": "제주항공",
-    "flight_no": "7C8402",
-    "price": 411220
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
-   "trip": "1박2일(토~일)",
-   "depart": "2027-01-16",
-   "ret": "2027-01-17",
-   "total": 866217,
-   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDEtMTYoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDEtMTcoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
-   "new": false,
-   "out": {
-    "date": "2027-01-16",
-    "dep": "20:00",
-    "arr": "20:50",
-    "duration": 110,
-    "airline": "제주항공",
-    "flight_no": "7C8403",
-    "price": 395400
-   },
-   "back": {
-    "date": "2027-01-17",
-    "dep": "21:50",
-    "arr": "00:20",
-    "duration": 90,
-    "airline": "제주항공",
-    "flight_no": "7C8404",
-    "price": 470817
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-01-16",
-   "ret": "2027-01-18",
-   "total": 866217,
-   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDEtMTYoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDEtMTgoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
-   "new": false,
-   "out": {
-    "date": "2027-01-16",
-    "dep": "20:00",
-    "arr": "20:50",
-    "duration": 110,
-    "airline": "제주항공",
-    "flight_no": "7C8403",
-    "price": 395400
-   },
-   "back": {
-    "date": "2027-01-18",
-    "dep": "09:50",
-    "arr": "12:20",
-    "duration": 90,
-    "airline": "제주항공",
-    "flight_no": "7C8402",
-    "price": 470817
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
    "trip": "2박3일(토~월)",
    "depart": "2027-01-09",
    "ret": "2027-01-11",
@@ -192,37 +68,6 @@
     "airline": "제주항공",
     "flight_no": "7C8402",
     "price": 441019
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
-   "trip": "2박3일(금~일)",
-   "depart": "2027-01-08",
-   "ret": "2027-01-10",
-   "total": 878620,
-   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDEtMDgoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDEtMTAoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
-   "new": false,
-   "out": {
-    "date": "2027-01-08",
-    "dep": "08:10",
-    "arr": "08:50",
-    "duration": 100,
-    "airline": "제주항공",
-    "flight_no": "7C8401",
-    "price": 467400
-   },
-   "back": {
-    "date": "2027-01-10",
-    "dep": "09:50",
-    "arr": "12:20",
-    "duration": 90,
-    "airline": "제주항공",
-    "flight_no": "7C8402",
-    "price": 411220
    }
   },
   {
@@ -352,37 +197,6 @@
   {
    "origin": "ICN",
    "origin_name": "인천",
-   "dest": "TPE",
-   "city": "타이베이",
-   "japan": false,
-   "trip": "2박3일(금~일)",
-   "depart": "2027-02-12",
-   "ret": "2027-02-14",
-   "total": 947471,
-   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTIoAGoFEgNJQ05yBRIDVFBFGhwSCjIwMjctMDItMTQoAGoFEgNUUEVyBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
-   "new": true,
-   "out": {
-    "date": "2027-02-12",
-    "dep": "00:30",
-    "arr": "02:15",
-    "duration": 165,
-    "airline": "타이거항공 타이완",
-    "flight_no": "IT603",
-    "price": 574500
-   },
-   "back": {
-    "date": "2027-02-14",
-    "dep": "20:00",
-    "arr": "23:30",
-    "duration": 150,
-    "airline": "타이거항공 타이완",
-    "flight_no": "IT602",
-    "price": 372971
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
    "dest": "TAO",
    "city": "칭다오",
    "japan": false,
@@ -440,37 +254,6 @@
     "airline": "제주항공",
     "flight_no": "7C8402",
     "price": 333744
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-02-20",
-   "ret": "2027-02-22",
-   "total": 956016,
-   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMjAoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDItMjIoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
-   "new": true,
-   "out": {
-    "date": "2027-02-20",
-    "dep": "20:00",
-    "arr": "20:50",
-    "duration": 110,
-    "airline": "제주항공",
-    "flight_no": "7C8403",
-    "price": 455400
-   },
-   "back": {
-    "date": "2027-02-22",
-    "dep": "09:50",
-    "arr": "12:20",
-    "duration": 90,
-    "airline": "제주항공",
-    "flight_no": "7C8402",
-    "price": 500616
    }
   },
   {
