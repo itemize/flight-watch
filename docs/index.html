@@ -65,7 +65,17 @@ button { font-family: inherit; }
 }
 .tab[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--text-primary); }
 .tab .count { color: var(--accent); margin-left: 4px; }
-.filters { display: flex; gap: 8px; overflow-x: auto; padding: 12px 20px; scrollbar-width: none; }
+/* 넓은 화면은 여러 줄로, 좁은 화면은 가로 스크롤 + 오른쪽 끝 흐림으로 더 있음을 표시 */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px; }
+@media (max-width: 559px) {
+  .filters {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+            mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+  .filters.at-end { -webkit-mask-image: none; mask-image: none; }
+  .filters::after { content: ""; flex: none; width: 12px; }
+}
 .filters::-webkit-scrollbar { display: none; }
 .chip {
   flex: none; appearance: none; cursor: pointer; height: 34px; padding: 0 14px; border-radius: 999px;
@@ -217,9 +227,10 @@ function renderFilters() {
   f.append(chip("전체 출발", state.origin === "all", set("origin", "all")));
   origins.forEach(([code, name]) => f.append(chip(`${name} 출발`, state.origin === code, set("origin", code))));
   f.append(divider());
-  const trips = [...new Set(DEALS.deals.map(d => d.trip))];
+  const trips = [...new Set(DEALS.deals.map(d => d.trip))].sort();
   f.append(chip("모든 일정", state.trip === "all", set("trip", "all")));
   trips.forEach(t => f.append(chip(t, state.trip === t, set("trip", t))));
+  markEnd();
 }
 
 function dealCard(d) {
@@ -329,6 +340,11 @@ document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
   history.replaceState(null, "", "#" + t.dataset.tab);
   window.scrollTo(0, 0);
 });
+
+const filtersEl = document.getElementById("filters");
+const markEnd = () => filtersEl.classList.toggle("at-end", filtersEl.scrollLeft + filtersEl.clientWidth >= filtersEl.scrollWidth - 4);
+filtersEl.addEventListener("scroll", markEnd, { passive: true });
+addEventListener("resize", markEnd);
 
 const header = document.getElementById("header");
 addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 56), { passive: true });
