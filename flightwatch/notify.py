@@ -1,6 +1,7 @@
 """텔레그램 알림."""
 
 import html
+from datetime import date
 
 import requests
 
@@ -25,6 +26,19 @@ def format_deal(d: Deal, city: str, origin_name: str, url: str, prev_total: int 
         f"🛬 {_d(d.trip.ret)} {d.back.dep_time}→{d.back.arr_time} {html.escape(d.back.airline)} {d.back.flight_no}"
         f" · {d.back.price:,}원\n"
         f'<a href="{html.escape(url)}">Google 항공편에서 보기</a>'
+    )
+
+
+def format_listed(d: dict) -> str:
+    """웹페이지 데이터(docs/data/deals.json)의 항공권 하나를 목록용으로 짧게."""
+    day = lambda s: _d(date.fromisoformat(s))
+    flag = "🇯🇵 " if d["japan"] else ""
+    o, b = d["out"], d["back"]
+    return (
+        f"{flag}<b>{html.escape(d['origin_name'])} → {html.escape(d['city'])}</b> · {html.escape(d['trip'])}\n"
+        f"{day(d['depart'])}~{day(d['ret'])} · <b>{d['total']:,}원</b>\n"
+        f"{html.escape(o['airline'])} {o['flight_no']} {o['dep']} / {b['flight_no']} {b['dep']} · "
+        f'<a href="{html.escape(d["url"])}">보기</a>'
     )
 
 

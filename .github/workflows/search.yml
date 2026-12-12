@@ -8,10 +8,11 @@ on:
       budget:
         description: "예산 덮어쓰기 (테스트용, 비우면 config 값)"
         required: false
-      sales_list:
-        description: "항공권 검색 없이 최근 21일 특가 소식 전체 목록만 텔레그램으로 받기"
-        type: boolean
-        default: false
+      send_list:
+        description: "검색 없이 목록만 텔레그램으로 받기 (항공권 = 마지막 검색의 예산 안 항공권 전체, 특가 소식 = 최근 21일 기사)"
+        type: choice
+        default: "검색 실행"
+        options: ["검색 실행", "항공권 목록", "특가 소식 목록", "둘 다"]
 
 permissions:
   contents: write
@@ -39,15 +40,18 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: 특가 소식 전체 목록 보내기
-        if: inputs.sales_list
+      - name: 목록 보내기
+        if: inputs.send_list && inputs.send_list != '검색 실행'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python -m flightwatch.sales --list --send
+          LIST: ${{ inputs.send_list }}
+        run: |
+          if [ "$LIST" != "특가 소식 목록" ]; then python -m flightwatch.main --list --send; fi
+          if [ "$LIST" != "항공권 목록" ]; then python -m flightwatch.sales --list --send; fi
 
       - name: 항공사 특가 소식
-        if: ${{ !inputs.sales_list }}
+        if: ${{ !inputs.send_list || inputs.send_list == '검색 실행' }}
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -55,7 +59,7 @@ jobs:
         run: python -m flightwatch.sales
 
       - name: 항공권 검색
-        if: ${{ !inputs.sales_list }}
+        if: ${{ !inputs.send_list || inputs.send_list == '검색 실행' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

@@ -23,8 +23,15 @@
 
 ### 특가 소식 전체 목록 보기
 - **웹페이지:** 아래 [웹페이지](#웹페이지) 의 '특가 소식' 탭
-- **텔레그램으로 받기:** Actions 탭 → **항공권 검색** → Run workflow → `sales_list` 체크 → Run (항공권 검색은 하지 않음)
+- **텔레그램으로 받기:** 아래 [목록을 텔레그램으로 받기](#목록을-텔레그램으로-받기) 참고
 - **PC에서:** `python -m flightwatch.sales --list` (`--send`를 붙이면 텔레그램으로)
+
+## 목록을 텔레그램으로 받기
+Actions 탭 → **항공권 검색** → Run workflow → `send_list`에서 고르고 Run (검색은 하지 않아 1분 안에 옵니다)
+- **항공권 목록:** 마지막 검색에서 예산 안에 든 항공권 전체 (알림 보낸 것 포함, 날짜순)
+- **특가 소식 목록:** 최근 21일 항공사 특가 기사
+- **둘 다**
+- PC에서는 `python -m flightwatch.main --list`, `python -m flightwatch.sales --list` (`--send`를 붙이면 텔레그램으로)
 
 ## 웹페이지
 **https://itemize.github.io/flight-watch/** — 실행할 때마다 갱신

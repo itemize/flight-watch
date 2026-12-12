@@ -103,3 +103,12 @@ def test_merge_deals_keeps_unsearched():
     merged = merge_deals(prev, now, searched, "2026-12-12", "2027-03-01", 100)
     # KIX는 새 결과, NRT(검색 안 함)는 유지·new 해제, 지난 FUK·기간 밖 CTS·예산 넘는 OIT는 제외
     assert [(d["dest"], d["total"], d["new"]) for d in merged] == [("KIX", 9, True), ("NRT", 2, False)]
+
+
+def test_format_listed():
+    from flightwatch.notify import format_listed
+    l = lambda no, dep: {"airline": "제주항공", "flight_no": no, "dep": dep}
+    d = {"origin_name": "인천", "city": "오사카", "japan": True, "trip": "1박2일(토~일)", "depart": "2026-12-19",
+         "ret": "2026-12-20", "total": 812345, "url": "https://x?a=1&b=2", "out": l("7C1", "09:05"), "back": l("7C2", "20:10")}
+    assert format_listed(d) == ("🇯🇵 <b>인천 → 오사카</b> · 1박2일(토~일)\n12/19(토)~12/20(일) · <b>812,345원</b>\n"
+                                "제주항공 7C1 09:05 / 7C2 20:10 · <a href=\"https://x?a=1&amp;b=2\">보기</a>")

@@ -4,7 +4,10 @@
   python -m flightwatch.main               # 검색 + 알림
   python -m flightwatch.main --dry-run     # 알림 대신 콘솔 출력, 기록 저장 안 함
   python -m flightwatch.main --dry-run --dest KIX --limit-weekends 2
+  python -m flightwatch.main --list [--send]  # 마지막 검색의 예산 안 항공권 전체 목록 (검색 안 함)
 """
+
+import json
 
 import argparse
 import os
@@ -29,6 +32,35 @@ def log(*args):
     print(*args, flush=True)
 
 
+def show_list(send: bool) -> int:
+    """웹페이지 데이터에 저장된 마지막 검색 결과를 날짜순으로 출력/발송."""
+    path = site.DATA_DIR / "deals.json"
+    if not path.exists():
+        log("아직 검색 결과 없음")
+        return 0
+    data = json.loads(path.read_text(encoding="utf-8"))
+    today = datetime.now(KST).date().isoformat()
+    deals = sorted((d for d in data["deals"] if d["depart"] >= today),
+                   key=lambda d: (d["depart"], d["ret"], d["total"]))
+    updated = datetime.fromisoformat(data["updated"])
+    header = (f"📋 예산 안 항공권 전체 {len(deals)}건\n"
+              f"{updated.month}/{updated.day} {updated:%H:%M} 검색 기준 · 3인 왕복 {data['budget']:,}원 이하 · 날짜순")
+    if not deals:
+        header += "\n\n지금은 조건에 맞는 항공권이 없어요."
+    msgs = notify.chunk([notify.format_listed(d) for d in deals], header)
+    token, chat_id = os.environ.get("TELEGRAM_BOT_TOKEN", ""), os.environ.get("TELEGRAM_CHAT_ID", "")
+    if send and token and chat_id:
+        for m in msgs:
+            notify.send(token, chat_id, m)
+        log(f"텔레그램 {len(msgs)}개 메시지 발송")
+    else:
+        if send:
+            log("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID 없음 — 화면에만 출력")
+        for m in msgs:
+            log("-" * 40 + "\n" + m)
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=str(ROOT / "config.yaml"))
@@ -38,7 +70,11 @@ def main() -> int:
     ap.add_argument("--dest", action="append", help="특정 목적지만 (반복 가능)")
     ap.add_argument("--limit-weekends", type=int, help="가까운 주말 N개만")
     ap.add_argument("--budget", type=int, help="예산 덮어쓰기 (테스트용)")
+    ap.add_argument("--list", action="store_true", help="검색 없이 마지막 검색 결과 전체 목록")
+    ap.add_argument("--send", action="store_true", help="--list 결과를 텔레그램으로")
     args = ap.parse_args()
+    if args.list:
+        return show_list(args.send)
 
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
     today = datetime.now(KST).date()
