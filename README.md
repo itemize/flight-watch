@@ -22,10 +22,16 @@
 - 기록: `state/sales_seen.json`
 
 ### 특가 소식 전체 목록 보기
-최근 21일 동안 모은 특가 기사 전체(알림 안 보낸 기사 포함)를 보는 방법입니다. ✉ 표시는 텔레그램으로 보낸 기사입니다.
-- **GitHub에서 보기:** 저장소의 [`state/sales_list.md`](state/sales_list.md) — 실행할 때마다 갱신
+- **웹페이지:** 아래 [웹페이지](#웹페이지) 의 '특가 소식' 탭
 - **텔레그램으로 받기:** Actions 탭 → **항공권 검색** → Run workflow → `sales_list` 체크 → Run (항공권 검색은 하지 않음)
 - **PC에서:** `python -m flightwatch.sales --list` (`--send`를 붙이면 텔레그램으로)
+
+## 웹페이지
+**https://itemize.github.io/flight-watch/** — 실행할 때마다 갱신
+- **항공권:** 지금 예산 안에 드는 항공권 전체 (알림을 이미 보낸 것 포함). 출발지·일정·일본만 필터, 가격순/날짜순. 이번 실행에서 처음 알린 건 NEW 표시
+- **특가 소식:** 최근 21일 항공사 특가 기사 (알림 = 텔레그램으로 보낸 기사)
+- 데이터: `docs/data/deals.json`, `docs/data/sales.json` / 페이지: `docs/index.html`
+- 주소를 아는 사람은 누구나 볼 수 있습니다 (무료 GitHub Pages는 공개)
 
 ## 설정 방법
 
@@ -39,7 +45,10 @@
 - `TELEGRAM_BOT_TOKEN` : 봇 토큰
 - `TELEGRAM_CHAT_ID` : chat_id
 
-### 3. 테스트 실행
+### 3. 웹페이지 켜기 (한 번만)
+저장소 → Settings → Pages → Build and deployment → Source를 **GitHub Actions**로 선택
+
+### 4. 테스트 실행
 Actions 탭 → **항공권 검색** → Run workflow. `budget`에 `3000000`처럼 큰 값을 넣으면 알림이 오는지 바로 확인할 수 있습니다.
 (테스트로 보낸 항목도 기록되므로, 테스트 후 `state/notified.json`을 `{}`로 되돌리면 깨끗하게 시작합니다.)
 
@@ -47,7 +56,7 @@ Actions 탭 → **항공권 검색** → Run workflow. `budget`에 `3000000`처�
 
 ## 조건 바꾸기
 `config.yaml`만 고치면 됩니다: 예산, 인원, 목적지, 일정(출발 요일·박 수·최소 출발 시각), 검색 종료일 등.
-한 번 검색에 노선 수 × 주말 수만큼 요청이 가므로(현재 약 800건, 10분 안팎), 차단되면 `shards: 2`로 나눠 검색하세요.
+한 번 검색에 노선 수 × 일정 수만큼 요청이 가므로(현재 가는 편 약 850건, 25분 안팎), 차단되거나 30분(`time_budget_min`)을 자주 넘기면 `shards: 2`로 나눠 검색하세요. 노선을 절반씩 번갈아 검색하고(같은 노선은 8시간마다), 웹페이지는 이번에 검색하지 않은 노선의 이전 결과를 그대로 보여줍니다.
 
 ## 로컬 실행
 ```bash

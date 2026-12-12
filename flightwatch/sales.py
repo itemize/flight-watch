@@ -25,7 +25,7 @@ from pathlib import Path
 import requests
 import yaml
 
-from . import notify, state as st
+from . import notify, site, state as st
 
 ROOT = Path(__file__).resolve().parent.parent
 KST = timezone(timedelta(hours=9))
@@ -163,15 +163,6 @@ def format_saved(g: list[dict], highlight: list[str], markdown: bool = False) ->
     return "\n".join(lines)
 
 
-def write_list(path: Path, seen: dict, highlight: list[str], today: date) -> None:
-    """GitHub에서 바로 볼 수 있는 목록 파일."""
-    groups = saved_groups(seen, highlight)
-    head = (f"# 항공사 특가 소식 (최근 21일)\n\n{today} 기준 · 항공사 {len(groups)}곳 · "
-            f"✉ = 텔레그램으로 보낸 기사 · 비슷한 제목은 하나만 표시\n")
-    path.write_text("\n\n".join([head] + [format_saved(g, highlight, markdown=True) for g in groups]) + "\n",
-                    encoding="utf-8")
-
-
 def show_list(seen: dict, highlight: list[str], send: bool) -> int:
     groups = saved_groups(seen, highlight)
     if not groups:
@@ -242,7 +233,7 @@ def main() -> int:
         unsent = [] if sent else new_articles
         remember(seen, [a for a in articles if a not in unsent], new_articles if sent else [], today)
         st.save(state_path, seen)
-        write_list(state_path.parent / "sales_list.md", seen, hl, today)
+        site.write_sales(saved_groups(seen, hl), datetime.now(KST), hl)
     return 0
 
 

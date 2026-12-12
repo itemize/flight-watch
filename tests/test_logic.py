@@ -90,3 +90,16 @@ def test_parse_html_both_sections_and_missing_price():
     html = f'<script class="ds:1">AF_initDataCallback({{key: "ds:1", data:{json.dumps(payload)}, sideChannel: {{}}}});</script>'
     legs = parse_html(html)
     assert [(l.flight_no, l.price, l.dep_time) for l in legs] == [("MM705", 450000, "00:30"), ("7C1301", 500000, "09:05")]
+
+
+def test_merge_deals_keeps_unsearched():
+    from flightwatch.site import merge_deals
+    mk = lambda dest, dep, ret, total: {"origin": "ICN", "dest": dest, "depart": dep, "ret": ret, "total": total, "new": True}
+    prev = [mk("KIX", "2026-12-19", "2026-12-20", 1), mk("NRT", "2026-12-19", "2026-12-20", 2),
+            mk("FUK", "2026-12-05", "2026-12-06", 3), mk("CTS", "2027-03-06", "2027-03-07", 4),
+            mk("OIT", "2026-12-19", "2026-12-20", 500)]
+    now = [mk("KIX", "2026-12-19", "2026-12-20", 9)]
+    searched = {"ICN-KIX-2026-12-19-2026-12-20", "ICN-OKA-2026-12-19-2026-12-20"}
+    merged = merge_deals(prev, now, searched, "2026-12-12", "2027-03-01", 100)
+    # KIX는 새 결과, NRT(검색 안 함)는 유지·new 해제, 지난 FUK·기간 밖 CTS·예산 넘는 OIT는 제외
+    assert [(d["dest"], d["total"], d["new"]) for d in merged] == [("KIX", 9, True), ("NRT", 2, False)]

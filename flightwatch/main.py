@@ -16,7 +16,7 @@ from pathlib import Path
 
 import yaml
 
-from . import notify, state as st
+from . import notify, site, state as st
 from .dates import weekend_trips
 from .google import Leg, round_trip_url, search_one_way
 from .match import best_deal, ok_leg, sort_deals
@@ -128,7 +128,8 @@ def main() -> int:
     total_q = stats["ok"] + stats["fail"]
 
     # 조회가 대부분 실패하면 알림 (차단·구조 변경 감지)
-    if total_q and stats["fail"] / total_q > 0.5:
+    mostly_failed = bool(total_q) and stats["fail"] / total_q > 0.5
+    if mostly_failed:
         msg = (f"⚠️ 항공권 검색 실패 {stats['fail']}/{total_q}건\n"
                f"예: {errors[0][:300] if errors else '-'}")
         log(msg)
@@ -140,13 +141,23 @@ def main() -> int:
     fresh = st.select_new(deals, state, float(cfg.get("renotify_drop_ratio", 0.05)))
     log(f"새 알림 대상 {len(fresh)}건")
 
+    url_of = lambda d: round_trip_url(d.origin, d.dest, d.trip.depart.isoformat(), d.trip.ret.isoformat(), pax)
+    city_of = lambda d: airports.get(d.dest, {}).get("city", d.dest)
+    origin_name_of = lambda d: cfg["origins"][d.origin].get("name", d.origin)
+
+    # 웹페이지용 목록: 이번에 검색한 일정만 갱신 (대부분 실패한 실행은 이전 목록 유지)
+    if not args.dry_run and not mostly_failed:
+        searched = {f"{o}-{d}-{t.depart}-{t.ret}" for o, d in routes for t in trips}
+        site.write_deals([site.deal_dict(d, origin_name_of(d), city_of(d), url_of(d), d in fresh) for d in deals],
+                         searched, datetime.now(KST), budget, pax, end.isoformat(), partial=stats["fail"] > 0)
+
     if fresh:
         blocks = [
             notify.format_deal(
                 d,
-                city=airports.get(d.dest, {}).get("city", d.dest),
-                origin_name=cfg["origins"][d.origin].get("name", d.origin),
-                url=round_trip_url(d.origin, d.dest, d.trip.depart.isoformat(), d.trip.ret.isoformat(), pax),
+                city=city_of(d),
+                origin_name=origin_name_of(d),
+                url=url_of(d),
                 prev_total=state.get(d.key, {}).get("total"),
             )
             for d in fresh
