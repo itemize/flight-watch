@@ -21,6 +21,12 @@
 - `config.yaml`의 `sales_news`에서 항공사·키워드·제외어를 바꾸거나 `enabled: false`로 끌 수 있습니다.
 - 기록: `state/sales_seen.json`
 
+### 특가 소식 전체 목록 보기
+최근 21일 동안 모은 특가 기사 전체(알림 안 보낸 기사 포함)를 보는 방법입니다. ✉ 표시는 텔레그램으로 보낸 기사입니다.
+- **GitHub에서 보기:** 저장소의 [`state/sales_list.md`](state/sales_list.md) — 실행할 때마다 갱신
+- **텔레그램으로 받기:** Actions 탭 → **항공권 검색** → Run workflow → `sales_list` 체크 → Run (항공권 검색은 하지 않음)
+- **PC에서:** `python -m flightwatch.sales --list` (`--send`를 붙이면 텔레그램으로)
+
 ## 설정 방법
 
 ### 1. 텔레그램 봇 만들기

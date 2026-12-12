@@ -8,6 +8,10 @@ on:
       budget:
         description: "예산 덮어쓰기 (테스트용, 비우면 config 값)"
         required: false
+      sales_list:
+        description: "항공권 검색 없이 최근 21일 특가 소식 전체 목록만 텔레그램으로 받기"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -30,7 +34,15 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: 특가 소식 전체 목록 보내기
+        if: inputs.sales_list
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m flightwatch.sales --list --send
+
       - name: 항공사 특가 소식
+        if: ${{ !inputs.sales_list }}
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -38,6 +50,7 @@ jobs:
         run: python -m flightwatch.sales
 
       - name: 항공권 검색
+        if: ${{ !inputs.sales_list }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

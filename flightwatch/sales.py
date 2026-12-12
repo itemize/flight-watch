@@ -6,6 +6,8 @@
 사용법:
   python -m flightwatch.sales             # 새 소식 텔레그램 발송
   python -m flightwatch.sales --dry-run   # 콘솔 출력만
+  python -m flightwatch.sales --list      # 저장된 특가 기사 전체 목록 (최근 21일)
+  python -m flightwatch.sales --list --send  # 전체 목록을 텔레그램으로
 """
 
 import argparse
@@ -115,7 +117,7 @@ def remember(seen: dict, articles: list[Article], notified: list[Article], today
     sent = {a.guid for a in notified}
     for a in articles:
         seen.setdefault(a.guid, {"date": today.isoformat(), "airline": a.airline, "title": a.title,
-                                 "notified": a.guid in sent})
+                                 "link": a.link, "notified": a.guid in sent})
 
 
 def prune(seen: dict, today: date, keep_days: int = 21) -> dict:
@@ -136,11 +138,67 @@ def format_group(g: list[Article], highlight: list[str], max_titles: int = 3) ->
     return "\n".join(lines)
 
 
+def saved_groups(seen: dict, highlight: list[str]) -> list[list[dict]]:
+    """저장된 기사를 항공사별로 묶음 (제목 비슷한 기사는 최신 하나만, 묶음은 최신 소식 순·⭐ 먼저)."""
+    groups: dict[str, list[dict]] = {}
+    for v in sorted(seen.values(), key=lambda v: v["date"], reverse=True):
+        g = groups.setdefault(v["airline"], [])
+        if not any(similarity(x["title"], v["title"]) >= SIMILAR for x in g):
+            g.append(v)
+    star = lambda g: any(h in v["title"] for v in g for h in highlight)
+    return sorted(groups.values(), key=lambda g: (not star(g), [-int(c) for c in g[0]["date"].split("-")]))
+
+
+def format_saved(g: list[dict], highlight: list[str], markdown: bool = False) -> str:
+    """텔레그램(HTML) 또는 GitHub(마크다운) 형식. ✉ = 알림 보낸 기사."""
+    star = "⭐ " if any(h in v["title"] for v in g for h in highlight) else ""
+    esc = (lambda t: t.replace("[", "(").replace("]", ")")) if markdown else html.escape
+    lines = [f"### {star}{g[0]['airline']}" if markdown else f"{star}<b>{html.escape(g[0]['airline'])}</b>"]
+    for v in g:
+        title = esc(v["title"])
+        if v.get("link"):
+            title = f"[{title}]({v['link']})" if markdown else f'<a href="{html.escape(v["link"])}">{title}</a>'
+        mark = " ✉" if v.get("notified") else ""
+        lines.append(f"- {v['date'][5:].replace('-', '/')} {title}{mark}")
+    return "\n".join(lines)
+
+
+def write_list(path: Path, seen: dict, highlight: list[str], today: date) -> None:
+    """GitHub에서 바로 볼 수 있는 목록 파일."""
+    groups = saved_groups(seen, highlight)
+    head = (f"# 항공사 특가 소식 (최근 21일)\n\n{today} 기준 · 항공사 {len(groups)}곳 · "
+            f"✉ = 텔레그램으로 보낸 기사 · 비슷한 제목은 하나만 표시\n")
+    path.write_text("\n\n".join([head] + [format_saved(g, highlight, markdown=True) for g in groups]) + "\n",
+                    encoding="utf-8")
+
+
+def show_list(seen: dict, highlight: list[str], send: bool) -> int:
+    groups = saved_groups(seen, highlight)
+    if not groups:
+        print("저장된 특가 기사 없음")
+        return 0
+    msgs = notify.chunk([format_saved(g, highlight) for g in groups],
+                        f"📋 최근 21일 항공사 특가 소식 ({len(groups)}개 항공사, ✉ = 알림 보낸 기사)")
+    token, chat_id = os.environ.get("TELEGRAM_BOT_TOKEN", ""), os.environ.get("TELEGRAM_CHAT_ID", "")
+    if send and token and chat_id:
+        for m in msgs:
+            notify.send(token, chat_id, m)
+        print(f"텔레그램 {len(msgs)}개 메시지 발송")
+    else:
+        if send:
+            print("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID 없음 — 화면에만 출력")
+        for g in groups:
+            print(format_saved(g, highlight, markdown=True).replace("### ", "") + "\n")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=str(ROOT / "config.yaml"))
     ap.add_argument("--state", default=str(ROOT / "state" / "sales_seen.json"))
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--list", action="store_true", help="저장된 기사 전체 목록")
+    ap.add_argument("--send", action="store_true", help="--list 결과를 텔레그램으로")
     args = ap.parse_args()
 
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8")).get("sales_news", {})
@@ -148,12 +206,14 @@ def main() -> int:
         print("sales_news 꺼짐")
         return 0
     today = datetime.now(KST).date()
+    state_path = Path(args.state)
+    if args.list:
+        return show_list(prune(st.load(state_path), today), cfg.get("highlight", []), args.send)
 
     r = requests.get(build_url(cfg), timeout=30, headers={"User-Agent": "Mozilla/5.0"})
     r.raise_for_status()
     articles = parse_rss(r.content, cfg)
 
-    state_path = Path(args.state)
     seen = prune(st.load(state_path), today)
     new_articles = select_new(articles, seen, today, int(cfg.get("cooldown_days", 3)))
     fresh = group_by_airline(new_articles)
@@ -182,6 +242,7 @@ def main() -> int:
         unsent = [] if sent else new_articles
         remember(seen, [a for a in articles if a not in unsent], new_articles if sent else [], today)
         st.save(state_path, seen)
+        write_list(state_path.parent / "sales_list.md", seen, hl, today)
     return 0
 
 

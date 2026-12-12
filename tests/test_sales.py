@@ -53,3 +53,20 @@ def test_select_new_dedup_and_cooldown():
     later = date(2026, 10, 25)
     other = art("에어부산, 신규 노선 취항 기념 할인", guid="g3")
     assert select_new([art("에어부산 연말 국제선 특가 프로모션 시작", guid="g4"), other], seen, later, 3) == [other]
+
+
+def test_saved_groups_and_list():
+    from flightwatch.sales import format_saved, saved_groups
+    seen = {
+        "a": {"date": "2026-12-01", "airline": "진에어", "title": "진에어 일본 노선 특가", "notified": True},
+        "b": {"date": "2026-12-03", "airline": "진에어", "title": "진에어, 일본 노선 특가 진행", "notified": False},
+        "c": {"date": "2026-12-05", "airline": "에어서울", "title": "에어서울 괌 특가", "notified": False,
+              "link": "https://x"},
+        "d": {"date": "2026-11-30", "airline": "제주항공", "title": "제주항공 오사카 특가", "notified": False},
+    }
+    groups = saved_groups(seen, ["오사카"])
+    assert [g[0]["airline"] for g in groups] == ["제주항공", "에어서울", "진에어"]  # ⭐ 먼저, 그다음 최신순
+    assert [v["date"] for v in groups[2]] == ["2026-12-03"]  # 비슷한 제목은 최신 하나만
+    md = format_saved(groups[1], [], markdown=True)
+    assert md == "### 에어서울\n- 12/05 [에어서울 괌 특가](https://x)"
+    assert format_saved(groups[0], ["오사카"]).startswith("⭐ <b>제주항공</b>")
