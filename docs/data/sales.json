@@ -1,19 +1,25 @@
 {
- "updated": "2026-12-12T16:35+09:00",
+ "updated": "2026-12-13T08:50+09:00",
  "groups": [
   {
    "airline": "트리니티",
    "star": true,
    "items": [
     {
-     "date": "2026-12-12",
-     "title": "트리니티항공, 내년 국제선 항공권 최대 14% 할인…20일까지",
-     "link": null,
+     "date": "2026-12-13",
+     "title": "트리니티항공, 내년 국제선 운임 최대 14% 할인…20일까지 예매",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5lNC10a1gwaDIwRUg4RzdRdC1rRHAtRThwbFhSeUtzZk5BLUtHYlhaVmN0WU9TZ3c4REpSbllQTUhwQVRVSjdnOUl5TUlzZ1JMdVV4UGZvU24yR3g1eU0wOGF6MGg5ZFNmcFHSAW5BVV95cUxQU0RsZVcxQXhuenFoTG5VRnl0TnhmMy1OdG1WU2tnTGpMX2V5eGduTGtfOEczdGJZUFVqY3A1SUxOQ3F0bk5wQUNQc3J4d2NyYjRyYWM3MUdHSHRNS3VJMmYwVE9ya2F3TFdpT0Jodw?oc=5",
+     "notified": false
+    },
+    {
+     "date": "2026-12-13",
+     "title": "트리니티항공, 내년 해외여행 수요 선점 나선다…국제선 프로모션 진행",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5raFNKLW5LanF1anZSVWlYeEpPMHJVREZwVmRsRGNQZ2JtSDRrc0dTVXhiTi1RNmJLeWdwQ2ZIZnhDQ3g1OXNyamVrNlZRT0JaLTBEYkgxTG13R2NzTlhfRGpuQWJ4b0tzeXRybk8zNzlSUdIBckFVX3lxTE5raFNKLW5LanF1anZSVWlYeEpPMHJVREZwVmRsRGNQZ2JtSDRrc0dTVXhiTi1RNmJLeWdwQ2ZIZnhDQ3g1OXNyamVrNlZRT0JaLTBEYkgxTG13R2NzTlhfRGpuQWJ4b0tzeXRybk8zNzlSUQ?oc=5",
      "notified": false
     },
     {
      "date": "2026-12-12",
-     "title": "트리니티항공, 국제선 얼리버드 프로모션 실시…할인코드·쿠폰 등 혜택",
+     "title": "트리니티항공, 해외노선 얼리버드 프로모션...日부터 미주",
      "link": null,
      "notified": true
     },
@@ -30,6 +36,12 @@
      "notified": false
     },
     {
+     "date": "2026-12-05",
+     "title": "유럽 기차·투어 할인 혜택 더했다···트리니티항공 ‘연말연초’ 항공권 할인",
+     "link": null,
+     "notified": false
+    },
+    {
      "date": "2026-12-04",
      "title": "트리니티항공, 항공권에 사전 좌석 할인 더했다…겨울 여행객 수요 공략",
      "link": null,
@@ -42,10 +54,10 @@
      "notified": true
     },
     {
-     "date": "2026-11-27",
-     "title": "“항공권 결제부터 쇼핑 할인까지”…트리니티항공, 외국인 혜택 확대",
+     "date": "2026-11-26",
+     "title": "[항공 레이더] 에어부산·트리니티항공, 고객 혜택 확대…겨울 국제선 특가·인스타 쿠폰",
      "link": null,
-     "notified": true
+     "notified": false
     },
     {
      "date": "2026-11-26",
@@ -56,6 +68,12 @@
     {
      "date": "2026-11-24",
      "title": "트리니티항공, 인천~나고야 신규 취항 기념…항공권 프로모션",
+     "link": null,
+     "notified": false
+    },
+    {
+     "date": "2026-11-24",
+     "title": "온천·미식의 도시로 떠나는 겨울…트리니티항공, 나고야행 항공권 할인",
      "link": null,
      "notified": false
     }
@@ -164,30 +182,6 @@
    ]
   },
   {
-   "airline": "대한항공",
-   "star": true,
-   "items": [
-    {
-     "date": "2026-11-27",
-     "title": "괌정부관광청·대한항공, 겨울 괌 프로모션…항공권 혜택 펑펑",
-     "link": null,
-     "notified": false
-    },
-    {
-     "date": "2026-11-21",
-     "title": "NOL, 대한항공 인천-오카야마 왕복 항공권 최대 5만원 할인…내년 3월까지 탑승",
-     "link": null,
-     "notified": false
-    },
-    {
-     "date": "2026-11-21",
-     "title": "한진트래블, 겨울 전세기 특가 운영…대한항공 직항으로 이집트 9일",
-     "link": null,
-     "notified": false
-    }
-   ]
-  },
-  {
    "airline": "에어프레미아",
    "star": false,
    "items": [
@@ -272,6 +266,18 @@
     {
      "date": "2026-11-23",
      "title": "[항공 라운지] 제주∙파라타∙카타르∙진에어∙트리니티…새 하늘길에 특가, 지상에선 나눔",
+     "link": null,
+     "notified": false
+    }
+   ]
+  },
+  {
+   "airline": "대한항공",
+   "star": false,
+   "items": [
+    {
+     "date": "2026-11-27",
+     "title": "괌정부관광청·대한항공, 겨울 괌 프로모션…항공권 혜택 펑펑",
      "link": null,
      "notified": false
     }
