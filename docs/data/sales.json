@@ -1,20 +1,26 @@
 {
- "updated": "2026-12-14T15:11+09:00",
+ "updated": "2026-12-15T13:42+09:00",
  "groups": [
   {
    "airline": "트리니티",
    "star": true,
    "items": [
     {
-     "date": "2026-12-14",
-     "title": "SK이노 E&S, 전남해상풍력 금융 협력... 트리니티항공 국제선 할인 외 [시경Today-에너지·항공·정유]",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5FWEc2M09GZGN4endzVkpBY2d0SXRTbzM1WWdDdXRJX1NCakZsWDRaN0ZtSEVyT0N2dnk4b2cya09GTW5FclFGQWdlRnlBZXF0eE04N0JOVEgyS2lkRDFzUmNjcW1vQ2FJOFpZMmF4WFY?oc=5",
+     "date": "2026-12-15",
+     "title": "트리니티항공, 지역 공항 출발 항공편 할인 프로모션",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE83VVEtWFlCXzlsNVozT2I5TG1hMVpDWlRiNS1WWDFJNUhVS01NdDhRMUdKVUM0MWxpSTBvVnJQVUFKNjBQaC1rdU9Xdm1KUTh2ZTBOZW52T3pENnlqZlgxWGlYWTFlcHprc2hB?oc=5",
      "notified": false
     },
     {
      "date": "2026-12-14",
      "title": "트리니티항공, 내년 3~10월 탑승 해외 노선 얼리버드 프로모션 전개",
      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1MSTdvampKMGtwNnI2R3FocVpmdlVLalI4eHl5WjBoRlgyREpaaEtqVUZpY1J2UEN0cVRhSTJKTWwyUUZxazk0NHQ4SGRkUlhXX09CLWlpLXlxVXN2NllF?oc=5",
+     "notified": false
+    },
+    {
+     "date": "2026-12-14",
+     "title": "SK이노 E&S, 전남해상풍력 금융 협력... 트리니티항공 국제선 할인 외 [시경Today-에너지·항공·정유]",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5FWEc2M09GZGN4endzVkpBY2d0SXRTbzM1WWdDdXRJX1NCakZsWDRaN0ZtSEVyT0N2dnk4b2cya09GTW5FclFGQWdlRnlBZXF0eE04N0JOVEgyS2lkRDFzUmNjcW1vQ2FJOFpZMmF4WFY?oc=5",
      "notified": false
     },
     {
@@ -184,12 +190,6 @@
      "title": "“부산서 마닐라로 뜬다”… 제주항공, 반값 특가 쏜다",
      "link": null,
      "notified": true
-    },
-    {
-     "date": "2026-11-23",
-     "title": "[플라이 H!] 노선 다변화에 특가까지..제주항공 '센다이'·파라타항공 'LA' 뜬다",
-     "link": null,
-     "notified": true
     }
    ]
   },
@@ -224,12 +224,6 @@
     {
      "date": "2026-12-08",
      "title": "파라타항공, 양양~상하이 신규 취항 기념 항공권 5만원 할인",
-     "link": null,
-     "notified": false
-    },
-    {
-     "date": "2026-11-23",
-     "title": "파라타항공, LA 취항 기념 특가 프로모션…마이리얼트립·e심 할인도",
      "link": null,
      "notified": false
     }
@@ -274,12 +268,6 @@
      "title": "진에어, 국제선 부가서비스 할인쿠폰 5종 발급...12월 27일까지 운영",
      "link": null,
      "notified": true
-    },
-    {
-     "date": "2026-11-23",
-     "title": "[항공 라운지] 제주∙파라타∙카타르∙진에어∙트리니티…새 하늘길에 특가, 지상에선 나눔",
-     "link": null,
-     "notified": false
     }
    ]
   },
