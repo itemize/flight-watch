@@ -9,6 +9,8 @@ from .match import Deal
 
 WEEKDAY_KO = "월화수목금토일"
 MAX_LEN = 3800  # 텔레그램 한도 4096자
+SITE_URL = "https://itemize.github.io/flight-watch/"
+SITE_LINK = f'🌐 <a href="{SITE_URL}">웹페이지에서 전체 보기</a>'
 
 
 def _d(day) -> str:
@@ -43,8 +45,9 @@ def format_listed(d: dict) -> str:
 
 
 def chunk(blocks: list[str], header: str) -> list[str]:
+    """여러 메시지로 나누고, 마지막 메시지 끝에 웹페이지 링크를 붙인다."""
     msgs, cur = [], header
-    for b in blocks:
+    for b in [*blocks, SITE_LINK]:
         if len(cur) + len(b) + 2 > MAX_LEN:
             msgs.append(cur)
             cur = ""

@@ -112,3 +112,10 @@ def test_format_listed():
          "ret": "2026-12-20", "total": 812345, "url": "https://x?a=1&b=2", "out": l("7C1", "09:05"), "back": l("7C2", "20:10")}
     assert format_listed(d) == ("🇯🇵 <b>인천 → 오사카</b> · 1박2일(토~일)\n12/19(토)~12/20(일) · <b>812,345원</b>\n"
                                 "제주항공 7C1 09:05 / 7C2 20:10 · <a href=\"https://x?a=1&amp;b=2\">보기</a>")
+
+
+def test_chunk_ends_with_site_link():
+    from flightwatch import notify
+    msgs = notify.chunk(["x" * 3000, "y" * 3000], "헤더")
+    assert len(msgs) == 2
+    assert notify.SITE_URL in msgs[-1] and notify.SITE_URL not in msgs[0]
