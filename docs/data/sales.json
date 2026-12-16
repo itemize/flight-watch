@@ -1,102 +1,6 @@
 {
- "updated": "2026-12-15T13:42+09:00",
+ "updated": "2026-12-16T12:33+09:00",
  "groups": [
-  {
-   "airline": "트리니티",
-   "star": true,
-   "items": [
-    {
-     "date": "2026-12-15",
-     "title": "트리니티항공, 지역 공항 출발 항공편 할인 프로모션",
-     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE83VVEtWFlCXzlsNVozT2I5TG1hMVpDWlRiNS1WWDFJNUhVS01NdDhRMUdKVUM0MWxpSTBvVnJQVUFKNjBQaC1rdU9Xdm1KUTh2ZTBOZW52T3pENnlqZlgxWGlYWTFlcHprc2hB?oc=5",
-     "notified": false
-    },
-    {
-     "date": "2026-12-14",
-     "title": "트리니티항공, 내년 3~10월 탑승 해외 노선 얼리버드 프로모션 전개",
-     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1MSTdvampKMGtwNnI2R3FocVpmdlVLalI4eHl5WjBoRlgyREpaaEtqVUZpY1J2UEN0cVRhSTJKTWwyUUZxazk0NHQ4SGRkUlhXX09CLWlpLXlxVXN2NllF?oc=5",
-     "notified": false
-    },
-    {
-     "date": "2026-12-14",
-     "title": "SK이노 E&S, 전남해상풍력 금융 협력... 트리니티항공 국제선 할인 외 [시경Today-에너지·항공·정유]",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5FWEc2M09GZGN4endzVkpBY2d0SXRTbzM1WWdDdXRJX1NCakZsWDRaN0ZtSEVyT0N2dnk4b2cya09GTW5FclFGQWdlRnlBZXF0eE04N0JOVEgyS2lkRDFzUmNjcW1vQ2FJOFpZMmF4WFY?oc=5",
-     "notified": false
-    },
-    {
-     "date": "2026-12-13",
-     "title": "트리니티항공, 내년 국제선 운임 최대 14% 할인…20일까지 예매",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5lNC10a1gwaDIwRUg4RzdRdC1rRHAtRThwbFhSeUtzZk5BLUtHYlhaVmN0WU9TZ3c4REpSbllQTUhwQVRVSjdnOUl5TUlzZ1JMdVV4UGZvU24yR3g1eU0wOGF6MGg5ZFNmcFHSAW5BVV95cUxQU0RsZVcxQXhuenFoTG5VRnl0TnhmMy1OdG1WU2tnTGpMX2V5eGduTGtfOEczdGJZUFVqY3A1SUxOQ3F0bk5wQUNQc3J4d2NyYjRyYWM3MUdHSHRNS3VJMmYwVE9ya2F3TFdpT0Jodw?oc=5",
-     "notified": false
-    },
-    {
-     "date": "2026-12-13",
-     "title": "트리니티항공, 내년 해외여행 수요 선점 나선다…국제선 프로모션 진행",
-     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5raFNKLW5LanF1anZSVWlYeEpPMHJVREZwVmRsRGNQZ2JtSDRrc0dTVXhiTi1RNmJLeWdwQ2ZIZnhDQ3g1OXNyamVrNlZRT0JaLTBEYkgxTG13R2NzTlhfRGpuQWJ4b0tzeXRybk8zNzlSUdIBckFVX3lxTE5raFNKLW5LanF1anZSVWlYeEpPMHJVREZwVmRsRGNQZ2JtSDRrc0dTVXhiTi1RNmJLeWdwQ2ZIZnhDQ3g1OXNyamVrNlZRT0JaLTBEYkgxTG13R2NzTlhfRGpuQWJ4b0tzeXRybk8zNzlSUQ?oc=5",
-     "notified": false
-    },
-    {
-     "date": "2026-12-12",
-     "title": "트리니티항공, 2027년 춘·하계 국제선 얼리버드 운항 일정 및 예약 프로모션 운영",
-     "link": null,
-     "notified": true
-    },
-    {
-     "date": "2026-12-09",
-     "title": "트리니티항공, ‘친한친구’ 고객 300명에 항공권 할인쿠폰 제공",
-     "link": null,
-     "notified": false
-    },
-    {
-     "date": "2026-12-05",
-     "title": "“항공권부터 현지 교통까지”…트리니티항공, 연말 프로모션",
-     "link": null,
-     "notified": false
-    },
-    {
-     "date": "2026-12-05",
-     "title": "유럽 기차·투어 할인 혜택 더했다···트리니티항공 ‘연말연초’ 항공권 할인",
-     "link": null,
-     "notified": false
-    },
-    {
-     "date": "2026-12-04",
-     "title": "트리니티항공, 항공권에 사전 좌석 할인 더했다…겨울 여행객 수요 공략",
-     "link": null,
-     "notified": false
-    },
-    {
-     "date": "2026-12-02",
-     "title": "트리니티항공, 항공권 할인에 현지 관광 혜택까지…겨울 특가 진행",
-     "link": null,
-     "notified": true
-    },
-    {
-     "date": "2026-11-26",
-     "title": "[항공 레이더] 에어부산·트리니티항공, 고객 혜택 확대…겨울 국제선 특가·인스타 쿠폰",
-     "link": null,
-     "notified": false
-    },
-    {
-     "date": "2026-11-26",
-     "title": "팔로워 늘면 항공권 할인도 커진다…트리니티항공, SNS 이벤트",
-     "link": null,
-     "notified": false
-    },
-    {
-     "date": "2026-11-24",
-     "title": "트리니티항공, 인천~나고야 신규 취항 기념…항공권 프로모션",
-     "link": null,
-     "notified": false
-    },
-    {
-     "date": "2026-11-24",
-     "title": "온천·미식의 도시로 떠나는 겨울…트리니티항공, 나고야행 항공권 할인",
-     "link": null,
-     "notified": false
-    }
-   ]
-  },
   {
    "airline": "에어서울",
    "star": true,
@@ -158,6 +62,84 @@
     {
      "date": "2026-11-26",
      "title": "에어부산, 국제선 특가 행사... “시즌 여행 준비하는 고객 위해 마련”",
+     "link": null,
+     "notified": false
+    }
+   ]
+  },
+  {
+   "airline": "트리니티",
+   "star": false,
+   "items": [
+    {
+     "date": "2026-12-16",
+     "title": "올겨울 지방발부터 내년 가을 장거리까지…트리니티항공, ‘투트랙’ 특가 공세",
+     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5VZnh3RHdObnkyTGJSZlZYdGFmVHpwTjN5TVZQYS1SMUt3Z21DVldJNGdXbHJlQ2NxM3cwQTd2U3d5dEprN3pwcERSZFYydmJTeFZqOVB5MTZhcTdsRVpVSzk4VQ?oc=5",
+     "notified": false
+    },
+    {
+     "date": "2026-12-16",
+     "title": "트리니티항공, 지역 공항 출발 항공권 최대 2만원 할인",
+     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9BanFINnZBRURwOWFIOTVrcnBudklhaWpjWjkzN1dET2EzM1JKMDBzQlhZV2JNRVg2UGhfUFloY2JNbHhOc29WUXJySEQ5eWkyUHRHSU4xR1pxeVNPbHc?oc=5",
+     "notified": false
+    },
+    {
+     "date": "2026-12-16",
+     "title": "트리니티 내년 3~10월 얼리버드…할인코드와 쿠폰 탑승 시작일이 다릅니다",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE15djh3cUp6cHFXOUxfVEt4UWJ1bXVjUzk4SkNCUnNoTk84Q2UyZjBYYUVacTJwN0hKREF4aW5ON1pRZWFIY3lIcHdrUzdyQmR6cVlsMGZYclllR3hIQWpndk15dTBYZU9td3VidA?oc=5",
+     "notified": false
+    },
+    {
+     "date": "2026-12-15",
+     "title": "트리니티항공, 부산 등 지방출발 항공편 할인 프로모션",
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBrRk1lbXJob0htZnR4QUtUa0h1VHlhQWZsMk02NERtTVpGTmJjcW50TmZWQlNUOGJCTUZkVDJNR2dXU19USzhrYkMzaU13OTh6Yll3a2ZvTWtPeG9KemphTW9renFvTzNEdGQxU3B2dU15Vldf?oc=5",
+     "notified": false
+    },
+    {
+     "date": "2026-12-14",
+     "title": "SK이노 E&S, 전남해상풍력 금융 협력... 트리니티항공 국제선 할인 외 [시경Today-에너지·항공·정유]",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5FWEc2M09GZGN4endzVkpBY2d0SXRTbzM1WWdDdXRJX1NCakZsWDRaN0ZtSEVyT0N2dnk4b2cya09GTW5FclFGQWdlRnlBZXF0eE04N0JOVEgyS2lkRDFzUmNjcW1vQ2FJOFpZMmF4WFY?oc=5",
+     "notified": false
+    },
+    {
+     "date": "2026-12-13",
+     "title": "[대구소식]트리니티항공, 국제선 얼리버드 프로모션…최대 14% 등",
+     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1uRjFaQ19yVDVidlJmZ2tfREFpaWtBZmtpRWZfVzFUMFp3RVZvVlNaVXFvMG9sTHBZTDRNamEwQWxETG9yWU04TDhJU216YnZLRGxRWlBxb0dyWV96RGVlbdIBeEFVX3lxTE5WV0JKanpnZmRhekNqWFVJTnBYeEh2VWM4S2ljRDBGbTRQeGFrX1lmVDFZYy1iMlVySnBnTHZRS1hhTExDWkROeUNEV1JpeVVLTEl1MlNEU1pTbDJDWVUzVUo1YUVtdVBMOTYyU1pVdXVxcEp5Z0poag?oc=5",
+     "notified": false
+    },
+    {
+     "date": "2026-12-09",
+     "title": "트리니티항공, ‘친한친구’ 고객 300명에 항공권 할인쿠폰 제공",
+     "link": null,
+     "notified": false
+    },
+    {
+     "date": "2026-12-05",
+     "title": "“항공권부터 현지 교통까지”…트리니티항공, 연말 프로모션",
+     "link": null,
+     "notified": false
+    },
+    {
+     "date": "2026-12-04",
+     "title": "트리니티항공, 항공권에 사전 좌석 할인 더했다…겨울 여행객 수요 공략",
+     "link": null,
+     "notified": false
+    },
+    {
+     "date": "2026-12-02",
+     "title": "트리니티항공, 항공권 할인에 현지 관광 혜택까지…겨울 특가 진행",
+     "link": null,
+     "notified": true
+    },
+    {
+     "date": "2026-11-27",
+     "title": "“항공권 결제부터 쇼핑 할인까지”…트리니티항공, 외국인 혜택 확대",
+     "link": null,
+     "notified": true
+    },
+    {
+     "date": "2026-11-26",
+     "title": "팔로워 늘면 항공권 할인도 커진다…트리니티항공, SNS 이벤트",
      "link": null,
      "notified": false
     }
