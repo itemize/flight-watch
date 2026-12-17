@@ -19,7 +19,7 @@ from pathlib import Path
 
 import yaml
 
-from . import notify, site, state as st
+from . import health, notify, site, state as st
 from .dates import weekend_trips
 from .google import Leg, round_trip_url, search_one_way
 from .match import best_deal, ok_leg, sort_deals
@@ -163,16 +163,23 @@ def main() -> int:
 
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "")
-    total_q = stats["ok"] + stats["fail"]
 
-    # 조회가 대부분 실패하면 알림 (차단·구조 변경 감지)
-    mostly_failed = bool(total_q) and stats["fail"] / total_q > 0.5
-    if mostly_failed:
-        msg = (f"⚠️ 항공권 검색 실패 {stats['fail']}/{total_q}건\n"
-               f"예: {errors[0][:300] if errors else '-'}")
+    # 검색이 고장 난 듯하면 경고 (하루 한 번) — 대부분 실패했거나, 성공했는데 항공편이 하나도 없을 때
+    legs_found = sum(len(v) for v in outs.values())
+    reason = health.problem(stats["ok"], stats["fail"], legs_found)
+    broken = reason is not None
+    alert_path = Path(args.state).parent / "alert.json"
+    if broken:
+        msg = (f"⚠️ 항공권 검색이 제대로 안 되고 있어요\n{reason}\n"
+               f"웹페이지 목록은 이전 결과를 그대로 둡니다."
+               + (f"\n예: {errors[0][:300]}" if errors else ""))
         log(msg)
-        if not args.dry_run and token and chat_id:
+        now = datetime.now(KST)
+        if not args.dry_run and token and chat_id and health.should_alert(alert_path, now):
             notify.send(token, chat_id, msg)
+            health.mark_alerted(alert_path, now)
+    elif not args.dry_run:
+        health.clear(alert_path)
 
     state_path = Path(args.state)
     state = st.prune(st.load(state_path), today)
@@ -183,8 +190,8 @@ def main() -> int:
     city_of = lambda d: airports.get(d.dest, {}).get("city", d.dest)
     origin_name_of = lambda d: cfg["origins"][d.origin].get("name", d.origin)
 
-    # 웹페이지용 목록: 이번에 검색한 일정만 갱신 (대부분 실패한 실행은 이전 목록 유지)
-    if not args.dry_run and not mostly_failed:
+    # 웹페이지용 목록: 이번에 검색한 일정만 갱신 (고장 난 실행은 이전 목록 유지)
+    if not args.dry_run and not broken:
         # 조회가 실패(시간 초과 포함)한 일정은 '검색 안 함'으로 보고 이전 결과를 남긴다
         searched = {f"{o}-{d}-{t.depart}-{t.ret}" for o, d in routes for t in trips
                     if (o, d, t.depart.isoformat(), t.min_depart_hour) not in failed
