@@ -1,33 +1,15 @@
 {
- "CBMi2AFBVV95cUxONlBaLW1xZDlQckVCek82M2pxdVlTWlF6NkNKTUVGZExYcG52LVNYWnpOcEZ5Q2drbllRUmZXY1FCRlJEd2JjeDdpbV84OXhDVENaUzRDYkk2dnZ2ZFg3dEt0aW5pMnJJZDVZakJNYm9kMmlKLTBocnVadnpZTExwTUxJVlRIYlRIWjcyR1lwSF9CdjdTRTRuMVc0RXNFMXc5bnNGN2FscklFeTdWSUNfUnZSUzAtT3BPdEFmLXlkV0VfNDNzZlVwRFJ3ZExLMWdkbERMU0pSbVQ": {
-  "airline": "진에어",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "진에어, 2006~2008년생 대상 항공권 할인 쿠폰팩 제공"
- },
  "CBMi3gJBVV95cUxON1JDd1g4M2FPNUdVUV9sNWhZcDBGUTBwSDQyYVg1X2RMN1pLMHVfWHZkZ0k0b0RnVDNfLTNNQ041R3NUcGRSM2NCM3hJMVZZSGNjbmRPRWxucnQ4ZExSUnBlWjVJZ0hXTU9HOTJrVE5ZOXY5U3YxUm1DQlEyUVQ3R2gzdG9YX1UzQ1pFZ2kzcGhmX2U5ZXczSGExZGZacE04aEtBWnhSRGZHWnRBY29GOFphanRKWkItTFU4X2RaRnE0ZEdKaWxtUmNDSGo3TE1uVTdQd1B0UURyMDF4aEwwbTk3VUdwaTBaYlBScTZDQnRQeXlWTDYxUEZBUkN2cnBzTkJhTmlGVHR0X281RUpmMUl6OGZpWG9nWGNONU5iOE5XSGhSdV9rczByUlNtak1RYWoxTHUwUlMxZV9jY1ZPNkNKOTJsZmpNRGJfWmRvaUVvbTFOdWV2dVhvQzd0QQ": {
   "airline": "에어프레미아",
   "date": "2026-12-10",
   "notified": false,
   "title": "에어프레미아, 한국행 항공권 할인"
  },
- "CBMiQkFVX3lxTE1JUXNieXQ5dEd4NGhTa3k5TUFSWWllTDJrZFFSN3ctcnpKUWRxX0FWamxRNi12S3I5eXR2Z1pDRS1zdw": {
-  "airline": "대한항공",
-  "date": "2026-11-26",
-  "notified": true,
-  "title": "괌정부관광청, 대한항공과 겨울 시즌 특가 항공권 프로모션"
- },
  "CBMiQkFVX3lxTE93dXN5WHhkLXRiYXpKelhsSTZUa01Cd1huZk5fWGVzZzBPb1FvV0g4MDl5LTNBemNxWkwtVXl5R0xSUQ": {
   "airline": "진에어",
   "date": "2026-12-02",
   "notified": false,
   "title": "진에어, 연말 국내선 특가 항공권 판매..제주 편도 2만원대"
- },
- "CBMiR0FVX3lxTE4tUk5UZkpiQmVINURrcm5PTmp2MDl2Y2hNOWozYTVSOGF0NGJpR3N6X0ktX2wxdFoydkZrb3pBODg3bzk1UHRN": {
-  "airline": "트리니티",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "트리니티항공, 국제선 항공권 할인 쿠폰 단계별 오픈 이벤트"
  },
  "CBMiREFVX3lxTFBmb3dfM1gxekZEZ3cySGdpa19LMkVTR1g5VGUzbGNmcjhBZlVVeG5EdENiMEotbjByVVRGX0RGTkJ3ZHFl": {
   "airline": "에어서울",
@@ -47,35 +29,17 @@
   "notified": false,
   "title": "트리니티항공, 해외 노선 항공권 할인⋯최대 12%"
  },
- "CBMiUkFVX3lxTE00VmNsYzBjSnE0Sy0xbmQ4dFFDWWtWVXJ4cHdnMlhIeXNUMFlmOUNZdVRQZnhUUnNhdWVOYnZ4UlNpYnNDN3RuaVNMWC1abE9VVVE": {
-  "airline": "에어부산",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "에어부산, 겨울맞이 국제선 28개 노선 특가 행사"
- },
  "CBMiUkFVX3lxTE5Ja283cGMwLWRTLVdhcF9WUFowaXJWSk1hX1lyb193bG1UbzJFVHVyZnhjX1RBUjl2OVJiV1ZVOERkdGRzcm1jeHpLSmFzcE9VMUE": {
   "airline": "진에어",
   "date": "2026-12-02",
   "notified": false,
   "title": "[플라이H!] 연말 여객 모으는 LCC..진에어 특가·트리니티 마카오 취항"
  },
- "CBMiUkFVX3lxTE5oWHhlU1dxVmNUNEZ3M2N0RnJwZ1Q0ZGp1c2VjeG1NcnpjLV9KeHRHTFVzV1hPU2h0aGhkYWhUMlNxOUNLejVUTFR6V3FodUNxN0HSAVNBVV95cUxPajdWNEc5d1VBR0JuSk14VjhFSDJOZHQwSS1SVnpzQzRMN0YzME5ZRnJKZWRfbVlWWjNCZzJfZGp0czJZdC1EdVFLcnE5MlNsMTlRdw": {
-  "airline": "에어부산",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "에어부산, 국제선 28개 노선 겨울 특가"
- },
  "CBMiV0FVX3lxTE5rb0djTzNaM0liTW5kRTVrVGFINFZ3T2V1T3lVaFlfakt2bXBzUC1hbXZHMkczUXQ1UWt5MW9iclFXV0c4RWJhbXlNRnRLNTQxbGpES0M0QQ": {
   "airline": "트리니티",
   "date": "2026-12-05",
   "notified": false,
   "title": "트리니티항공, 연말연초 국제선 할인… 항공권 최대 12% 할인"
- },
- "CBMiVEFVX3lxTE1WNmhIR3VtNEpqbzRSTnZ5YWg2Ni1lU1BFRGxYY2ZqU3U4MXVVVGpqZkNlWUVfalQwNkhIN1ZiaXNpRU91TkdJZVhaMjZrR0RZcVoxZw": {
-  "airline": "트리니티",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "[항공 레이더] 에어부산·트리니티항공, 고객 혜택 확대…겨울 국제선 특가·인스타 쿠폰"
  },
  "CBMiVEFVX3lxTE5LM0JOLU5qTEZxVUdYcGI2eVB0SnhRWDc0QkVLVzA0dHhDdXlIdUotMDVvcl9pbXBhdmE1Rnk4STJSU1VKR2IxZVVvZzh2RFZzSGFuZA": {
   "airline": "트리니티",
@@ -119,12 +83,6 @@
   "date": "2026-12-06",
   "notified": false,
   "title": "트리니티항공, 12월 국제선 항공권 결제 할인"
- },
- "CBMiWEFVX3lxTE5DZkpyRTYwSUJ5Y1g0SDEwOUVxdkRnblJKbE4xZW1JV0xXZmZnNjdpQ3NJaVNoMFd2UG1xazZEaTd6R1FEMl8wZ045YnhsUE8yUWNWaHhHWG0": {
-  "airline": "트리니티",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "팔로워 늘면 항공권 할인도 커진다…트리니티항공, SNS 이벤트"
  },
  "CBMiWkFVX3lxTE1Eb0dZUFc1c3dqT0J3eEE1R1hoU1M2V0F2VFJBc2lMTkQ3TUpSV2c5aG5adVdzVFJzemJDN2lZVXlDYUxnYkVud3c2TEpYckZ5Z3VkMGNOOUtRQQ": {
   "airline": "트리니티",
@@ -176,12 +134,6 @@
   "notified": false,
   "title": "트리니티항공, 12월 KB국민카드 국제선 결제 할인 프로모션 전개"
  },
- "CBMiXkFVX3lxTE02c092LVNBYTZYRGk0SEdSTF9EeTBnSHI5VXd6dWZVMjVwc09LRXg5SU9OUHhjemFDSmk5d1k3OFc3R0ZuX1pGdTNUUGU3TGMxbFBGYjdCVlUtNmZ3ZUE": {
-  "airline": "에어프레미아",
-  "date": "2026-11-26",
-  "notified": true,
-  "title": "에어프레미아, 닝보 노선 주 3회 운항…취항 기념 할인"
- },
  "CBMiXkFVX3lxTE9BanFINnZBRURwOWFIOTVrcnBudklhaWpjWjkzN1dET2EzM1JKMDBzQlhZV2JNRVg2UGhfUFloY2JNbHhOc29WUXJySEQ5eWkyUHRHSU4xR1pxeVNPbHc": {
   "airline": "트리니티",
   "date": "2026-12-16",
@@ -227,12 +179,6 @@
   "notified": false,
   "title": "[대구소식]트리니티항공, 국제선 얼리버드 프로모션…최대 14% 등"
  },
- "CBMiYEFVX3lxTE4wX2V3eG5Hb0FNcUExNlBIMHR4ajhEMlUwRnZFR0xOUXFiTVI0Qk5pTy1EMFdqX0lucTJuU19SMWFaWV9fUlJ1N1FCRjNYcXhUa2RpWHU5VC1mNVliMVNvWQ": {
-  "airline": "에어부산",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "에어부산, 동계 여행객 겨냥 국제선 항공권 특가"
- },
  "CBMiYEFVX3lxTE5rMFpDYmRPQ3J2cHdoa01kNG43bHpmcjNaNFNBRkExaWtfRS1sLURrNFhYLXJORV9jdmlkbG5ncVMzRldLT3cyN1V6dkZvZmNUSnNPN0tsRlhEOEdQbHpucQ": {
   "airline": "파라타항공",
   "date": "2026-12-07",
@@ -245,35 +191,11 @@
   "notified": false,
   "title": "트리니티항공, 해외 노선 항공권 할인 쏜다…\"최대 12%\""
  },
- "CBMiYEFVX3lxTE9KenUwTldGZGNzc0R4YU1raC1LMWExQlpEU0Y3WUZXcURwSGpzLWZSdXBHTjJqQ2tlWW0zVlA2WG1nbGEzQUZDcURIcnRYZmhWR2lHWmlsUDBvaEFlM2UxZtIBeEFVX3lxTE5LelA1U0ZPN2ZCVGdwS0QxTGd0VU1xd3pfRWpzMHRtWVVBTXNaS3dmTmdBeWI5UTBHRlJjamZhR2ZTaTlSd3YzQlZqWmN1RGVBUXEtbHF5X2x6aGlrcmdISkh2cEJNVGU4OE1YSWpKa3VUSF8yLXNneA": {
-  "airline": "트리니티",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "[대구소식]트리니티항공, 국제선 할인 인스타 팔로우 이벤트 등"
- },
- "CBMiYEFVX3lxTFB4cFJZQmw0NkZ2ZXZqbXBURTFXUkF6ZVpfVVh0SnNpcjVFdWxHYkFmcG4xemotaEJHOU1oV3JUVFpzd3N6em5BOXZZU1pBeURoYTgxWnRQZk01cHliUDN2eNIBeEFVX3lxTE8tbE5jSnpVdllGek5aUmQ4X3lxM2FReFZoUjFVM3JmWjItVDB1R3FYOE5vNHlOQ25RS0dVX2VCSU9IUkoxZTdUX0UwUXdVMllFenpnNTN5UmwxNU1kVVdoZGtGWGVSWExZMHBXaXpwYm9fRWllLWlRRw": {
-  "airline": "에어부산",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "에어부산, 겨울맞이 국제선 특가…日편도 8만6900원부터"
- },
- "CBMiYEFVX3lxTFBtZkxLQTliV2ZEcEZVM3JQQzNwUnJlTXhPSFFGVk9URVBhd0c5Z2dHcmdmZEhIUXBrNm1OeHYxT2pVVFljOFYxZTBiY1poMzFLemJkNFg5cDhTc0ZxRUFNcdIBYEFVX3lxTFBtZkxLQTliV2ZEcEZVM3JQQzNwUnJlTXhPSFFGVk9URVBhd0c5Z2dHcmdmZEhIUXBrNm1OeHYxT2pVVFljOFYxZTBiY1poMzFLemJkNFg5cDhTc0ZxRUFNcQ": {
-  "airline": "에어부산",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "에어부산, 겨울맞이 국제선 28개 노선 특가 행사"
- },
  "CBMiYkFVX3lxTE14VDhRM1BQLVVxMTBQVkp3UXFjc3NqMUgwYlZUUWVhcWV1Rm9laVVpVkgzUElhaF9XLWExT3hZQTc1ZWJGT3VXbWpHdmRDWmVCbzliNXIydTZQaVpwSEp5U05n": {
   "airline": "에어프레미아",
   "date": "2026-12-07",
   "notified": false,
   "title": "에어프레미아, 한국행 항공권 할인 행사"
- },
- "CBMiYkFVX3lxTE9GcGZwUERYM2ZDbDFNT3JKRUVRYWpZN1IxZUh2aGVGMFdnb21xVVM0aHZ1U2ZHZ0tsM2lrUjdKSlRDLWF6WlpiSjNaZUoyT2dIYzU5ODM5YjdIT29kRHhONXdR": {
-  "airline": "트리니티",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "트리니티항공, 고객 참여형 국제선 할인 이벤트 진행"
  },
  "CBMiZEFVX3lxTE04a0RJZlNUX2dzOG5SVTZ0WG5oZ2UzTHFxM2tOcE5JdXBkb1diVjFGWkFnNk9MbW01QzloaXZSeVByeGJ2X0NCOHlIU0gwRGlZSEJocXYxQmZ3Uk52MWFYdmdKVjk": {
   "airline": "진에어",
@@ -298,12 +220,6 @@
   "date": "2026-12-02",
   "notified": false,
   "title": "진에어, 겨울 여행 수요 겨냥…국내선 운임·국제선 부가서비스 할인"
- },
- "CBMiZEFVX3lxTE5KZ2RfaFR0OVdwQTJ5TG04eTNod1lxTXhTWGJiSlVpcXNQbG5femY3cUZRX29jVjNSSlJOUHpiNHQzUkVMamNrZmY0RWhsNVNoQWMwTkhfYXJkSW9BR0Z6RHc2VW8": {
-  "airline": "에어프레미아",
-  "date": "2026-11-26",
-  "notified": true,
-  "title": "에어프레미아, 인천~닝보 신규 취항 기념 항공권 프로모션"
  },
  "CBMiZEFVX3lxTE81TF9Ud1ZqdXhiMG9nZXM3bkU1TzlKMVRMUWtmMW1lX1dDOVlncWtjRE5mcXZZVEhhT0FUWGoyMk8tOXBfU3BkNHdPeVZBYlFnak9VN2JxSjdhMXcySGZwY012bHQ": {
   "airline": "파라타항공",
@@ -353,24 +269,12 @@
   "notified": true,
   "title": "에어부산, 광저우발 입국객 환영→에어프레미아, 전 노선 크리스마스 할인"
  },
- "CBMia0FVX3lxTE00TzdKTkVvVzRRQk1HYm5KXzRIaU9FSDZwYWFZejFtWWZJY0FXcTJxczNZQUxzZlVIQ1pMNkpES3Fub0tERkVFRGV1ZFUyOXl3U294c2wwSFJ1WGh3ZXY5SkFWV0NFWGV1YTR3": {
-  "airline": "에어부산",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "에어부산, 겨울맞이 국제선 특가 프로모션 진행"
- },
  "CBMia0FVX3lxTE0wRXFMMVQ0TmNBZnVlcGc4bFFzR2hXeUc0bUQyZzBFZXVUU2REaHBRdHlUeVZPaHpKWEJ3OUNHNkR2UHF1RWdDOVZPZFVFbmRNb3dmTGFkNGhPOFRnUkFRX3F4WkZzUFpiTUVv": {
   "airline": "트리니티",
   "date": "2026-12-13",
   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0wRXFMMVQ0TmNBZnVlcGc4bFFzR2hXeUc0bUQyZzBFZXVUU2REaHBRdHlUeVZPaHpKWEJ3OUNHNkR2UHF1RWdDOVZPZFVFbmRNb3dmTGFkNGhPOFRnUkFRX3F4WkZzUFpiTUVv?oc=5",
   "notified": false,
   "title": "트리니티항공, 국제선 얼리버드 프로모션 진행"
- },
- "CBMia0FVX3lxTE10MmpPaXVObG9Ma2tLaXYtTjZZRVcyZ0Z1R2JVdVBDM3phYVpaSElFdS1WRUt3UDVxQnpaRzlrSFV1MVU1OHBVa3pmTDNESkI5eGRpOExLOVRTdjc4dF8tX2RqYnIzVVJhc29r": {
-  "airline": "에어프레미아",
-  "date": "2026-11-26",
-  "notified": true,
-  "title": "에어프레미아, '닝보 신규 취항 기념할인' 돌입…아시아 노선 전격 확대"
  },
  "CBMia0FVX3lxTE15NjVXcmtlbTJ1MzhWTF81VUJib1otRUhDaGR2QnhrQm9ENTZZcHRvMjNKWXZyZF8wRU9YLTdtNFZ2VkE4VEMtaHc1aTliY3hTZUpob09uNDZIbng1eF91aWhHcWNvN2Qtclo0": {
   "airline": "트리니티",
@@ -383,12 +287,6 @@
   "date": "2026-12-05",
   "notified": false,
   "title": "“항공권부터 현지 교통까지”…트리니티항공, 연말 프로모션"
- },
- "CBMia0FVX3lxTE1sdGE5UElBX3lWNUUzQkhkTm5Ib1Q5WDBXVFd5bWliU0xTaXJtNE16cnBVbTBSdVVzam1Cd0hWLV9wQ1pveldjakYxRGhqSGIwY1N6RjltYkFXZ1pVTzlZbGlDOGk4YWRLT2ZF": {
-  "airline": "에어프레미아",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "에어프레미아, 닝보 취항 할인...“중국 노선 경쟁력 키워 나갈 것”"
  },
  "CBMia0FVX3lxTE5kOFQ5Y3hhLXNDeWViUlJZT21sN1QtdTFja3lENWtZbWk2MkZncDRRVkUyTW9SVXphb0VXbXRfbThpelFpQ0tseFlLWmdteDNmbUdLZE8zTHdMTk5LR3VFUENieXFOa0hIX1hN": {
   "airline": "진에어",
@@ -408,12 +306,6 @@
   "date": "2026-12-02",
   "notified": false,
   "title": "트리니티항공, 13일까지 해외 노선 항공권 할인 프로모션… 최대 12% 혜택"
- },
- "CBMia0FVX3lxTE95OXVPNlhSa3BfOTFNcExUYjFTX2d3OEVLX2lKNUVLdVVxM1U3cEZKRS1YX0VXd0xNMUZBY2d0UXhqNUdsMGRlMjhWY0ljQU1USnhyVThKVWswd3JFZElOU2RDVV9xai1OQ1RB0gFvQVVfeXFMTUpSVEtlV2VYc29taUNkX0E1S1cxR1U2SFpPUzBuMlZyMFVLazZVQ29BWEJCdnF5OVE1Z1FIUkxfSHhTUkJ1M3pWcUV4TnIyOTZoMm5DdlZRczdScC1PLXFNWlpIQ3l3N3MtZjhwZVI0": {
-  "airline": "에어부산",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "에어부산, 국제선 특가 행사... “시즌 여행 준비하는 고객 위해 마련”"
  },
  "CBMia0FVX3lxTE9iRlN0V25XaHJsbTgtR1l4d0hxUVgzRmlSNU9UZVc2WGtscDN1YV9XOEJjTmkyZzB2azNJYTd1djlDdmdZeHQ0NkVKaGhqTVNWeVlFZzVaak9ZVjJySzJlX3pfVEJVSHZmaHZN": {
   "airline": "트리니티",
@@ -524,12 +416,6 @@
   "notified": false,
   "title": "[항공 라운지] 트리니티∙제주항공∙진에어…마카오 매일 운항, 겨울 특가에 외투는 공항에"
  },
- "CBMiakFVX3lxTFBYeVVPNHAycXVvbU5udi0yUEtvblVIWnl1X1piVnotVnZkRFNvekZ3YWdTa2c3R0pDUmxnMkNvNVhwRWVPdVJsRUF6WGFEeHVidDVreHZkOVlBUml3bTJvclVteVZmTHBZaVHSAW5BVV95cUxPWlBGdlgtRkd0bjlsZldwVldmaXEyMUlxbjVieUVVSnNfNGhvVFcxRTA4RDJqYjdyMmVVbWZRWmk5eXNkQmIxUXF2MUxBcjM3SjJQdWxha0tjRkFiNWFNbGExTVZ3WWE0U01CTjRCdw": {
-  "airline": "에어부산",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "부산~일본 8만6900원부터…에어부산, 겨울 국제선 28개 노선 특가"
- },
  "CBMiakFVX3lxTFBqTXI1eDlTbTcxSkVfRnhvUzdrYlota0JNb0pfUnltQTQxZXNaNzNOX3ZpbFg5QXpyWXRmTnBOZXBXTTYtekMwRVBXWE0yNmh6aUpBOXM4eF9nSUppUm4zQ3g2Qm5HOGZHcEE": {
   "airline": "트리니티",
   "date": "2026-12-04",
@@ -600,18 +486,6 @@
   "notified": true,
   "title": "에어부산 KB 할인, 도쿄도 출발지 따라 2만원·3만원 갈린다"
  },
- "CBMibEFVX3lxTE5QcldvWTJON1czVE1hMW90NDJOM1VKelFvVlJBVXBWWnlxM3BqWTRtSkVfTmU3bGZCT2JETi1RXzZSWmY3VlZLVzMzVDE5TzVzVER2TTJoMW9NRFhSTTltZzVxZUZiRGdrR0xGSw": {
-  "airline": "에어프레미아",
-  "date": "2026-11-26",
-  "notified": true,
-  "title": "에어프레미아, 첫 중국행은 닝보…항공권 최대 20% 할인"
- },
- "CBMibEFVX3lxTE5tR1E0TWd2QkZjVkM1OWlhN194NEt6UEp1SjNsa0tub2RBbTM0eGNyejhFT1J5dmhBbjlpc2lXelRnV0h4d0F0TTdFc05lOXpJU2Q1T01vOUpwSWt6RUh6bmR0VDJzU1NUNzFaVQ": {
-  "airline": "에어프레미아",
-  "date": "2026-11-26",
-  "notified": true,
-  "title": "에어프레미아, 첫 중국 정기노선 ‘인천~닝보’ 취항 … 최대 20% 할인"
- },
  "CBMibEFVX3lxTE5xZ09fVEZwWmhqYlRrYjNIYXk1VEJZeFJ0WVVIYy1KQmpvaHdDS0JpUnA2TWxiUVBzQTZZWm5CT0N2WUtueTEyVVNFVmxTR0lVQkE1M29nX3JBN29TLWVWcDllSktodjZjVHQtdA": {
   "airline": "트리니티",
   "date": "2026-12-15",
@@ -660,12 +534,6 @@
   "date": "2026-11-27",
   "notified": false,
   "title": "에어부산 일본 8만6900원, 26일 11시 닷새 특가"
- },
- "CBMibkFVX3lxTE1VSXRKOXZxRHc0ak84cVplX1pKUkJFMFROcnN3WjJNOXFfaU1rUXVIdjhDZno1cmpLakxtaTFTV2F6Q0t5V3hBV1Y4X2pqbkpBT1RDT3BySEtTMjNqSWxBNWo5SjlkQnQtSHE3dVpR": {
-  "airline": "트리니티",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "트리니티항공, 국제선 탑승률 90%… SNS 팔로워 확대에 최대 10만 원 할인"
  },
  "CBMibkFVX3lxTFBnelJJZUZOSHhsZlBuRk5La3l0eXpQWEs5NGFwSTV2bzNLQ25EVDVaXzdmbmVKUnpScDkxNFJsRDFBYzlSLTN3cGQxQ1A5T1ZuSTVSeFdoT0FvRHhLT25nMEFCbUNXcFBRdGNVMktB": {
   "airline": "대한항공",
@@ -781,23 +649,11 @@
   "notified": false,
   "title": "유럽 기차·투어 할인 혜택 더했다···트리니티항공 ‘연말연초’ 항공권 할인"
  },
- "CBMickFVX3lxTE5vNHdWMklJa1VtWFhVcDZEeVFEM2xTVUNaMFd6bHI3QkF2bnN0azJkczdWOWM5ZFdicWVBZXBjRXBtOFFhemttMGRFSTN2c2pZQWE2YjhzZkMzOUFqNXA4N1ZZUmZWeGItRVJvRm9rNUFkUQ": {
-  "airline": "트리니티",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "트리니티항공, 인스타그램 팔로우 이벤트...국제선 최대 10만원 할인"
- },
  "CBMickFVX3lxTE9YRV9VUzk0LUk3SkRiN09xVkZfNWJOaUN3cmt0RmRuQkQ4cWxmS2JBUV9oNS1oYUR6MWhEeG8tN05pU0U2U19NdGF3X3RCSnNHb1ViTXhDMVNmR0lKVFRYbWxNS2gyVnk2VXNZTHByNG1hQdIBdEFVX3lxTE9fYnBLVjdvcGktRllHR01Cby0ycXQzdV9qRVc1UjFFNU1zZnFvZUhzeGV4VHRPZXc5dEFteEJBNVM2cktyb3FyRDJHZEFURDJ0YVZld25UcmtNRVJxcVFSOTdQWEp2cGJTVUFwMGswclc5SWJ1": {
   "airline": "트리니티",
   "date": "2026-12-05",
   "notified": false,
   "title": "‘항공권 구매부터 여행 준비까지’···트리니티항공 12월 할인 행사"
- },
- "CBMickFVX3lxTE9haU0zcXRkZHo3M2ZrblBrMm1odG1laGVYMENQLUtMdE5vWFM2cEhVbjA0ZnZNNXNCSWVqOXl0WU9lSmF2WE5GbmdfbEhLalJCd3AxNm1yOXZDVWtDMUFDRUFuUlhJX2JrZ252dFVwYld4UdIBckFVX3lxTE9haU0zcXRkZHo3M2ZrblBrMm1odG1laGVYMENQLUtMdE5vWFM2cEhVbjA0ZnZNNXNCSWVqOXl0WU9lSmF2WE5GbmdfbEhLalJCd3AxNm1yOXZDVWtDMUFDRUFuUlhJX2JrZ252dFVwYld4UQ": {
-  "airline": "진에어",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "진에어, 2006~2008년생 겨냥 항공권 할인…청춘 여행 수요 잡는다"
  },
  "CBMickFVX3lxTFB2cFdWWG9BYXdNNlpfX2dYVEtfeENXV2dYbDFQbkNEOFlXUjNzWWhiX2tSd3dva3FITlNsSlUxSndiUVc3N21SVU0tSFR0d0MwaUlMdUtBVkk5cExCei1vZ2NZUFFHXy1aQlNPaXZfVFBUd9IBckFVX3lxTFB2cFdWWG9BYXdNNlpfX2dYVEtfeENXV2dYbDFQbkNEOFlXUjNzWWhiX2tSd3dva3FITlNsSlUxSndiUVc3N21SVU0tSFR0d0MwaUlMdUtBVkk5cExCei1vZ2NZUFFHXy1aQlNPaXZfVFBUdw": {
   "airline": "트리니티",
@@ -855,12 +711,6 @@
   "notified": false,
   "title": "내년 여행 항공권 미리 산다…트리니티항공 국제선 얼리버드 프로모션"
  },
- "CBMihwFBVV95cUxPVVB0ekdVVER1T0x6aXEtTF9QUU1vQlgyXzJpbEF5R2JjZU1xWVlkcVFLWHA2c1diZ2tQTE9CTUlHUUxUOHIyNnRSTWxkNW9ncWIyWmphVjg2eHJTUEkwSEVUa012YzlNTVVLcmlvOEQtbnFocF9zam9mX29PUjU4U09VM2ZGcXc": {
-  "airline": "에어서울",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "에어서울, 일본 쇼핑 혜택 확대…해외발 인천행 항공권 최대 97% 할인"
- },
  "CBMiiAFBVV95cUxNbXR6QTNjNnNBc2xhdjMzUlpVOTFKdVJWdjVocFRRWDZDcFRsZ1c2VDJfNkJISGt6UW55VUFkU1BjZUhaYmlreUlYbGF5Rld3Q0FvbTdYQkdZdkE4dVhhU1Y0aHZyMnpEYlR0bGphU3hKSWdSWnU5NlpwcUV3QTAtX183T0tELXlB": {
   "airline": "에어서울",
   "date": "2026-12-10",
@@ -873,23 +723,5 @@
   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPbXFzanRlZzZNYTFuYUtfUmNSZkdneGEtMFNEZkMtNXVuejJ4ZGZWY3RIWXRQRjlqaHpDS1RjRVc1OFhGZDNLY3ptTkhEQ1k3NlFOYTluc0FhWXpYeDVlTjdYN21keW1Wa0dXSlREcXBOT0RPbFUtRlBXQzUzUnY4TTEwYURxd19aemc?oc=5",
   "notified": false,
   "title": "트리니티항공, 2027년 국제선 얼리버드… 다낭 14% 할인·최대 4만원 쿠폰"
- },
- "CBMijAFBVV95cUxOS1h5Y1VfMzJZT2VNdEtyVFY0RTFvWDNJdmo3MjJoMDBvcGRQZjhmYXRvNVQxOUREckxyQUdqaXNfenJDLVoyS2tnZTY3YWZybURCMlhsUnk2amp1UjBiQ190bFh5ZUFVN1VENUtESlB5cnppdFo5cTdIZHpHcVdWQmlYcFpKaXFNdS1zVw": {
-  "airline": "트리니티",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "트리니티항공, 고객 참여형 SNS 이벤트… 국제선 항공권 최대 10만원 할인"
- },
- "CBMijgFBVV95cUxQbDRKNXBJUVdYYkh3Y3JkU3NDc0xweTFUckxvbnJTU2NVV192U2NVMGhCTkRqNDRoV09OYzBwMmF2MXNkN1MxUHJ4dTNTZXhNVWhoaHdSM3I2M1h6UUstVXIwdFNEVFJxbkxSMmxMUl9Mald6dF81SHIwdWVJcFk1T1RHSU1uUEs4LTljS3h3": {
-  "airline": "에어부산",
-  "date": "2026-11-26",
-  "notified": false,
-  "title": "에어부산, 겨울맞이 국제선 특가… 일본 편도 8만6900원부터"
- },
- "CBMimAJBVV95cUxPTmtpTVhMWjVuTGZocG5PRzJCNEthS3NId2c4YmMyUHBsWWFLVF9iei1PX3d3Y21GdFhld0M4MkJkS3Q2djk4TWNaS0wyUTlTbmtVMzBPaVpXeWVHekRkZHd4dGhSdUFMS2VIRm8wMnBEamhUbWFIaTVhd0tlVEZGb2tBeklKOGhNT3o2dFR0MjBkQlNPc0x5dWxzSzVsX2Zyd1pwenAzeHlmdUJtdXFERDJaT3RnQ3ZGaXdtZk05Sl92QzdpaVZIUGx5dXd3aGlfV0U5M2t6WDdCRjVtWlRxV1BsZVRiUzZGUnJ6M05xWHZvTlZKakFtLW1BTHpyOHRlMEVNMXZCa1RrTzhRLW8tYlU5SXQwWDRX": {
-  "airline": "에어프레미아",
-  "date": "2026-11-26",
-  "notified": true,
-  "title": "에어프레미아, 첫 중국 노선 닝보 취항…최대 20% 할인"
  }
 }
