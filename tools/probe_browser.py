@@ -1,40 +1,61 @@
 """진단용: GitHub Actions에서 브라우저로 Google Flights 결과가 나오는지 확인."""
-import asyncio, json, sys
+import asyncio, json
+from urllib.parse import quote
 from playwright.async_api import async_playwright
 
-URLS = {
-    "ui_tfs": "https://www.google.com/travel/flights/search?tfs=CBwQARoeEgoyMDI3LTAxLTA5agcIARIDSUNOcgcIARIDS0lYQAFIAXABggELCP___________wGYAQI&hl=ko&curr=KRW",
-    "old_tfs": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDEtMDkoAGoFEgNJQ05yBRIDS0lYQgMBAQJIAZgBAg==&hl=ko&curr=KRW",
-    "q": "https://www.google.com/travel/flights?q=Flights%20to%20KIX%20from%20ICN%20on%202027-01-09%20oneway&hl=ko&curr=KRW",
+Q = {
+    "plain": "Flights to KIX from ICN on 2027-01-09 oneway",
+    "pax": "Flights to KIX from ICN on 2027-01-09 oneway nonstop for 2 adults and 1 child",
 }
+
+
+def url(q):
+    return f"https://www.google.com/travel/flights?q={quote(q)}&hl=ko&curr=KRW"
+
+
+def show_body(body: str):
+    print("BODY_HEAD", body[:300].replace("\n", "\\n"))
+    try:
+        txt = body.split("\n", 1)[1] if body.startswith(")]}'") else body
+        # 길이 프리픽스 줄 제거 시도
+        lines = [l for l in txt.split("\n") if l.startswith("[")]
+        outer = json.loads(lines[0])
+        inner = json.loads(outer[0][2])
+        print("INNER_LEN", len(inner), [type(x).__name__ for x in inner])
+        for i in (2, 3):
+            blk = inner[i] if len(inner) > i else None
+            if blk and blk[0]:
+                print(f"SECTION{i}", len(blk[0]))
+                item = blk[0][0]
+                print(" ITEM0", json.dumps(item, ensure_ascii=False)[:1500])
+    except Exception as e:
+        print("PARSE_ERR", repr(e))
+
 
 async def main():
     async with async_playwright() as pw:
         b = await pw.chromium.launch()
-        for name, url in URLS.items():
+        for name, q in Q.items():
             ctx = await b.new_context(locale="ko-KR", viewport={"width": 1300, "height": 900})
             p = await ctx.new_page()
-            rpcs = []
+            bodies = []
+
             async def on_resp(r):
-                u = r.url
-                if "FlightsFrontendService" in u or "batchexecute" in u:
+                if "GetShoppingResults" in r.url:
                     try:
-                        body = await r.text()
+                        bodies.append(await r.text())
                     except Exception:
-                        body = ""
-                    rpcs.append((u.split("?")[0].split("/")[-1], u.split("rpcids=")[1].split("&")[0] if "rpcids=" in u else "", len(body)))
-                    if "GetShoppingResults" in u or len(body) > 20000:
-                        open(f"probe/{name}_{len(rpcs)}.txt", "w").write(u + "\n" + body)
+                        pass
             p.on("response", on_resp)
-            await p.goto(url, wait_until="domcontentloaded", timeout=60000)
-            await p.wait_for_timeout(20000)
+            await p.goto(url(q), wait_until="domcontentloaded", timeout=60000)
+            await p.wait_for_timeout(15000)
             t = (await p.inner_text("body")).replace("\n", " | ")
-            i = t.find("₩")
+            i = t.find("결과 로드 중")
             print("=====", name, "final:", p.url)
-            print("WON", i, t[max(0, i - 300): i + 600] if i >= 0 else t[:500])
-            print("RPCS", rpcs)
-            await p.screenshot(path=f"probe/{name}.png")
-            open(f"probe/{name}.html", "w").write(await p.content())
+            print("TEXT", t[i: i + 700] if i >= 0 else t[:400])
+            print("BODIES", [len(x) for x in bodies])
+            if bodies:
+                show_body(bodies[-1])
             await ctx.close()
         await b.close()
 
