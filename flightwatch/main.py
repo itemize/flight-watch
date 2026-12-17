@@ -106,6 +106,7 @@ def main() -> int:
     pool = ThreadPoolExecutor(max_workers=int(cfg.get("workers", 3)))
     stats = {"ok": 0, "fail": 0}
     errors: list[str] = []
+    failed: set = set()  # 조회가 실패한 (구간, 날짜) — 이 일정은 이전 목록을 유지
     # 이 시간이 지나면 남은 조회를 건너뜀 (Actions 제한 시간 전에 기록을 저장하도록)
     deadline = time.time() + float(cfg.get("time_budget_min", 30)) * 60
 
@@ -123,6 +124,7 @@ def main() -> int:
                 stats["ok"] += 1
             except Exception as e:
                 out[k] = []
+                failed.add(k)
                 stats["fail"] += 1
                 errors.append(str(e))
         return out
@@ -183,7 +185,10 @@ def main() -> int:
 
     # 웹페이지용 목록: 이번에 검색한 일정만 갱신 (대부분 실패한 실행은 이전 목록 유지)
     if not args.dry_run and not mostly_failed:
-        searched = {f"{o}-{d}-{t.depart}-{t.ret}" for o, d in routes for t in trips}
+        # 조회가 실패(시간 초과 포함)한 일정은 '검색 안 함'으로 보고 이전 결과를 남긴다
+        searched = {f"{o}-{d}-{t.depart}-{t.ret}" for o, d in routes for t in trips
+                    if (o, d, t.depart.isoformat(), t.min_depart_hour) not in failed
+                    and (d, o, t.ret.isoformat(), 0) not in failed}
         site.write_deals([site.deal_dict(d, origin_name_of(d), city_of(d), url_of(d), d in fresh) for d in deals],
                          searched, datetime.now(KST), budget, pax, end.isoformat(), partial=stats["fail"] > 0)
 
