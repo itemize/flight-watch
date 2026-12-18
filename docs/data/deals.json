@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T05:40+09:00",
+ "updated": "2026-12-18T13:58+09:00",
  "budget": 1000000,
  "passengers": {
   "adults": 2,
@@ -7,5 +7,37 @@
  },
  "end_date": "2027-03-01",
  "partial": true,
- "deals": []
+ "deals": [
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "TAO",
+   "city": "칭다오",
+   "japan": false,
+   "trip": "1박2일(토~일)",
+   "depart": "2027-02-20",
+   "ret": "2027-02-21",
+   "total": 964262,
+   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMjAoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDItMjEoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
+   "new": false,
+   "out": {
+    "date": "2027-02-20",
+    "dep": "20:00",
+    "arr": "20:50",
+    "duration": 110,
+    "airline": "제주항공",
+    "flight_no": "7C8403",
+    "price": 399000
+   },
+   "back": {
+    "date": "2027-02-21",
+    "dep": "21:50",
+    "arr": "00:20",
+    "duration": 90,
+    "airline": "제주항공",
+    "flight_no": "7C8404",
+    "price": 565262
+   }
+  }
+ ]
 }
