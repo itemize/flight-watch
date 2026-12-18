@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T23:47+09:00",
+ "updated": "2026-12-19T05:23+09:00",
  "groups": [
   {
    "airline": "에어서울",
@@ -44,12 +44,6 @@
     {
      "date": "2026-11-28",
      "title": "[하늘길] 12월 1주, 겨울맞이 국제선 특가…에어부산 외 3가지 항공",
-     "link": null,
-     "notified": false
-    },
-    {
-     "date": "2026-11-27",
-     "title": "에어부산 일본 8만6900원, 26일 11시 닷새 특가",
      "link": null,
      "notified": false
     }
@@ -238,18 +232,6 @@
      "title": "진에어, 국제선 부가서비스 할인쿠폰 5종 발급...12월 27일까지 운영",
      "link": null,
      "notified": true
-    }
-   ]
-  },
-  {
-   "airline": "대한항공",
-   "star": false,
-   "items": [
-    {
-     "date": "2026-11-27",
-     "title": "괌정부관광청·대한항공, 겨울 괌 프로모션…항공권 혜택 펑펑",
-     "link": null,
-     "notified": false
     }
    ]
   }
