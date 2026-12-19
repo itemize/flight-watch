@@ -38,6 +38,10 @@ class FetchError(Exception):
     pass
 
 
+class EmptyResult(Exception):
+    """여러 번 다시 조회해도 항공편 0건. (Google이 가끔 빈 결과를 줘서 진짜 0건인지 알 수 없음)"""
+
+
 def _hhmm(value) -> str:
     padded = [*(value or []), None, None]
     return f"{padded[0] or 0:02d}:{padded[1] or 0:02d}"
@@ -119,14 +123,20 @@ def search_one_way(origin: str, dest: str, date: str, passengers: dict,
                    min_depart_hour: int | None = None, retries: int = 3,
                    delay: float = 1.0) -> list[Leg]:
     q = build_query([(origin, dest, date)], passengers, min_depart_hour=min_depart_hour or None)
-    last = None
+    last: Exception | None = None
     for attempt in range(retries):
         try:
             time.sleep(delay * random.uniform(0.5, 1.5))
-            return parse_html(fetch_html(q))
+            legs = parse_html(fetch_html(q))
+            if legs:
+                return legs
+            last = EmptyResult(f"{origin}->{dest} {date}: 항공편 0건")
         except Exception as e:  # 네트워크 오류, 차단, 파싱 오류
             last = e
+        if attempt < retries - 1:
             time.sleep(2 ** attempt * 2)
+    if isinstance(last, EmptyResult):
+        raise last
     raise FetchError(f"{origin}->{dest} {date}: {last}")
 
 

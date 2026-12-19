@@ -21,7 +21,7 @@ import yaml
 
 from . import health, notify, site, state as st
 from .dates import weekend_trips
-from .google import Leg, round_trip_url, search_one_way
+from .google import EmptyResult, Leg, round_trip_url, search_one_way
 from .match import best_deal, ok_leg, sort_deals
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -104,7 +104,7 @@ def main() -> int:
     log(f"오늘 {today} | 일정 {len(trips)}개 | 노선 {len(routes)}개 | 예산 {budget:,}원")
 
     pool = ThreadPoolExecutor(max_workers=int(cfg.get("workers", 3)))
-    stats = {"ok": 0, "fail": 0}
+    stats = {"ok": 0, "fail": 0, "empty": 0}
     errors: list[str] = []
     failed: set = set()  # 조회가 실패한 (구간, 날짜) — 이 일정은 이전 목록을 유지
     # 이 시간이 지나면 남은 조회를 건너뜀 (Actions 제한 시간 전에 기록을 저장하도록)
@@ -122,6 +122,11 @@ def main() -> int:
             try:
                 out[k] = f.result()
                 stats["ok"] += 1
+            except EmptyResult:
+                # 다시 조회해도 0건: 직항이 없는 노선이거나 Google이 빈 결과를 준 것. 이전 목록은 유지
+                out[k] = []
+                failed.add(k)
+                stats["empty"] += 1
             except Exception as e:
                 out[k] = []
                 failed.add(k)
@@ -145,7 +150,7 @@ def main() -> int:
                  if (p := cheapest_out(o, d, t)) is not None and p < budget}
     t0 = time.time()
     backs = run(need_back)
-    log(f"오는 편 {len(need_back)}건 조회 ({time.time() - t0:.0f}초) | 실패 {stats['fail']}건")
+    log(f"오는 편 {len(need_back)}건 조회 ({time.time() - t0:.0f}초) | 실패 {stats['fail']}건 | 0건 {stats['empty']}건")
     pool.shutdown()
 
     deals = []
@@ -166,7 +171,7 @@ def main() -> int:
 
     # 검색이 고장 난 듯하면 경고 (하루 한 번) — 대부분 실패했거나, 성공했는데 항공편이 하나도 없을 때
     legs_found = sum(len(v) for v in outs.values())
-    reason = health.problem(stats["ok"], stats["fail"], legs_found)
+    reason = health.problem(stats["ok"] + stats["empty"], stats["fail"], legs_found)
     broken = reason is not None
     alert_path = Path(args.state).parent / "alert.json"
     if broken:
