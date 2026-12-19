@@ -1,10 +1,16 @@
 {
- "updated": "2026-12-19T22:56+09:00",
+ "updated": "2026-12-20T04:37+09:00",
  "groups": [
   {
    "airline": "에어서울",
    "star": true,
    "items": [
+    {
+     "date": "2026-12-20",
+     "title": "에어서울, 국내선 모든 노선 할인 이",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1Rcm05MVpfQ2tYZWFVTE5JX04tcndkclF1ZmJLbzAxMlByenJlRFQ2QjQ3anZnYkxyZzNwY0FBTzhuV0pyS3VoSnlVSGtSY3F5c3ZiZmVVYWxyZjNzUlhtaWpjVnpjbmE5?oc=5",
+     "notified": true
+    },
     {
      "date": "2026-12-11",
      "title": "에어서울, 인천~다카마쓰 연말연시 특가 프로모션 진행",
@@ -40,12 +46,6 @@
      "title": "에어부산, 광저우발 입국객 환영→에어프레미아, 전 노선 크리스마스 할인",
      "link": null,
      "notified": true
-    },
-    {
-     "date": "2026-11-28",
-     "title": "[하늘길] 12월 1주, 겨울맞이 국제선 특가…에어부산 외 3가지 항공",
-     "link": null,
-     "notified": false
     }
    ]
   },
