@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-22T03:12+09:00",
+ "updated": "2026-12-22T14:11+09:00",
  "budget": 1000000,
  "passengers": {
   "adults": 2,
   "children": 1
  },
  "end_date": "2027-03-01",
- "partial": true,
+ "partial": false,
  "deals": []
 }
