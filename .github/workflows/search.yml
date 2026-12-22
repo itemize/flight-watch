@@ -2,7 +2,7 @@ name: 항공권 검색
 
 on:
   schedule:
-    - cron: "0 */4 * * *"   # 4시간마다 (UTC 0,4,8,... = KST 9,13,17,21,1,5시)
+    - cron: "17 * * * *"    # 1시간마다 매시 17분 (정각은 GitHub가 붐벼서 피함)
   workflow_dispatch:
     inputs:
       budget:
@@ -26,7 +26,7 @@ concurrency:
 jobs:
   search:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
