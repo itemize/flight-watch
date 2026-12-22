@@ -37,7 +37,6 @@ def call(o,d,dow,n,days):
     if j is None: stats["gave_up"]+=1; return []
     if j.get("resultsCount",0)==0:
         stats["empty"]+=1
-        if len(raws)<4: raws.append((o,d,j.get("searchTimeMs"),txt[:300]))
     its=j.get("itineraries",[])
     if len(its)>=15 and len(days)>1:   # 15건 상한에 걸리면 기간을 반으로
         stats["split"]+=1; m=len(days)//2
