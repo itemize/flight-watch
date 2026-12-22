@@ -1,0 +1,34 @@
+name: 웹페이지 배포
+
+# 화면(docs/index.html)을 고치면 검색을 기다리지 않고 바로 배포. 항공권 데이터는 마지막 검색 결과를 그대로 씀
+on:
+  push:
+    branches: [main]
+    paths: [docs/index.html, .github/workflows/pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-only
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: pages
+        uses: actions/deploy-pages@v4
