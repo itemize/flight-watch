@@ -237,7 +237,7 @@ function dealCard(d) {
   const leg = (label, l, date) => `<div class="leg">
       <span class="label">${label}</span>
       <span class="time"><b>${l.dep} ~ ${l.arr < l.dep ? "다음날 " : ""}${l.arr}</b> <span class="sub">${md(date)} · ${esc(l.airline)} ${esc(l.flight_no)} · ${dur(l.duration)}</span></span>
-      <span class="amt">${won(l.price)}</span>
+      ${l.price ? `<span class="amt">${won(l.price)}</span>` : ""}
     </div>`;
   return `<a class="card" href="${esc(d.url)}" target="_blank" rel="noopener">
     <div class="badges">
