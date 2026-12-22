@@ -21,13 +21,21 @@ print("INIT", r.status_code)
 if r.headers.get("mcp-session-id"):
     H["mcp-session-id"] = r.headers["mcp-session-id"]
 s.post(URL, json={"jsonrpc": "2.0", "method": "notifications/initialized"}, headers=H, timeout=30)
-for i, dest in enumerate(["KIX", "FUK", "TAO"]):
-    args = {"flyFrom": "ICN", "flyTo": dest, "departureDate": "01/01/2027", "departureDateTo": "28/02/2027",
-            "nights_in_dst_from": 1, "nights_in_dst_to": 1, "fly_days": "6", "ret_fly_days": "0",
-            "adults": 2, "children": 1, "currency": "KRW", "locale": "ko", "max_sector_stopovers": 0}
+variants = {
+    "simple_eur": {"flyFrom": "ICN", "flyTo": "KIX", "departureDate": "09/01/2027", "returnDate": "10/01/2027"},
+    "simple_krw_3pax": {"flyFrom": "ICN", "flyTo": "KIX", "departureDate": "09/01/2027", "returnDate": "10/01/2027",
+                        "adults": 2, "children": 1, "currency": "KRW"},
+    "range_flydays": {"flyFrom": "ICN", "flyTo": "KIX", "departureDate": "01/01/2027", "departureDateTo": "28/02/2027",
+                      "nights_in_dst_from": 1, "nights_in_dst_to": 1, "fly_days": "6", "ret_fly_days": "0",
+                      "adults": 2, "children": 1, "currency": "KRW", "max_sector_stopovers": 0},
+    "europe": {"flyFrom": "PRG", "flyTo": "BCN", "departureDate": "09/01/2027"},
+}
+for i, (name, args) in enumerate(variants.items()):
     res = parse(s.post(URL, json={"jsonrpc": "2.0", "id": 10 + i, "method": "tools/call",
                                   "params": {"name": "search-flight", "arguments": args}}, headers=H, timeout=120))
-    d = json.loads(res["result"]["content"][0]["text"])
-    best = min(d["itineraries"], key=lambda x: x["price"]) if d["itineraries"] else None
-    print("KIWI", dest, d["resultsCount"], best and (round(best["price"]), best["outbound"]["departureTime"],
-                                                     best["outbound"]["segments"][0]["flightNumber"]))
+    txt = res.get("result", {}).get("content", [{}])[0].get("text", "")
+    try:
+        d = json.loads(txt)
+        print("KIWI", name, d["resultsCount"], d.get("currency"), d.get("searchTimeMs"))
+    except Exception:
+        print("KIWI", name, "RAW", (txt or json.dumps(res))[:400])
