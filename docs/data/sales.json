@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T14:09+09:00",
+ "updated": "2026-12-22T20:48+09:00",
  "groups": [
   {
    "airline": "에어서울",
@@ -128,6 +128,24 @@
    ]
   },
   {
+   "airline": "파라타항공",
+   "star": false,
+   "items": [
+    {
+     "date": "2026-12-22",
+     "title": "[취재후일담] 특가 빠지니 대한항공보다 비싸졌다…파라타항공의 LA행 속사정",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1KWjgySlBYdDBoaGVvR0FRajFnN0tDOE9ON2hJZjJMNEotN29xakVWdzRZcmRYeDB4elo2WUNhR1NpQmNJcmtYeFJ1WGtISzhsRXRVNUx6ZHQ1bFNiUW9oeTJXY1dENzNSdURtNDZn?oc=5",
+     "notified": true
+    },
+    {
+     "date": "2026-12-08",
+     "title": "파라타항공, 양양~상하이 신규 취항 기념 항공권 5만원 할인",
+     "link": null,
+     "notified": false
+    }
+   ]
+  },
+  {
    "airline": "제주항공",
    "star": false,
    "items": [
@@ -176,18 +194,6 @@
     {
      "date": "2026-12-04",
      "title": "에어프레미아, 크리스마스 맞아 미주·아시아 전 노선 프로모션",
-     "link": null,
-     "notified": false
-    }
-   ]
-  },
-  {
-   "airline": "파라타항공",
-   "star": false,
-   "items": [
-    {
-     "date": "2026-12-08",
-     "title": "파라타항공, 양양~상하이 신규 취항 기념 항공권 5만원 할인",
      "link": null,
      "notified": false
     }
