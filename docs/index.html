@@ -147,6 +147,32 @@ a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .week { padding: 20px 20px 8px; font-size: 14px; line-height: 17px; font-weight: 600; color: var(--text-secondary); }
 
+/* 모아보기: 전체 / 취항지별 / 주말별 */
+.seg { display: flex; margin: 12px 10px 0; padding: 4px; border-radius: var(--r-12); background: var(--border); }
+.seg button {
+  flex: 1; appearance: none; border: 0; cursor: pointer; height: 36px; border-radius: var(--r-8); background: none;
+  font-size: 14px; line-height: 17px; font-weight: 600; color: var(--text-secondary);
+}
+.seg button[aria-pressed="true"] { background: var(--bg-surface); color: var(--text-primary); box-shadow: var(--shadow-flat); }
+.seg button:focus-visible, .group summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.groups { display: grid; gap: 10px; padding: 0 10px; }
+.group summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; cursor: pointer; list-style: none;
+  border-radius: var(--r-16); background: var(--bg-surface); box-shadow: var(--shadow-flat);
+}
+.group summary::-webkit-details-marker { display: none; }
+.group .name { font-size: 18px; line-height: 22px; font-weight: 700; }
+.group .name .badge { margin-left: 6px; vertical-align: 2px; }
+.group .info { margin-top: 4px; font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+.group .low { display: flex; align-items: center; gap: 10px; flex: none; font-size: 16px; line-height: 20px; font-weight: 700; }
+.group .low small { font-size: 12px; font-weight: 400; color: var(--text-tertiary); }
+.group .low::after {
+  content: ""; width: 7px; height: 7px; border: solid var(--text-tertiary); border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.group[open] .low::after { transform: translateY(2px) rotate(-135deg); }
+.group .list { padding: 10px 0 14px; }
+
 /* 특가 소식 */
 .airline { display: flex; align-items: center; gap: 6px; font-size: 16px; line-height: 19px; font-weight: 700; margin-bottom: 12px; }
 .airline .hot { font-size: 11px; line-height: 13px; font-weight: 600; padding: 3px 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
@@ -183,6 +209,7 @@ a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     <section id="deals">
       <div id="summary"></div>
       <div id="notices"></div>
+      <div class="seg" id="seg" role="group" aria-label="모아보기" hidden></div>
       <div id="deal-list"></div>
     </section>
     <section id="sales" hidden>
@@ -204,7 +231,10 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const dur = m => `${Math.floor(m / 60)}시간${m % 60 ? " " + (m % 60) + "분" : ""}`;
 const manwon = n => `${(Math.round(n / 1000) / 10).toFixed(1).replace(/\.0$/, "")}만원`;
 
-const state = { origin: "all", trip: "all", japan: false, sort: "price" };
+const state = { origin: "all", trip: "all", japan: false, sort: "price", group: "none" };
+const GROUPS = [["none", "전체"], ["dest", "취항지별"], ["week", "주말별"]];
+const opened = new Set(); // 펼쳐 둔 묶음 (필터를 바꿔도 유지)
+try { const g = localStorage.getItem("group"); if (GROUPS.some(([k]) => k === g)) state.group = g; } catch {}
 let DEALS = null;
 
 const load = name => fetch(`data/${name}.json?t=${Date.now()}`).then(r => (r.ok ? r.json() : null)).catch(() => null);
@@ -291,21 +321,80 @@ function renderSummary() {
   </div>`;
 }
 
+// 출발일이 속한 주말의 토요일
+const sat = s => { const d = toDate(s); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7)); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+function groupBy(list, key) {
+  const m = new Map();
+  list.forEach(d => { const k = key(d); if (!m.has(k)) m.set(k, []); m.get(k).push(d); });
+  return [...m];
+}
+
+function renderSeg() {
+  const el = document.getElementById("seg");
+  el.hidden = !DEALS.deals.length;
+  el.innerHTML = "";
+  GROUPS.forEach(([k, label]) => {
+    const b = document.createElement("button");
+    b.textContent = label; b.setAttribute("aria-pressed", state.group === k);
+    b.onclick = () => {
+      state.group = k;
+      try { localStorage.setItem("group", k); } catch {}
+      renderDeals();
+      document.querySelector(`#seg button[aria-pressed="true"]`).focus({ preventScroll: true });
+    };
+    el.append(b);
+  });
+}
+
+function groupBlock(id, name, info, ds) {
+  const low = Math.min(...ds.map(d => d.total));
+  return `<details class="group" data-id="${esc(id)}"${opened.has(id) ? " open" : ""}>
+    <summary>
+      <div><div class="name">${name}</div><div class="info">${info}</div></div>
+      <div class="low"><span><small>최저</small> ${won(low)}</span></div>
+    </summary>
+    <div class="list">${ds.map(dealCard).join("")}</div>
+  </details>`;
+}
+
 function renderDeals() {
+  renderSeg();
   const list = filtered();
   const el = document.getElementById("deal-list");
   if (!list.length) { el.innerHTML = `<div class="empty">조건에 맞는 항공권이 없어요.<br>필터를 바꿔보세요.</div>`; return; }
-  if (state.sort === "price") {
-    list.sort((a, b) => a.total - b.total || a.depart.localeCompare(b.depart));
+  const byPrice = state.sort === "price";
+  list.sort(byPrice
+    ? (a, b) => a.total - b.total || a.depart.localeCompare(b.depart)
+    : (a, b) => a.depart.localeCompare(b.depart) || a.total - b.total);
+
+  if (state.group !== "none") {
+    const uniq = xs => [...new Set(xs)];
+    let title, blocks;
+    if (state.group === "dest") { // 묶음 순서는 고른 정렬(가격/날짜)을 따름
+      const gs = groupBy(list, d => d.dest);
+      title = `취항지 ${gs.length}곳`;
+      blocks = gs.map(([k, ds]) => groupBlock("d" + k,
+        esc(ds[0].city) + (ds[0].japan ? '<span class="badge jp">일본</span>' : ""),
+        `${ds.length}개 · ${uniq(ds.map(d => esc(d.origin_name))).join("·")} 출발`, ds));
+    } else { // 주말은 항상 가까운 순서
+      const gs = groupBy(list, d => sat(d.depart)).sort((a, b) => a[0].localeCompare(b[0]));
+      title = `주말 ${gs.length}개`;
+      blocks = gs.map(([k, ds]) => {
+        const d = toDate(k);
+        return groupBlock("w" + k, `${d.getMonth() + 1}월 ${d.getDate()}일 주말`,
+          `${ds.length}개 · ${uniq(ds.map(x => esc(x.city))).join(", ")}`, ds);
+      });
+    }
+    el.innerHTML = `<div class="section-title">${title}<small>항공권 ${list.length}개 · 3인 왕복 합계</small></div><div class="groups">${blocks.join("")}</div>`;
+    el.querySelectorAll(".group").forEach(g => g.ontoggle = () => opened[g.open ? "add" : "delete"](g.dataset.id));
+    return;
+  }
+  if (byPrice) {
     el.innerHTML = `<div class="section-title">항공권 ${list.length}개<small>3인 왕복 합계</small></div><div class="list">${list.map(dealCard).join("")}</div>`;
     return;
   }
-  list.sort((a, b) => a.depart.localeCompare(b.depart) || a.total - b.total);
-  // 날짜순이면 주말(그 주 토요일) 단위로 묶음
-  const sat = s => { const d = toDate(s); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7)); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
-  const groups = new Map();
-  list.forEach(d => { const w = sat(d.depart); if (!groups.has(w)) groups.set(w, []); groups.get(w).push(d); });
-  el.innerHTML = [...groups].map(([w, ds]) =>
+  // 날짜순이면 주말 단위로 제목을 붙임
+  el.innerHTML = groupBy(list, d => sat(d.depart)).map(([w, ds]) =>
     `<div class="week">${md(w)} 주말 · ${ds.length}개</div><div class="list">${ds.map(dealCard).join("")}</div>`).join("");
 }
 
