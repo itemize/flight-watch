@@ -46,7 +46,7 @@ def test_sweep_retries_then_counts_failure():
 
     def ask(o, dests, t, pax, cap):
         seen.append(o)
-        if o == "CJJ" or len(seen) < 2:
+        if o == "CJJ" or seen.count("ICN") < 2:
             raise kiwi.KiwiError("x")
         return [itin(o, "KIX", "2027-01-02", "2027-01-03", 5)]
     sw = kiwi.sweep([("ICN", "KIX"), ("CJJ", "KIX")], trips(1), {}, 1000, tries=3, wait=0, workers=1, ask=ask)

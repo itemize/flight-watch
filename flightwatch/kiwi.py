@@ -6,6 +6,7 @@
 """
 
 import json
+import random
 import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -62,7 +63,7 @@ def query(origin, dests, trip, pax, cap) -> list[dict]:
     return decode(r.content).get("itineraries", [])
 
 
-def sweep(routes, trips, pax, cap, group=5, workers=2, tries=5, wait=2.0, deadline=None, ask=query) -> Sweep:
+def sweep(routes, trips, pax, cap, group=5, workers=2, tries=6, wait=1.0, deadline=None, ask=query) -> Sweep:
     """모든 노선×일정에서 cap 이하인 왕복 직항 최저가를 모은다."""
     out = Sweep()
     dests_of = defaultdict(list)
@@ -95,6 +96,7 @@ def sweep(routes, trips, pax, cap, group=5, workers=2, tries=5, wait=2.0, deadli
 
     jobs = [(o, ds[i:i + group], t) for t in trips
             for o, ds in dests_of.items() for i in range(0, len(ds), group)]
+    random.shuffle(jobs)  # 시간이 모자라 못 본 묶음이 늘 같은 날짜로 몰리지 않게
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for (o, _, t), its in zip(jobs, pool.map(lambda j: run(*j), jobs)):
             for it in its:
