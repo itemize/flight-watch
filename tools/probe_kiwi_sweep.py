@@ -18,13 +18,23 @@ def call(o,d,dow,n,days):
     a={"flyFrom":o,"flyTo":d,"departureDate":days[0].strftime("%d/%m/%Y"),"departureDateTo":days[-1].strftime("%d/%m/%Y"),
        "nights_in_dst_from":n,"nights_in_dst_to":n,"fly_days":str(dow),"ret_fly_days":str((dow+n)%7),
        "adults":2,"children":1,"currency":"KRW","max_sector_stopovers":0,"price_to":CAP}
-    t=time.time()
-    r=requests.post(URL,json={"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search-flight","arguments":a}},headers=H,timeout=90)
-    stats["calls"]+=1; stats["http%d"%r.status_code]+=1
-    res=parse(r); txt=res.get("result",{}).get("content",[{}])[0].get("text","")
-    try: j=json.loads(txt)
-    except Exception:
-        stats["bad"]+=1; raws.append((o,d,str(res)[:300])); return []
+    j=None
+    for att in range(3):
+        try:
+            r=requests.post(URL,json={"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search-flight","arguments":a}},headers=H,timeout=90)
+            stats["calls"]+=1; stats["http%d"%r.status_code]+=1
+            res=parse(r); j=json.loads(res["result"]["content"][0]["text"])
+        except Exception as e:
+            stats["err_"+type(e).__name__]+=1; j=None
+            if len(raws)<4: raws.append((o,d,str(e)[:200]))
+            time.sleep(2*(att+1)); continue
+        ms=j.get("searchTimeMs") or 0
+        if j.get("resultsCount",0)==0 and ms<50:   # 검색을 안 한 듯한 즉시 빈 응답
+            stats["fast_empty"]+=1
+            if stats["fast_empty"]<=2: raws.append((o,d,ms,json.dumps(j,ensure_ascii=False)[:700]))
+            time.sleep(2*(att+1)); continue
+        break
+    if j is None: stats["gave_up"]+=1; return []
     if j.get("resultsCount",0)==0:
         stats["empty"]+=1
         if len(raws)<4: raws.append((o,d,j.get("searchTimeMs"),txt[:300]))
