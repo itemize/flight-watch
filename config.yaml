@@ -3,7 +3,7 @@
 # 검색 기간 (귀국일이 이 날짜 이하인 주말만 검색)
 end_date: 2027-03-01
 
-# 인원 (Google Flights 가격은 전체 인원 합산 금액으로 나옴)
+# 인원 (네이버 항공권 성인·어린이 운임을 합산)
 passengers:
   adults: 2
   children: 1
@@ -36,7 +36,7 @@ renotify_drop_ratio: 0.05
 # 요청 설정
 workers: 3            # 동시 요청 수
 request_delay_sec: 1.0
-shards: 1             # 2 이상이면 목적지를 나눠 실행마다 순환 검색
+shards: 3             # 2 이상이면 노선을 나눠 실행마다 순환 검색 (네이버는 조회 1건에 10초 안팎이라 3개로 나눔 → 노선마다 12시간마다 검색)
 time_budget_min: 30   # 검색 최대 시간(분), 넘으면 남은 조회는 건너뛰고 결과 저장
 
 origins:

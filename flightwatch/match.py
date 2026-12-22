@@ -14,10 +14,11 @@ class Deal:
     out: Leg
     back: Leg
     japan: bool
+    fare: int = 0  # 왕복 운임 총액 (편도 가격을 따로 알 수 없을 때)
 
     @property
     def total(self) -> int:
-        return self.out.price + self.back.price
+        return self.fare or self.out.price + self.back.price
 
     @property
     def key(self) -> str:
@@ -51,6 +52,19 @@ def best_deal(trip: Trip, origin: str, dest: str, outs: list[Leg], backs: list[L
     else:
         deal = Deal(trip, origin, dest, pick_out(outs), pick_back(backs), japan) if outs and backs else None
     return deal if deal and deal.total <= budget else None
+
+
+def best_round_trip(trip: Trip, origin: str, dest: str, options: list, budget: int, max_duration: int,
+                    japan: bool, same_airline: bool = False) -> Deal | None:
+    """왕복 조합(naver.RoundTrip) 중 조건에 맞는 가장 싼 것 (없으면 None)."""
+    ok = [r for r in options
+          if ok_leg(r.out, max_duration, trip.min_depart_hour) and ok_leg(r.back, max_duration)
+          and (not same_airline or airline_code(r.out) == airline_code(r.back))]
+    # 같은 값이면 일찍 가고 늦게 오는 편
+    best = min(ok, key=lambda r: (r.total, r.out.dep_time, -int(r.back.dep_time.replace(":", ""))), default=None)
+    if best is None or best.total > budget:
+        return None
+    return Deal(trip, origin, dest, best.out, best.back, japan, fare=best.total)
 
 
 def sort_deals(deals: list[Deal]) -> list[Deal]:

@@ -21,8 +21,8 @@ import yaml
 
 from . import health, notify, site, state as st
 from .dates import weekend_trips
-from .google import EmptyResult, Leg, round_trip_url, search_one_way
-from .match import best_deal, ok_leg, sort_deals
+from .naver import booking_url, search_round_trip
+from .match import best_round_trip, sort_deals
 
 ROOT = Path(__file__).resolve().parent.parent
 KST = timezone(timedelta(hours=9))
@@ -110,59 +110,36 @@ def main() -> int:
     # 이 시간이 지나면 남은 조회를 건너뜀 (Actions 제한 시간 전에 기록을 저장하도록)
     deadline = time.time() + float(cfg.get("time_budget_min", 30)) * 60
 
-    def search(*a):
+    def search(o, d, t):
         if time.time() > deadline:
             raise TimeoutError("검색 시간 초과로 건너뜀")
-        return search_one_way(*a, delay=delay)
+        return search_round_trip(o, d, t.depart.isoformat(), t.ret.isoformat(), pax, delay=delay)
 
-    def run(jobs: dict) -> dict:
-        futures = {k: pool.submit(search, *k[:3], pax, k[3]) for k in jobs}
-        out = {}
-        for k, f in futures.items():
-            try:
-                out[k] = f.result()
-                stats["ok"] += 1
-            except EmptyResult:
-                # 다시 조회해도 0건: 직항이 없는 노선이거나 Google이 빈 결과를 준 것. 이전 목록은 유지
-                out[k] = []
-                failed.add(k)
+    # 노선 × 일정마다 왕복 직항 검색 (가까운 주말부터)
+    t0 = time.time()
+    jobs = [(o, d, t) for t in sorted(trips, key=lambda t: t.depart) for o, d in routes]
+    futures = {(o, d, t): pool.submit(search, o, d, t) for o, d, t in jobs}
+    results: dict = {}
+    for k, f in futures.items():
+        try:
+            results[k] = f.result()
+            stats["ok"] += 1
+            if not results[k]:
                 stats["empty"] += 1
-            except Exception as e:
-                out[k] = []
-                failed.add(k)
-                stats["fail"] += 1
-                errors.append(str(e))
-        return out
-
-    # 1단계: 가는 편 (출발지→목적지)
-    t0 = time.time()
-    out_jobs = {(o, d, t.depart.isoformat(), t.min_depart_hour) for o, d in routes for t in trips}
-    outs = run(out_jobs)
-    log(f"가는 편 {len(out_jobs)}건 조회 ({time.time() - t0:.0f}초)")
-
-    # 2단계: 오는 편 — 가는 편 최저가가 예산 안에 드는 경우만
-    def cheapest_out(o, d, t) -> int | None:
-        legs = [l for l in outs.get((o, d, t.depart.isoformat(), t.min_depart_hour), [])
-                if ok_leg(l, max_dur, t.min_depart_hour)]
-        return min((l.price for l in legs), default=None)
-
-    need_back = {(d, o, t.ret.isoformat(), 0) for o, d in routes for t in trips
-                 if (p := cheapest_out(o, d, t)) is not None and p < budget}
-    t0 = time.time()
-    backs = run(need_back)
-    log(f"오는 편 {len(need_back)}건 조회 ({time.time() - t0:.0f}초) | 실패 {stats['fail']}건 | 0건 {stats['empty']}건")
+        except Exception as e:
+            failed.add(k)
+            stats["fail"] += 1
+            errors.append(str(e))
     pool.shutdown()
+    log(f"왕복 {len(jobs)}건 조회 ({time.time() - t0:.0f}초) | 실패 {stats['fail']}건 | 직항 없음 {stats['empty']}건")
 
     deals = []
-    for o, d in routes:
-        for t in trips:
-            out_legs: list[Leg] = outs.get((o, d, t.depart.isoformat(), t.min_depart_hour), [])
-            back_legs: list[Leg] = backs.get((d, o, t.ret.isoformat(), 0), [])
-            deal = best_deal(t, o, d, out_legs, back_legs, budget, max_dur,
-                             japan=bool(airports.get(d, {}).get("japan")),
-                             same_airline=bool(cfg.get("same_airline", False)))
-            if deal:
-                deals.append(deal)
+    for (o, d, t), options in results.items():
+        deal = best_round_trip(t, o, d, options, budget, max_dur,
+                               japan=bool(airports.get(d, {}).get("japan")),
+                               same_airline=bool(cfg.get("same_airline", False)))
+        if deal:
+            deals.append(deal)
     deals = sort_deals(deals)
     log(f"조건 충족 {len(deals)}건")
 
@@ -170,8 +147,8 @@ def main() -> int:
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "")
 
     # 검색이 고장 난 듯하면 경고 (하루 한 번) — 대부분 실패했거나, 성공했는데 항공편이 하나도 없을 때
-    legs_found = sum(len(v) for v in outs.values())
-    reason = health.problem(stats["ok"] + stats["empty"], stats["fail"], legs_found)
+    found = sum(len(v) for v in results.values())
+    reason = health.problem(stats["ok"], stats["fail"], found)
     broken = reason is not None
     alert_path = Path(args.state).parent / "alert.json"
     if broken:
@@ -191,16 +168,14 @@ def main() -> int:
     fresh = st.select_new(deals, state, float(cfg.get("renotify_drop_ratio", 0.05)))
     log(f"새 알림 대상 {len(fresh)}건")
 
-    url_of = lambda d: round_trip_url(d.origin, d.dest, d.trip.depart.isoformat(), d.trip.ret.isoformat(), pax)
+    url_of = lambda d: booking_url(d.origin, d.dest, d.trip.depart.isoformat(), d.trip.ret.isoformat(), pax)
     city_of = lambda d: airports.get(d.dest, {}).get("city", d.dest)
     origin_name_of = lambda d: cfg["origins"][d.origin].get("name", d.origin)
 
     # 웹페이지용 목록: 이번에 검색한 일정만 갱신 (고장 난 실행은 이전 목록 유지)
     if not args.dry_run and not broken:
         # 조회가 실패(시간 초과 포함)한 일정은 '검색 안 함'으로 보고 이전 결과를 남긴다
-        searched = {f"{o}-{d}-{t.depart}-{t.ret}" for o, d in routes for t in trips
-                    if (o, d, t.depart.isoformat(), t.min_depart_hour) not in failed
-                    and (d, o, t.ret.isoformat(), 0) not in failed}
+        searched = {f"{o}-{d}-{t.depart}-{t.ret}" for o, d, t in results}
         site.write_deals([site.deal_dict(d, origin_name_of(d), city_of(d), url_of(d), d in fresh) for d in deals],
                          searched, datetime.now(KST), budget, pax, end.isoformat(), partial=stats["fail"] > 0)
 
