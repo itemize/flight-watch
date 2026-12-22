@@ -19,7 +19,7 @@ from pathlib import Path
 
 import yaml
 
-from . import health, notify, site, state as st
+from . import health, notify, schedule, site, state as st
 from .dates import weekend_trips
 from .naver import booking_url, search_round_trip
 from .match import best_round_trip, sort_deals
@@ -70,6 +70,7 @@ def main() -> int:
     ap.add_argument("--dest", action="append", help="특정 목적지만 (반복 가능)")
     ap.add_argument("--limit-weekends", type=int, help="가까운 주말 N개만")
     ap.add_argument("--budget", type=int, help="예산 덮어쓰기 (테스트용)")
+    ap.add_argument("--max-queries", type=int, help="이번 실행 조회 건수 (기본: config 의 max_queries_per_run)")
     ap.add_argument("--list", action="store_true", help="검색 없이 마지막 검색 결과 전체 목록")
     ap.add_argument("--send", action="store_true", help="--list 결과를 텔레그램으로")
     args = ap.parse_args()
@@ -113,11 +114,20 @@ def main() -> int:
     def search(o, d, t):
         if time.time() > deadline:
             raise TimeoutError("검색 시간 초과로 건너뜀")
-        return search_round_trip(o, d, t.depart.isoformat(), t.ret.isoformat(), pax, delay=delay)
+        return search_round_trip(o, d, t.depart.isoformat(), t.ret.isoformat(), pax, retries=1, delay=delay)
 
-    # 노선 × 일정마다 왕복 직항 검색 (가까운 주말부터)
+    # 노선 × 일정 조합 중 이번 실행에 조회할 것만 고른다 (네이버는 실행 한 번에 50건까지만 답함)
     t0 = time.time()
-    jobs = [(o, d, t) for t in sorted(trips, key=lambda t: t.depart) for o, d in routes]
+    all_jobs = {schedule.key(o, d, t.depart, t.ret): (o, d, t)
+                for t in sorted(trips, key=lambda t: t.depart) for o, d in routes}
+    hist_path = Path(args.state).parent / "searched.json"
+    history = schedule.prune(schedule.load(hist_path), set(all_jobs))
+    now = datetime.now(KST)
+    limit = args.max_queries or int(cfg.get("max_queries_per_run", 45))
+    picked = schedule.pick(list(all_jobs), history, now, budget, limit)
+    never = sum(1 for k in all_jobs if k not in history)
+    log(f"조합 {len(all_jobs)}개 중 {len(picked)}개 조회 (아직 한 번도 안 본 조합 {never}개)")
+    jobs = [all_jobs[k] for k in picked]
     futures = {(o, d, t): pool.submit(search, o, d, t) for o, d, t in jobs}
     results: dict = {}
     for k, f in futures.items():
@@ -135,11 +145,13 @@ def main() -> int:
 
     deals = []
     for (o, d, t), options in results.items():
-        deal = best_round_trip(t, o, d, options, budget, max_dur,
-                               japan=bool(airports.get(d, {}).get("japan")),
-                               same_airline=bool(cfg.get("same_airline", False)))
-        if deal:
-            deals.append(deal)
+        pick_best = lambda limit_: best_round_trip(t, o, d, options, limit_, max_dur,
+                                                   japan=bool(airports.get(d, {}).get("japan")),
+                                                   same_airline=bool(cfg.get("same_airline", False)))
+        cheapest = pick_best(10 ** 12)  # 예산과 상관없이 최저가 (다음 조회 순서를 정하는 데 씀)
+        schedule.record(history, schedule.key(o, d, t.depart, t.ret), now, cheapest.total if cheapest else None)
+        if cheapest and cheapest.total <= budget:
+            deals.append(cheapest)
     deals = sort_deals(deals)
     log(f"조건 충족 {len(deals)}건")
 
@@ -204,6 +216,7 @@ def main() -> int:
 
     if not args.dry_run:
         st.save(state_path, state)
+        schedule.save(hist_path, history)
     return 0
 
 

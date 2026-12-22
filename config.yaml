@@ -36,7 +36,9 @@ renotify_drop_ratio: 0.05
 # 요청 설정
 workers: 3            # 동시 요청 수
 request_delay_sec: 1.0
-shards: 3             # 2 이상이면 노선을 나눠 실행마다 순환 검색 (네이버는 조회 1건에 10초 안팎이라 3개로 나눔 → 노선마다 12시간마다 검색)
+shards: 1             # 2 이상이면 노선을 나눠 실행마다 순환 검색 (지금은 max_queries_per_run 으로 조절)
+max_queries_per_run: 45  # 네이버는 GitHub Actions에서 실행 한 번에 50건까지만 답해서 45건만 조회.
+                         # 오래전에 본 조합부터, 예산에 가까웠던 조합을 더 자주 조회 (flightwatch/schedule.py)
 time_budget_min: 30   # 검색 최대 시간(분), 넘으면 남은 조회는 건너뛰고 결과 저장
 
 origins:
