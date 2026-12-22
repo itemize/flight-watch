@@ -7,7 +7,8 @@
 - 그다음은 마지막 조회 후 오래된 것부터
 - 마지막 최저가가 예산에서 멀수록, 3인 직항이 없었던 조합일수록 덜 자주 (가중치를 낮춤)
 
-기록은 state/searched.json 에 {키: {"at": 시각, "total": 최저가 또는 null}} 로 저장한다.
+Kiwi.com 훑기(kiwi.py)가 되면 그 후보를 먼저 확인하고(pick_candidates), 위 순서는 남는 몫에만 쓴다.
+기록은 state/searched.json 에 {키: {"at": 시각, "total": 최저가 또는 null, "kiwi": 확인 때 Kiwi.com 가격}} 로 저장한다.
 """
 
 import json
@@ -58,8 +59,31 @@ def pick(keys: list[str], history: dict, now: datetime, budget: int, n: int) -> 
     return ranked[:n]
 
 
-def record(history: dict, k: str, now: datetime, best_total: int | None) -> None:
+def pick_candidates(prices: dict, history: dict, now: datetime, budget: int, n: int, recheck_hours: float) -> list[str]:
+    """네이버로 확인할 조합 (n개까지). prices 는 {키: Kiwi.com 최저가}.
+
+    1) 처음 보는 후보와 Kiwi.com 가격이 지난 확인 때와 달라진 조합을 싼 순서로
+    2) 가격이 그대로면 예산 안이던 조합은 recheck_hours, 나머지 후보는 그 두 배가 지났을 때만 오래된 순서로
+    """
+    changed, stale = [], []
+    live = {k for k, e in history.items() if e.get("total") is not None and e["total"] <= budget}
+    for k in set(prices) | live:
+        e = history.get(k)
+        if not e or e.get("kiwi") != prices.get(k):
+            changed.append(k)
+            continue
+        hours = (now - datetime.fromisoformat(e["at"])).total_seconds() / 3600
+        if hours >= recheck_hours * (1 if k in live else 2):
+            stale.append(k)
+    changed.sort(key=lambda k: (prices.get(k) or history[k]["total"], k))
+    stale.sort(key=lambda k: (history[k]["at"], k))
+    return (changed + stale)[:n]
+
+
+def record(history: dict, k: str, now: datetime, best_total: int | None, kiwi: int | None = None) -> None:
     history[k] = {"at": now.isoformat(timespec="minutes"), "total": best_total}
+    if kiwi is not None:
+        history[k]["kiwi"] = kiwi
 
 
 def prune(history: dict, keys: set[str]) -> dict:

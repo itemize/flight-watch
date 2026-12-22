@@ -19,7 +19,7 @@ from pathlib import Path
 
 import yaml
 
-from . import health, notify, schedule, site, state as st
+from . import health, kiwi, notify, schedule, site, state as st
 from .dates import weekend_trips
 from .naver import booking_url, search_round_trip
 from .match import best_round_trip, sort_deals
@@ -116,7 +116,7 @@ def main() -> int:
             raise TimeoutError("검색 시간 초과로 건너뜀")
         return search_round_trip(o, d, t.depart.isoformat(), t.ret.isoformat(), pax, retries=1, delay=delay)
 
-    # 노선 × 일정 조합 중 이번 실행에 조회할 것만 고른다 (네이버는 실행 한 번에 50건까지만 답함)
+    # 노선 × 일정 조합 중 이번 실행에 확인할 것만 고른다 (네이버는 실행 한 번에 50건까지만 답함)
     t0 = time.time()
     all_jobs = {schedule.key(o, d, t.depart, t.ret): (o, d, t)
                 for t in sorted(trips, key=lambda t: t.depart) for o, d in routes}
@@ -124,9 +124,27 @@ def main() -> int:
     history = schedule.prune(schedule.load(hist_path), set(all_jobs))
     now = datetime.now(KST)
     limit = args.max_queries or int(cfg.get("max_queries_per_run", 45))
-    picked = schedule.pick(list(all_jobs), history, now, budget, limit)
-    never = sum(1 for k in all_jobs if k not in history)
-    log(f"조합 {len(all_jobs)}개 중 {len(picked)}개 조회 (아직 한 번도 안 본 조합 {never}개)")
+    # 1) Kiwi.com 으로 전체를 훑어 후보만 추림
+    prices: dict[str, int] = {}
+    swept = False
+    kc = cfg.get("kiwi") or {}
+    if kc.get("enabled"):
+        sw = kiwi.sweep(routes, trips, pax, cap=int(budget * float(kc.get("price_margin", 1.2))),
+                        deadline=t0 + float(kc.get("time_budget_min", 8)) * 60)
+        for (o, d, dep, ret), price in sw.prices.items():
+            k = f"{o}-{d}-{dep}-{ret}"
+            if k in all_jobs:
+                prices[k] = round(price)
+        swept = sw.failed * 2 < sw.total  # 절반 넘게 실패하면 못 믿으므로 아래에서 네이버 순환 조회로 채움
+        log(f"Kiwi.com 훑기 ({time.time() - t0:.0f}초, 호출 {sw.calls}번) | 묶음 {sw.total}개 중 실패 {sw.failed}개 | 후보 {len(prices)}개")
+    # 2) 후보를 네이버로 확인. 남는 몫은 오래된 조합 순환 (훑기가 됐으면 조금만)
+    picked = schedule.pick_candidates(prices, history, now, budget, limit, float(kc.get("recheck_hours", 6)))
+    n_cand = len(picked)
+    room = limit - n_cand
+    if swept:
+        room = min(room, int(kc.get("rotate_per_run", 10)))
+    picked += schedule.pick([k for k in all_jobs if k not in set(picked)], history, now, budget, room)
+    log(f"조합 {len(all_jobs)}개 중 네이버로 {len(picked)}개 확인 (후보 {n_cand}개 + 순환 {len(picked) - n_cand}개)")
     jobs = [all_jobs[k] for k in picked]
     futures = {(o, d, t): pool.submit(search, o, d, t) for o, d, t in jobs}
     results: dict = {}
@@ -149,7 +167,8 @@ def main() -> int:
                                                    japan=bool(airports.get(d, {}).get("japan")),
                                                    same_airline=bool(cfg.get("same_airline", False)))
         cheapest = pick_best(10 ** 12)  # 예산과 상관없이 최저가 (다음 조회 순서를 정하는 데 씀)
-        schedule.record(history, schedule.key(o, d, t.depart, t.ret), now, cheapest.total if cheapest else None)
+        k = schedule.key(o, d, t.depart, t.ret)
+        schedule.record(history, k, now, cheapest.total if cheapest else None, prices.get(k))
         if cheapest and cheapest.total <= budget:
             deals.append(cheapest)
     deals = sort_deals(deals)
