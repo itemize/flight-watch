@@ -5,7 +5,10 @@ from flightwatch import naver
 
 PAX = {"adults": 2, "children": 1}
 DESTS = ["KIX", "FUK", "NRT", "OKA", "TAO", "CTS", "NGO", "TPE", "HKG", "KOJ"]
-DATES = [("2027-01-09", "2027-01-10"), ("2027-01-16", "2027-01-17"), ("2027-01-23", "2027-01-24")]
+DATES = [("2027-01-09", "2027-01-10"), ("2027-01-16", "2027-01-17"), ("2027-01-23", "2027-01-24"),
+         ("2027-01-30", "2027-01-31"), ("2027-02-06", "2027-02-07"), ("2027-02-13", "2027-02-14"),
+         ("2027-02-20", "2027-02-21"), ("2027-02-27", "2027-02-28"), ("2027-01-08", "2027-01-10"),
+         ("2027-01-15", "2027-01-17"), ("2027-01-22", "2027-01-24"), ("2027-01-29", "2027-01-31")]
 
 
 def one(a):
@@ -20,6 +23,12 @@ def one(a):
 
 
 mode = sys.argv[1]
+if mode == "long":
+    jobs = [(d, dep, ret) for dep, ret in DATES for d in DESTS]
+    with ThreadPoolExecutor(3) as p:
+        for i, line in enumerate(p.map(one, jobs)):
+            print("LONG", i, line, flush=True)
+    sys.exit()
 jobs = [(d, dep, ret) for dep, ret in DATES for d in DESTS]
 if mode == "seq":
     for j in jobs[:15]:
