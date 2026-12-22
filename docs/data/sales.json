@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T02:42+09:00",
+ "updated": "2026-12-22T10:59+09:00",
  "groups": [
   {
    "airline": "에어서울",
@@ -50,39 +50,15 @@
    ]
   },
   {
-   "airline": "제주항공",
-   "star": false,
-   "items": [
-    {
-     "date": "2026-12-20",
-     "title": "[하늘길] 12월 4주, 연말 마지막 항공권 할인…제주항공 외 2가지 항공",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5Fb0x5LXRfYzVlZ3JxNkJCSFRCYXZsTGo5RDVLY0lsYUYzWjFTLWpmTFl2NHA0WFcwTzJMN1otd0hsOWoycWlManlZVUJlZXQ4dDJLaW1nUTI0Vm1odGtCLXBHZVJSc2FGamh6R01yUmg?oc=5",
-     "notified": true
-    },
-    {
-     "date": "2026-12-14",
-     "title": "제주항공 웨이하이 9만6700원·싱가포르 13만2300원부터…15일 마감 두 특가",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1JWUEtZzMtaUtiUXowZnY1N1FkOFdTLTdESjA1ajBnUEJ3MGE1M1ZlbGJFN3E4d3JObno2N0JWTzFFU1BERU1rM0lhcmlnWUFSdDJxWEkwUGd6VE4zVFJQZFhTYlltUW03NTJqWg?oc=5",
-     "notified": true
-    },
-    {
-     "date": "2026-12-09",
-     "title": "제주항공 부산~마닐라 할인 9일 마감…50%는 세금 뺀 운임 기준",
-     "link": null,
-     "notified": true
-    },
-    {
-     "date": "2026-12-02",
-     "title": "[항공 라운지] 트리니티∙제주항공∙진에어…마카오 매일 운항, 겨울 특가에 외투는 공항에",
-     "link": null,
-     "notified": false
-    }
-   ]
-  },
-  {
    "airline": "트리니티",
    "star": false,
    "items": [
+    {
+     "date": "2026-12-22",
+     "title": "트리니티항공 동남아 이코노미 최대 12% 할인…국제선 3만원 쿠폰은 60만원부터",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1YWjFHSEk2NTd5TnZMcVRNZnAzMXBJVU9YeF9fTlhMN2NIWF9kZGFESlRrcjV1X290bFRHVEVuTnk0QTllVFA5VDQ1XzRUS0I1NjFISXI0T1hTZmtmbkhFcnh1YUJrdUtPaFAtYg?oc=5",
+     "notified": true
+    },
     {
      "date": "2026-12-17",
      "title": "올겨울 지방발부터 내년 가을 장거리까지…트리니티항공, ‘투트랙’ 특가 공세",
@@ -120,12 +96,6 @@
      "notified": false
     },
     {
-     "date": "2026-12-13",
-     "title": "트리니티항공, 내년 국제선 운임 최대 14% 할인…20일까지 예매",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5lNC10a1gwaDIwRUg4RzdRdC1rRHAtRThwbFhSeUtzZk5BLUtHYlhaVmN0WU9TZ3c4REpSbllQTUhwQVRVSjdnOUl5TUlzZ1JMdVV4UGZvU24yR3g1eU0wOGF6MGg5ZFNmcFHSAW5BVV95cUxQU0RsZVcxQXhuenFoTG5VRnl0TnhmMy1OdG1WU2tnTGpMX2V5eGduTGtfOEczdGJZUFVqY3A1SUxOQ3F0bk5wQUNQc3J4d2NyYjRyYWM3MUdHSHRNS3VJMmYwVE9ya2F3TFdpT0Jodw?oc=5",
-     "notified": false
-    },
-    {
      "date": "2026-12-09",
      "title": "트리니티항공, ‘친한친구’ 고객 300명에 항공권 할인쿠폰 제공",
      "link": null,
@@ -154,6 +124,36 @@
      "title": "트리니티항공, 항공권 할인에 현지 관광 혜택까지…겨울 특가 진행",
      "link": null,
      "notified": true
+    }
+   ]
+  },
+  {
+   "airline": "제주항공",
+   "star": false,
+   "items": [
+    {
+     "date": "2026-12-20",
+     "title": "[하늘길] 12월 4주, 연말 마지막 항공권 할인…제주항공 외 2가지 항공",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5Fb0x5LXRfYzVlZ3JxNkJCSFRCYXZsTGo5RDVLY0lsYUYzWjFTLWpmTFl2NHA0WFcwTzJMN1otd0hsOWoycWlManlZVUJlZXQ4dDJLaW1nUTI0Vm1odGtCLXBHZVJSc2FGamh6R01yUmg?oc=5",
+     "notified": true
+    },
+    {
+     "date": "2026-12-14",
+     "title": "제주항공 웨이하이 9만6700원·싱가포르 13만2300원부터…15일 마감 두 특가",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1JWUEtZzMtaUtiUXowZnY1N1FkOFdTLTdESjA1ajBnUEJ3MGE1M1ZlbGJFN3E4d3JObno2N0JWTzFFU1BERU1rM0lhcmlnWUFSdDJxWEkwUGd6VE4zVFJQZFhTYlltUW03NTJqWg?oc=5",
+     "notified": true
+    },
+    {
+     "date": "2026-12-09",
+     "title": "제주항공 부산~마닐라 할인 9일 마감…50%는 세금 뺀 운임 기준",
+     "link": null,
+     "notified": true
+    },
+    {
+     "date": "2026-12-02",
+     "title": "[항공 라운지] 트리니티∙제주항공∙진에어…마카오 매일 운항, 겨울 특가에 외투는 공항에",
+     "link": null,
+     "notified": false
     }
    ]
   },
