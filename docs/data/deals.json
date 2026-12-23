@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T01:12+09:00",
+ "updated": "2026-12-24T06:53+09:00",
  "budget": 1000000,
  "passengers": {
   "adults": 2,
@@ -11,6 +11,378 @@
   {
    "origin": "ICN",
    "origin_name": "인천",
+   "dest": "KKJ",
+   "city": "기타큐슈",
+   "japan": true,
+   "trip": "2박3일(토~월)",
+   "depart": "2027-02-13",
+   "ret": "2027-02-15",
+   "total": 835700,
+   "url": "https://flight.naver.com/flights/international/ICN-KKJ-20270213/KKJ-ICN-20270215?adult=2&child=1&isDirect=true&fareType=Y",
+   "new": false,
+   "out": {
+    "date": "2027-02-13",
+    "dep": "19:00",
+    "arr": "20:30",
+    "duration": 90,
+    "airline": "대한항공",
+    "flight_no": "KE2157",
+    "price": 0
+   },
+   "back": {
+    "date": "2027-02-15",
+    "dep": "21:30",
+    "arr": "23:20",
+    "duration": 110,
+    "airline": "대한항공",
+    "flight_no": "KE2158",
+    "price": 0
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "KKJ",
+   "city": "기타큐슈",
+   "japan": true,
+   "trip": "1박2일(토~일)",
+   "depart": "2027-02-13",
+   "ret": "2027-02-14",
+   "total": 872700,
+   "url": "https://flight.naver.com/flights/international/ICN-KKJ-20270213/KKJ-ICN-20270214?adult=2&child=1&isDirect=true&fareType=Y",
+   "new": false,
+   "out": {
+    "date": "2027-02-13",
+    "dep": "19:00",
+    "arr": "20:30",
+    "duration": 90,
+    "airline": "대한항공",
+    "flight_no": "KE2157",
+    "price": 0
+   },
+   "back": {
+    "date": "2027-02-14",
+    "dep": "21:30",
+    "arr": "23:20",
+    "duration": 110,
+    "airline": "대한항공",
+    "flight_no": "KE2158",
+    "price": 0
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "KIX",
+   "city": "오사카",
+   "japan": true,
+   "trip": "2박3일(토~월)",
+   "depart": "2027-01-30",
+   "ret": "2027-02-01",
+   "total": 962300,
+   "url": "https://flight.naver.com/flights/international/ICN-KIX-20270130/KIX-ICN-20270201?adult=2&child=1&isDirect=true&fareType=Y",
+   "new": false,
+   "out": {
+    "date": "2027-01-30",
+    "dep": "16:55",
+    "arr": "18:40",
+    "duration": 105,
+    "airline": "제주항공",
+    "flight_no": "7C1305",
+    "price": 0
+   },
+   "back": {
+    "date": "2027-02-01",
+    "dep": "09:50",
+    "arr": "11:55",
+    "duration": 125,
+    "airline": "제주항공",
+    "flight_no": "7C1302",
+    "price": 0
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "KIX",
+   "city": "오사카",
+   "japan": true,
+   "trip": "2박3일(토~월)",
+   "depart": "2027-01-09",
+   "ret": "2027-01-11",
+   "total": 988400,
+   "url": "https://flight.naver.com/flights/international/ICN-KIX-20270109/KIX-ICN-20270111?adult=2&child=1&isDirect=true&fareType=Y",
+   "new": false,
+   "out": {
+    "date": "2027-01-09",
+    "dep": "20:40",
+    "arr": "22:25",
+    "duration": 105,
+    "airline": "진에어",
+    "flight_no": "LJ383",
+    "price": 0
+   },
+   "back": {
+    "date": "2027-01-11",
+    "dep": "11:45",
+    "arr": "13:55",
+    "duration": 130,
+    "airline": "진에어",
+    "flight_no": "LJ316",
+    "price": 0
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "TAO",
+   "city": "칭다오",
+   "japan": false,
+   "trip": "2박3일(금~일)",
+   "depart": "2027-01-22",
+   "ret": "2027-01-24",
+   "total": 793500,
+   "url": "https://flight.naver.com/flights/international/ICN-TAO-20270122/TAO-ICN-20270124?adult=2&child=1&isDirect=true&fareType=Y",
+   "new": false,
+   "out": {
+    "date": "2027-01-22",
+    "dep": "14:20",
+    "arr": "15:05",
+    "duration": 105,
+    "airline": "중국동방항공",
+    "flight_no": "MU5022",
+    "price": 0
+   },
+   "back": {
+    "date": "2027-01-24",
+    "dep": "10:40",
+    "arr": "13:15",
+    "duration": 95,
+    "airline": "중국동방항공",
+    "flight_no": "MU5021",
+    "price": 0
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "DLC",
+   "city": "다롄",
+   "japan": false,
+   "trip": "2박3일(토~월)",
+   "depart": "2027-02-20",
+   "ret": "2027-02-22",
+   "total": 804867,
+   "url": "https://flight.naver.com/flights/international/ICN-DLC-20270220/DLC-ICN-20270222?adult=2&child=1&isDirect=true&fareType=Y",
+   "new": false,
+   "out": {
+    "date": "2027-02-20",
+    "dep": "22:55",
+    "arr": "23:25",
+    "duration": 90,
+    "airline": "중국남방항공",
+    "flight_no": "CZ676",
+    "price": 0
+   },
+   "back": {
+    "date": "2027-02-22",
+    "dep": "08:00",
+    "arr": "10:20",
+    "duration": 80,
+    "airline": "중국남방항공",
+    "flight_no": "CZ685",
+    "price": 0
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "DLC",
+   "city": "다롄",
+   "japan": false,
+   "trip": "1박2일(토~일)",
+   "depart": "2027-01-23",
+   "ret": "2027-01-24",
+   "total": 825814,
+   "url": "https://flight.naver.com/flights/international/ICN-DLC-20270123/DLC-ICN-20270124?adult=2&child=1&isDirect=true&fareType=Y",
+   "new": false,
+   "out": {
+    "date": "2027-01-23",
+    "dep": "22:55",
+    "arr": "23:25",
+    "duration": 90,
+    "airline": "중국남방항공",
+    "flight_no": "CZ676",
+    "price": 0
+   },
+   "back": {
+    "date": "2027-01-24",
+    "dep": "14:10",
+    "arr": "16:30",
+    "duration": 80,
+    "airline": "중국남방항공",
+    "flight_no": "CZ695",
+    "price": 0
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "DLC",
+   "city": "다롄",
+   "japan": false,
+   "trip": "2박3일(금~일)",
+   "depart": "2027-01-15",
+   "ret": "2027-01-17",
+   "total": 843409,
+   "url": "https://flight.naver.com/flights/international/ICN-DLC-20270115/DLC-ICN-20270117?adult=2&child=1&isDirect=true&fareType=Y",
+   "new": false,
+   "out": {
+    "date": "2027-01-15",
+    "dep": "17:30",
+    "arr": "18:00",
+    "duration": 90,
+    "airline": "중국남방항공",
+    "flight_no": "CZ696",
+    "price": 0
+   },
+   "back": {
+    "date": "2027-01-17",
+    "dep": "08:00",
+    "arr": "10:20",
+    "duration": 80,
+    "airline": "중국남방항공",
+    "flight_no": "CZ685",
+    "price": 0
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "DLC",
+   "city": "다롄",
+   "japan": false,
+   "trip": "1박2일(토~일)",
+   "depart": "2027-01-09",
+   "ret": "2027-01-10",
+   "total": 886610,
+   "url": "https://flight.naver.com/flights/international/ICN-DLC-20270109/DLC-ICN-20270110?adult=2&child=1&isDirect=true&fareType=Y",
+   "new": true,
+   "out": {
+    "date": "2027-01-09",
+    "dep": "17:30",
+    "arr": "17:50",
+    "duration": 80,
+    "airline": "중국남방항공",
+    "flight_no": "CZ696",
+    "price": 0
+   },
+   "back": {
+    "date": "2027-01-10",
+    "dep": "19:30",
+    "arr": "21:55",
+    "duration": 85,
+    "airline": "중국남방항공",
+    "flight_no": "CZ675",
+    "price": 0
+   }
+  },
+  {
+   "origin": "CJJ",
+   "origin_name": "청주",
+   "dest": "TPE",
+   "city": "타이베이",
+   "japan": false,
+   "trip": "2박3일(금~일)",
+   "depart": "2027-01-08",
+   "ret": "2027-01-10",
+   "total": 991000,
+   "url": "https://flight.naver.com/flights/international/CJJ-TPE-20270108/TPE-CJJ-20270110?adult=2&child=1&isDirect=true&fareType=Y",
+   "new": true,
+   "out": {
+    "date": "2027-01-08",
+    "dep": "23:55",
+    "arr": "01:25",
+    "duration": 150,
+    "airline": "이스타항공",
+    "flight_no": "ZE781",
+    "price": 0
+   },
+   "back": {
+    "date": "2027-01-10",
+    "dep": "02:35",
+    "arr": "06:05",
+    "duration": 150,
+    "airline": "이스타항공",
+    "flight_no": "ZE782",
+    "price": 0
+   }
+  },
+  {
+   "origin": "CJJ",
+   "origin_name": "청주",
+   "dest": "PVG",
+   "city": "상하이",
+   "japan": false,
+   "trip": "2박3일(토~월)",
+   "depart": "2026-12-26",
+   "ret": "2026-12-28",
+   "total": 991600,
+   "url": "https://flight.naver.com/flights/international/CJJ-PVG-20261226/PVG-CJJ-20261228?adult=2&child=1&isDirect=true&fareType=Y",
+   "new": true,
+   "out": {
+    "date": "2026-12-26",
+    "dep": "12:00",
+    "arr": "13:15",
+    "duration": 135,
+    "airline": "춘추 항공",
+    "flight_no": "9C7050",
+    "price": 0
+   },
+   "back": {
+    "date": "2026-12-28",
+    "dep": "11:00",
+    "arr": "14:05",
+    "duration": 125,
+    "airline": "춘추 항공",
+    "flight_no": "9C7049",
+    "price": 0
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "PEK",
+   "city": "베이징",
+   "japan": false,
+   "trip": "3박4일(금~월)",
+   "depart": "2027-01-08",
+   "ret": "2027-01-11",
+   "total": 997600,
+   "url": "https://flight.naver.com/flights/international/ICN-PEK-20270108/PEK-ICN-20270111?adult=2&child=1&isDirect=true&fareType=Y",
+   "new": true,
+   "out": {
+    "date": "2027-01-08",
+    "dep": "16:30",
+    "arr": "18:00",
+    "duration": 150,
+    "airline": "중국국제항공",
+    "flight_no": "CA136",
+    "price": 0
+   },
+   "back": {
+    "date": "2027-01-11",
+    "dep": "19:00",
+    "arr": "21:55",
+    "duration": 115,
+    "airline": "중국국제항공",
+    "flight_no": "CA709",
+    "price": 0
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
    "dest": "KIX",
    "city": "오사카",
    "japan": true,
@@ -19,7 +391,7 @@
    "ret": "2027-02-15",
    "total": 988300,
    "url": "https://flight.naver.com/flights/international/ICN-KIX-20270213/KIX-ICN-20270215?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": true,
+   "new": false,
    "out": {
     "date": "2027-02-13",
     "dep": "14:45",
@@ -50,7 +422,7 @@
    "ret": "2027-02-15",
    "total": 835900,
    "url": "https://flight.naver.com/flights/international/ICN-TAO-20270212/TAO-ICN-20270215?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": true,
+   "new": false,
    "out": {
     "date": "2027-02-12",
     "dep": "06:55",
@@ -81,7 +453,7 @@
    "ret": "2027-02-15",
    "total": 860091,
    "url": "https://flight.naver.com/flights/international/ICN-TPE-20270212/TPE-ICN-20270215?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": true,
+   "new": false,
    "out": {
     "date": "2027-02-12",
     "dep": "00:30",
@@ -112,7 +484,7 @@
    "ret": "2027-02-21",
    "total": 908900,
    "url": "https://flight.naver.com/flights/international/ICN-DLC-20270219/DLC-ICN-20270221?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": true,
+   "new": false,
    "out": {
     "date": "2027-02-19",
     "dep": "22:55",
@@ -174,7 +546,7 @@
    "ret": "2027-01-31",
    "total": 919722,
    "url": "https://flight.naver.com/flights/international/ICN-DLC-20270129/DLC-ICN-20270131?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": true,
+   "new": false,
    "out": {
     "date": "2027-01-29",
     "dep": "11:20",
@@ -267,7 +639,7 @@
    "ret": "2027-02-15",
    "total": 952300,
    "url": "https://flight.naver.com/flights/international/CJJ-TPE-20270212/TPE-CJJ-20270215?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": true,
+   "new": false,
    "out": {
     "date": "2027-02-12",
     "dep": "23:55",
@@ -298,7 +670,7 @@
    "ret": "2027-02-22",
    "total": 954100,
    "url": "https://flight.naver.com/flights/international/ICN-PEK-20270219/PEK-ICN-20270222?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": true,
+   "new": false,
    "out": {
     "date": "2027-02-19",
     "dep": "07:55",
@@ -360,7 +732,7 @@
    "ret": "2027-02-14",
    "total": 954700,
    "url": "https://flight.naver.com/flights/international/CJJ-TPE-20270212/TPE-CJJ-20270214?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": true,
+   "new": false,
    "out": {
     "date": "2027-02-12",
     "dep": "23:55",
@@ -391,7 +763,7 @@
    "ret": "2027-02-28",
    "total": 957651,
    "url": "https://flight.naver.com/flights/international/CJJ-TPE-20270227/TPE-CJJ-20270228?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": true,
+   "new": false,
    "out": {
     "date": "2027-02-27",
     "dep": "23:35",
@@ -422,7 +794,7 @@
    "ret": "2027-02-28",
    "total": 965509,
    "url": "https://flight.naver.com/flights/international/ICN-DLC-20270226/DLC-ICN-20270228?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": true,
+   "new": false,
    "out": {
     "date": "2027-02-26",
     "dep": "17:30",
@@ -453,7 +825,7 @@
    "ret": "2027-01-25",
    "total": 974700,
    "url": "https://flight.naver.com/flights/international/ICN-HKG-20270123/HKG-ICN-20270125?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": true,
+   "new": false,
    "out": {
     "date": "2027-01-23",
     "dep": "21:05",
@@ -484,7 +856,7 @@
    "ret": "2027-02-15",
    "total": 994400,
    "url": "https://flight.naver.com/flights/international/CJJ-PVG-20270212/PVG-CJJ-20270215?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": true,
+   "new": false,
    "out": {
     "date": "2027-02-12",
     "dep": "14:55",
@@ -515,7 +887,7 @@
    "ret": "2027-02-21",
    "total": 997600,
    "url": "https://flight.naver.com/flights/international/ICN-PEK-20270220/PEK-ICN-20270221?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": true,
+   "new": false,
    "out": {
     "date": "2027-02-20",
     "dep": "10:45",
@@ -2770,37 +3142,6 @@
   {
    "origin": "ICN",
    "origin_name": "인천",
-   "dest": "KIX",
-   "city": "오사카",
-   "japan": true,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-01-09",
-   "ret": "2027-01-11",
-   "total": 975250,
-   "url": "https://flight.naver.com/flights/international/ICN-KIX-20270109/KIX-ICN-20270111?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": false,
-   "out": {
-    "date": "2027-01-09",
-    "dep": "21:00",
-    "arr": "22:45",
-    "duration": 105,
-    "airline": "피치항공",
-    "flight_no": "MM710",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-01-11",
-    "dep": "07:40",
-    "arr": "09:45",
-    "duration": 125,
-    "airline": "피치항공",
-    "flight_no": "MM701",
-    "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
    "dest": "TAO",
    "city": "칭다오",
    "japan": false,
@@ -2826,68 +3167,6 @@
     "duration": 80,
     "airline": "산동항공",
     "flight_no": "SC4611",
-    "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "DLC",
-   "city": "다롄",
-   "japan": false,
-   "trip": "2박3일(금~일)",
-   "depart": "2027-01-15",
-   "ret": "2027-01-17",
-   "total": 827800,
-   "url": "https://flight.naver.com/flights/international/ICN-DLC-20270115/DLC-ICN-20270117?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": false,
-   "out": {
-    "date": "2027-01-15",
-    "dep": "22:55",
-    "arr": "23:25",
-    "duration": 90,
-    "airline": "중국남방항공",
-    "flight_no": "CZ676",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-01-17",
-    "dep": "08:00",
-    "arr": "10:20",
-    "duration": 80,
-    "airline": "중국남방항공",
-    "flight_no": "CZ685",
-    "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "DLC",
-   "city": "다롄",
-   "japan": false,
-   "trip": "1박2일(토~일)",
-   "depart": "2027-01-23",
-   "ret": "2027-01-24",
-   "total": 832700,
-   "url": "https://flight.naver.com/flights/international/ICN-DLC-20270123/DLC-ICN-20270124?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": false,
-   "out": {
-    "date": "2027-01-23",
-    "dep": "22:55",
-    "arr": "23:25",
-    "duration": 90,
-    "airline": "중국남방항공",
-    "flight_no": "CZ676",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-01-24",
-    "dep": "14:10",
-    "arr": "16:30",
-    "duration": 80,
-    "airline": "중국남방항공",
-    "flight_no": "CZ695",
     "price": 0
    }
   },
@@ -2981,161 +3260,6 @@
     "duration": 115,
     "airline": "대한항공",
     "flight_no": "KE862",
-    "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "KKJ",
-   "city": "기타큐슈",
-   "japan": true,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-02-13",
-   "ret": "2027-02-15",
-   "total": 834300,
-   "url": "https://flight.naver.com/flights/international/ICN-KKJ-20270213/KKJ-ICN-20270215?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": false,
-   "out": {
-    "date": "2027-02-13",
-    "dep": "19:00",
-    "arr": "20:30",
-    "duration": 90,
-    "airline": "대한항공",
-    "flight_no": "KE2157",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-02-15",
-    "dep": "21:30",
-    "arr": "23:20",
-    "duration": 110,
-    "airline": "대한항공",
-    "flight_no": "KE2158",
-    "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "KKJ",
-   "city": "기타큐슈",
-   "japan": true,
-   "trip": "1박2일(토~일)",
-   "depart": "2027-02-13",
-   "ret": "2027-02-14",
-   "total": 871100,
-   "url": "https://flight.naver.com/flights/international/ICN-KKJ-20270213/KKJ-ICN-20270214?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": false,
-   "out": {
-    "date": "2027-02-13",
-    "dep": "19:00",
-    "arr": "20:30",
-    "duration": 90,
-    "airline": "대한항공",
-    "flight_no": "KE2157",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-02-14",
-    "dep": "21:30",
-    "arr": "23:20",
-    "duration": 110,
-    "airline": "대한항공",
-    "flight_no": "KE2158",
-    "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "KIX",
-   "city": "오사카",
-   "japan": true,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-01-30",
-   "ret": "2027-02-01",
-   "total": 955403,
-   "url": "https://flight.naver.com/flights/international/ICN-KIX-20270130/KIX-ICN-20270201?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": false,
-   "out": {
-    "date": "2027-01-30",
-    "dep": "15:05",
-    "arr": "16:50",
-    "duration": 105,
-    "airline": "피치항공",
-    "flight_no": "MM706",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-02-01",
-    "dep": "07:40",
-    "arr": "09:45",
-    "duration": 125,
-    "airline": "피치항공",
-    "flight_no": "MM701",
-    "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "DLC",
-   "city": "다롄",
-   "japan": false,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-02-20",
-   "ret": "2027-02-22",
-   "total": 698335,
-   "url": "https://flight.naver.com/flights/international/ICN-DLC-20270220/DLC-ICN-20270222?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": false,
-   "out": {
-    "date": "2027-02-20",
-    "dep": "22:55",
-    "arr": "23:25",
-    "duration": 90,
-    "airline": "중국남방항공",
-    "flight_no": "CZ676",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-02-22",
-    "dep": "08:00",
-    "arr": "10:20",
-    "duration": 80,
-    "airline": "중국남방항공",
-    "flight_no": "CZ685",
-    "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
-   "trip": "2박3일(금~일)",
-   "depart": "2027-01-22",
-   "ret": "2027-01-24",
-   "total": 792300,
-   "url": "https://flight.naver.com/flights/international/ICN-TAO-20270122/TAO-ICN-20270124?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": false,
-   "out": {
-    "date": "2027-01-22",
-    "dep": "14:20",
-    "arr": "15:05",
-    "duration": 105,
-    "airline": "중국동방항공",
-    "flight_no": "MU5022",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-01-24",
-    "dep": "10:40",
-    "arr": "13:15",
-    "duration": 95,
-    "airline": "중국동방항공",
-    "flight_no": "MU5021",
     "price": 0
    }
   }
