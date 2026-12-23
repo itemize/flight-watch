@@ -1,6 +1,6 @@
 // 앱 설치와 오프라인 보기용. 늘 최신 내용을 먼저 받고, 인터넷이 안 될 때만 저장해 둔 것을 보여준다.
-const CACHE = "flight-watch-v1";
-const FONT = "https://cdn.jsdelivr.net/";
+const CACHE = "flight-watch-v2";
+const FONTS = ["https://fonts.googleapis.com/", "https://fonts.gstatic.com/"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE)
@@ -19,7 +19,7 @@ self.addEventListener("fetch", e => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
 
-  if (request.url.startsWith(FONT)) { // 글꼴은 버전이 고정이라 저장한 것을 먼저
+  if (FONTS.some(f => request.url.startsWith(f))) { // 글꼴은 잘 안 바뀌어서 저장한 것을 먼저
     e.respondWith(caches.match(request).then(hit => hit || fetch(request).then(r => {
       const copy = r.clone();
       if (r.ok || r.type === "opaque") e.waitUntil(caches.open(CACHE).then(c => c.put(request, copy)));
