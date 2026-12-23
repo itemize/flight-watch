@@ -1,10 +1,9 @@
 // 앱 설치와 오프라인 보기용. 늘 최신 내용을 먼저 받고, 인터넷이 안 될 때만 저장해 둔 것을 보여준다.
-const CACHE = "flight-watch-v2";
-const FONTS = ["https://fonts.googleapis.com/", "https://fonts.gstatic.com/"];
+const CACHE = "flight-watch-v3";
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE)
-    .then(c => c.addAll(["./", "manifest.webmanifest", "icons/icon-192.png", "data/deals.json", "data/sales.json"]))
+    .then(c => c.addAll(["./", "manifest.webmanifest", "icons/icon-192.png", "fonts/fw-sans.woff2", "data/deals.json", "data/sales.json"]))
     .then(() => self.skipWaiting()));
 });
 
@@ -19,10 +18,10 @@ self.addEventListener("fetch", e => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
 
-  if (FONTS.some(f => request.url.startsWith(f))) { // 글꼴은 잘 안 바뀌어서 저장한 것을 먼저
+  if (url.origin === location.origin && url.pathname.endsWith(".woff2")) { // 글꼴은 잘 안 바뀌어서 저장한 것을 먼저
     e.respondWith(caches.match(request).then(hit => hit || fetch(request).then(r => {
       const copy = r.clone();
-      if (r.ok || r.type === "opaque") e.waitUntil(caches.open(CACHE).then(c => c.put(request, copy)));
+      if (r.ok) e.waitUntil(caches.open(CACHE).then(c => c.put(request, copy)));
       return r;
     })));
     return;
