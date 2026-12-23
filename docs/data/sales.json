@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T09:31+09:00",
+ "updated": "2026-12-23T16:18+09:00",
  "groups": [
   {
    "airline": "에어부산",
@@ -7,13 +7,25 @@
    "items": [
     {
      "date": "2026-12-23",
-     "title": "에어부산, 겨울철 해외여행 수요 공략…국제선 전 노선 할인",
-     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOQk12ZGVoVG1RS1U1N25kUWNQbXZhSDBFUlpReVhnYVM1c05IZUhEaVJUQlZOMVYwbm9MOExCUmJMV3pRSGttdTBhZ0lLeHVpaHhHZ2VuT3EtaVdRLU5LWFI2SlRLdGk0Y0VycjViTEFNaXFiMmVTUHEyVFFrNDRtTlZMWXM?oc=5",
+     "title": "에어부산, 국제선 전 노선 연말 특가 ‘2026 FINAL CALL’ 진행",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1BcWdON3RSc0NRNEduZjRWaE41SHJyRjJFcE10TG1GS3MzTHRfQzdMM1V0QU1rVWxYejVsbGZTX2t4MGYzVk1QR3dUaGNTSHNLZlHSAVNBVV95cUxQNnNWc1U4LUdJT1dfUmM3RC1Qc0l0YTFEbEZNZlBBYUlVRzVGXzhQQTM4cHZBcmxFd0d1YXNIU01yYktubXQ4VEJVUTBKMlpDMmxnMA?oc=5",
+     "notified": true
+    },
+    {
+     "date": "2026-12-23",
+     "title": "일본행 9만원대·동남아 14만원대…에어부산 올해 마지막 특가",
+     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBhcFIwWk0wYzdXTXhoZVZkdkY0cnJUMkZJd09FMkxMVDU1RkRRZkRWNlhfV2J3MXhGa2wzakdUVzRBSXZtSjZhcldDODVKMmtqQ2dlMnI3U1NhMzY1cEE?oc=5",
      "notified": false
     },
     {
      "date": "2026-12-08",
      "title": "에어부산 KB 할인, 도쿄도 출발지 따라 2만원·3만원 갈린다",
+     "link": null,
+     "notified": true
+    },
+    {
+     "date": "2026-12-04",
+     "title": "에어부산, 광저우발 입국객 환영→에어프레미아, 전 노선 크리스마스 할인",
      "link": null,
      "notified": true
     }
@@ -53,6 +65,12 @@
    "airline": "트리니티",
    "star": false,
    "items": [
+    {
+     "date": "2026-12-23",
+     "title": "[항공 레이더] 에어부산·트리니티항공·대한항공, 연말 고객 접점 확대…특가·아동 초청·기타큐슈 취항",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE03a0V4RkhTeGR0Qm94RmV5M29aQ09aUzZ3VmVQTkRiOV9FVDAwRFV2T2g5Z1phM0g2VzBaTl9lbFFWQlRDekJlNkstUFk3bENXX0hKMw?oc=5",
+     "notified": false
+    },
     {
      "date": "2026-12-22",
      "title": "트리니티항공 동남아 이코노미 최대 12% 할인…국제선 3만원 쿠폰은 60만원부터",
