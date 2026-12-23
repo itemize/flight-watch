@@ -8,474 +8,428 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="주말 항공권">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1E1E1E" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<meta name="theme-color" content="#0B4FD6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1836" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@600&family=Gothic+A1:wght@400;500;600;700;800&display=swap">
 <style>
 :root {
-  /* 팔레트 */
-  --red-50: #FFF5F5; --red-100: #FFEDEA; --red-800: #F94239; --red-900: #EA2013;
-  --cyan-50: #F2F8FF; --cyan-900: #006CE0;
-  --yellow-50: #FFF4D8; --orange-600: #FF7847;
-  --n-10: #FAFAFA; --n-50: #F5F5F5; --n-100: #E6E6E6; --n-200: #DCDCDC;
-  --n-400: #999999; --n-600: #707070; --n-700: #5C5C5C; --n-900: #222222;
-
-  /* 역할 */
-  --bg-page: var(--n-50); --bg-surface: #FFFFFF; --bg-subtle: var(--n-10);
-  --text-primary: var(--n-900); --text-secondary: var(--n-700); --text-tertiary: var(--n-400);
-  --border: var(--n-100); --accent: var(--red-800); --accent-soft: var(--red-50);
-  --info: var(--cyan-900); --info-soft: var(--cyan-50);
-  --chip-on-bg: var(--n-900); --chip-on-text: #FFFFFF;
-
-  --shadow-flat: 0 1px 2px rgb(0 0 0 / 6%);
-  --shadow-header: 0 4px 6px rgb(0 0 0 / 4%);
-  --shadow-raised: 0 2px 16px rgb(0 0 0 / 8%);
-
-  --r-8: 8px; --r-12: 12px; --r-16: 16px; --r-20: 20px;
-  --font: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", system-ui, sans-serif;
+  color-scheme: light;
+  --bg: #0B4FD6; --bg-deep: #083CA6; --line-on-bg: #7FA5F2; --on-bg: #FFFFFF; --on-bg-soft: #E3ECFF;
+  --ticket: #FFFFFF; --ink: #101A33; --soft: #56607A; --dash: #C3CBDD; --blue: #0B4FD6;
+  --yellow: #FFE14A; --on-yellow: #101A33;
+  --cal-1: #8FB5FF; --cal-2: #C2D7FF; --cal-3: #E9F0FF; --cal-none: #F4F5F8;
+  --jp: #FFE3E6; --on-jp: #A3123A;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg-page: #121212; --bg-surface: #1E1E1E; --bg-subtle: #262626;
-    --text-primary: #F5F5F5; --text-secondary: #BBBBBB; --text-tertiary: #8B8B8B;
-    --border: #333333; --accent: #FB7F79; --accent-soft: #3A1E1C;
-    --info: #57A9FF; --info-soft: #172638;
-    --chip-on-bg: #F5F5F5; --chip-on-text: #121212;
-    --shadow-flat: 0 1px 2px rgb(0 0 0 / 40%);
-    --shadow-header: 0 4px 6px rgb(0 0 0 / 30%);
-    --shadow-raised: 0 2px 16px rgb(0 0 0 / 40%);
+    color-scheme: dark;
+    --bg: #0A1836; --bg-deep: #050E22; --line-on-bg: #48618F; --on-bg: #F2F5FC; --on-bg-soft: #B4C1DD;
+    --ticket: #1A2B52; --ink: #F2F5FC; --soft: #AEBBD6; --dash: #48618F; --blue: #8FB5FF;
+    --cal-1: #3B6FD8; --cal-2: #2D4F94; --cal-3: #253C6D; --cal-none: #1F3059;
+    --jp: #57223A; --on-jp: #FFC3CF;
   }
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; background: var(--bg-page); color: var(--text-primary);
-  font-family: var(--font); font-size: 15px; line-height: 18px; word-break: keep-all;
+  margin: 0; background: var(--bg); color: var(--on-bg); word-break: keep-all;
+  font: 14px/20px "Gothic A1", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
 }
-button { font-family: inherit; }
-.page { max-width: 640px; margin: 0 auto; }
+button, select { font-family: inherit; cursor: pointer; }
+button { appearance: none; border: 0; background: none; color: inherit; }
+a { color: inherit; text-decoration: none; }
+h1, h2 { margin: 0; font-weight: 800; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.page { max-width: 600px; margin: 0 auto; padding-bottom: 32px; }
 
-/* 상단 고정 영역: 제목 + 탭 (+ 필터) — 스크롤하면 header 그림자 */
-.header { position: sticky; top: 0; z-index: 10; background: var(--bg-surface); transition: box-shadow .15s; }
-.header.scrolled { box-shadow: var(--shadow-header); }
-.title-bar { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 20px; }
-.title-bar h1 { margin: 0; font-size: 20px; line-height: 24px; font-weight: 700; }
-.updated { appearance: none; border: 0; background: none; padding: 10px 0; cursor: pointer; font-size: 12px; line-height: 14px; color: var(--text-tertiary); }
-.updated:not(:empty)::after { content: " ↻"; }
-.install { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 10px 0; padding: 12px 12px 12px 16px; border-radius: var(--r-16); background: var(--bg-surface); box-shadow: var(--shadow-flat); font-size: 14px; line-height: 20px; }
-.install[hidden] { display: none; }
-.install .acts { display: flex; gap: 4px; flex: none; }
-.install button { appearance: none; border: 0; cursor: pointer; height: 34px; padding: 0 12px; border-radius: var(--r-8); background: none; color: var(--text-tertiary); font-size: 13px; font-weight: 600; }
-.install .yes { background: var(--chip-on-bg); color: var(--chip-on-text); }
-.tabs { display: flex; padding: 0 20px; border-bottom: 1px solid var(--border); }
-.tab {
-  appearance: none; border: 0; background: none; cursor: pointer;
-  font-size: 16px; line-height: 19px; font-weight: 600; color: var(--text-tertiary);
-  padding: 12px 0 11px; margin-right: 24px; border-bottom: 2px solid transparent; margin-bottom: -1px;
-}
-.tab[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--text-primary); }
-.tab .count { color: var(--accent); margin-left: 4px; }
-/* 정렬·출발지·일정: 어떤 화면에서도 한 줄 */
-.filters { display: grid; grid-template-columns: 0.85fr 1fr 1.3fr; gap: 8px; padding: 12px 20px; }
-.filters[hidden] { display: none; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px 0 20px; }
+.top h1 { font-size: 28px; line-height: 34px; }
+.updated { min-height: 28px; padding: 0; font-size: 13px; color: var(--on-bg-soft); text-align: left; }
+.sales-btn { flex: none; height: 44px; padding: 0 16px; border-radius: 22px; background: var(--yellow); color: var(--on-yellow); font-size: 14px; font-weight: 700; }
+
+/* 모아보기 단추는 스크롤해도 위에 남음 */
+.bar { position: sticky; top: 0; z-index: 10; padding: 8px 16px; background: var(--bg); }
+.seg { display: flex; padding: 4px; border-radius: 13px; background: var(--bg-deep); }
+.seg button { flex: 1 1 0; height: 44px; border-radius: 9px; font-size: 15px; font-weight: 600; }
+.seg button[aria-pressed="true"] { background: var(--ticket); color: var(--ink); font-weight: 700; }
+.filters { display: grid; grid-template-columns: 0.85fr 1fr 1.3fr; gap: 8px; padding: 0 16px 14px; }
 .pick {
-  appearance: none; min-width: 0; width: 100%; height: 36px; padding: 0 24px 0 12px; border-radius: 999px; cursor: pointer;
-  border: 1px solid var(--n-200); color: var(--text-primary); text-overflow: ellipsis;
-  background: var(--bg-surface) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23999' stroke-width='1.6'><path d='M1 1l4 4 4-4'/></svg>") no-repeat right 11px center;
-  font-family: inherit; font-size: 13px; font-weight: 600;
+  appearance: none; min-width: 0; width: 100%; height: 44px; padding: 0 24px 0 12px; border-radius: 10px;
+  border: 1px solid var(--line-on-bg); color: var(--on-bg); font-size: 14px; font-weight: 600; text-overflow: ellipsis;
+  background: var(--bg) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='white' stroke-width='1.8'><path d='M1 1l4 4 4-4'/></svg>") no-repeat right 11px center;
 }
-.pick option { background: var(--bg-surface); color: var(--text-primary); }
-.pick.on { background-color: var(--chip-on-bg); border-color: var(--chip-on-bg); color: var(--chip-on-text); }
-.pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (prefers-color-scheme: dark) { .pick { border-color: var(--border); } }
+.pick option { background: var(--ticket); color: var(--ink); }
+.pick.on { border: 2px solid var(--yellow); padding-left: 11px; }
+
+main { display: flex; flex-direction: column; gap: 10px; padding: 0 16px; }
+.bar[hidden] ~ main { padding-top: 16px; }
+.h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 4px 0; }
+.h:first-child { padding-top: 0; }
+.h h2 { font-size: 19px; line-height: 27px; }
+.h span { flex: none; }
+
+/* 탑승권: 절취선 양 끝은 바탕색 동그라미 */
+.ticket, .slim, .city, .panel { display: block; background: var(--ticket); color: var(--ink); border-radius: 16px; }
+.cut { position: relative; border-top: 2px dashed var(--dash); }
+.cut::before, .cut::after, .slim::before, .slim::after {
+  content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--bg);
+}
+.cut::before { top: -9px; left: -8px; }
+.cut::after { top: -9px; right: -8px; }
+
+.ticket .body { padding: 16px 20px 14px; }
+.ticket .row { display: flex; justify-content: space-between; gap: 12px; color: var(--soft); }
+.ticket .row b { color: var(--blue); font-weight: 700; }
+.route { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; margin-top: 10px; }
+.route strong { display: block; font-size: clamp(24px, 8vw, 32px); line-height: 38px; font-weight: 800; letter-spacing: -0.02em; }
+.route small { font: 600 16px/20px Barlow, "Gothic A1", sans-serif; color: var(--soft); }
+.route > :last-child { text-align: right; }
+.fly { display: flex; align-items: center; gap: 6px; margin-top: -20px; }
+.fly::before, .fly::after { content: ""; flex: 1; border-top: 2px dotted var(--dash); }
+.fly svg { flex: none; fill: var(--blue); transform: rotate(90deg); }
+.legs { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; margin-top: 12px; color: var(--soft); }
+.legs b { font-weight: 600; color: var(--ink); }
+.ticket .cut { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px 14px; }
+.ticket .cut small { display: block; font-size: 13px; line-height: 18px; color: var(--soft); }
+.ticket .cut strong { font-size: 24px; line-height: 30px; font-weight: 800; }
+.go { flex: none; height: 44px; padding: 0 16px; border-radius: 10px; background: var(--yellow); color: var(--on-yellow); display: flex; align-items: center; font-size: 15px; font-weight: 700; }
+
+.slim { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 118px; border-radius: 14px; }
+.slim::before { top: -8px; right: 109px; }
+.slim::after { bottom: -8px; right: 109px; }
+.slim .l { padding: 11px 8px 11px 16px; }
+.slim .name { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 18px; line-height: 24px; font-weight: 800; }
+.slim .t { margin-top: 3px; font-size: 13px; line-height: 19px; color: var(--soft); }
+.slim .r { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; padding: 8px 14px 8px 0; border-left: 2px dashed var(--dash); font-size: 13px; line-height: 18px; color: var(--soft); text-align: right; }
+.slim .r em { font-style: normal; font-weight: 700; color: var(--blue); }
+.slim .r strong { font-size: 18px; line-height: 24px; font-weight: 800; color: var(--ink); }
+.tag { white-space: nowrap; font-size: 12px; line-height: 16px; font-weight: 700; padding: 2px 6px; border-radius: 5px; background: var(--jp); color: var(--on-jp); }
+.tag.new { background: var(--yellow); color: var(--on-yellow); }
+
+.cities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.city { overflow: hidden; }
+.city svg { display: block; width: 100%; height: 100px; }
+.city .cut { padding: 8px 14px 11px; }
+.city .n { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 13px; color: var(--soft); }
+.city .n b { font-size: 18px; line-height: 26px; font-weight: 800; color: var(--ink); }
+.city .p { font-size: 17px; line-height: 24px; font-weight: 700; }
+.city.wide { grid-column: 1 / -1; }
+.city.wide svg { height: clamp(130px, 40vw, 190px); }
+.city.wide .cut { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px 12px; font-size: 13px; line-height: 19px; color: var(--soft); }
+.city.wide .cut b { display: block; font-size: 23px; line-height: 30px; font-weight: 800; color: var(--ink); }
+.city.wide .cut > :last-child { text-align: right; }
+.back { align-self: flex-start; height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; margin: -8px 0 -4px 4px; }
+
+.panel { padding: 14px 12px; }
+.cal-note { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; line-height: 18px; color: var(--soft); margin-bottom: 8px; }
+.cal { display: grid; grid-template-columns: 32px repeat(5, minmax(0, 1fr)); gap: 5px; align-items: center; }
+.cal > b { grid-column: 1; font-size: 14px; font-weight: 700; }
+.cal button { height: 74px; padding: 0; border-radius: 10px; color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; line-height: 15px; }
+.cal button b { font-size: 20px; line-height: 24px; font-weight: 800; }
+.cal button span { font-size: 13px; line-height: 17px; font-weight: 700; }
+.cal .c1 { background: var(--cal-1); } .cal .c2 { background: var(--cal-2); } .cal .c3 { background: var(--cal-3); }
+.cal button:disabled { background: var(--cal-none); color: var(--soft); cursor: default; }
+.cal button:focus-visible { outline-color: var(--ink); }
+.cal button[aria-pressed="true"] { background: var(--yellow); color: var(--on-yellow); box-shadow: inset 0 0 0 2px #101A33; }
+
+.notice, .install { margin: 0 16px 10px; padding: 12px 14px; border-radius: 12px; background: var(--bg-deep); color: var(--on-bg); }
+.install { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 14px; }
+.install span:last-child { flex: none; display: flex; }
+.install button { height: 44px; padding: 0 12px; border-radius: 9px; font-weight: 600; }
+.install .yes { background: var(--yellow); color: var(--on-yellow); font-weight: 700; }
+
+.news { padding: 16px; border-radius: 16px; background: var(--ticket); color: var(--ink); }
+.news h2 { display: flex; align-items: center; gap: 6px; font-size: 17px; line-height: 24px; margin-bottom: 10px; }
+.news ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.news li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; }
+.news li > :first-child { color: var(--soft); }
+.news a { text-decoration: underline; text-decoration-color: var(--dash); text-underline-offset: 3px; }
+
+.empty { padding: 48px 20px; border-radius: 16px; background: var(--bg-deep); text-align: center; }
+.foot { padding: 24px 20px 0; margin: 0; font-size: 13px; line-height: 19px; color: var(--on-bg-soft); }
 @media (max-width: 350px) {
-  .filters { gap: 5px; padding: 12px 10px; grid-template-columns: 0.8fr 1fr 1.35fr; }
-  .pick { padding: 0 17px 0 9px; font-size: 12px; background-position: right 7px center; }
-}
-
-main { padding: 0 0 40px; }
-
-/* 최상단 모듈: 지금 가장 싼 항공권 */
-.module {
-  margin: 12px 10px 0; padding: 20px; border-radius: var(--r-20);
-  background: var(--bg-surface); box-shadow: var(--shadow-flat);
-}
-.module .eyebrow { font-size: 13px; line-height: 16px; font-weight: 600; color: var(--accent); }
-.module .headline { margin-top: 8px; font-size: 24px; line-height: 28px; font-weight: 700; }
-.module .detail { margin-top: 6px; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
-.module .facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.fact { font-size: 12px; line-height: 14px; font-weight: 600; padding: 6px 8px; border-radius: var(--r-8); background: var(--bg-subtle); color: var(--text-secondary); }
-@media (prefers-color-scheme: light) { .fact { background: var(--n-50); } }
-
-.notice {
-  margin: 12px 10px 0; padding: 12px 14px; border-radius: var(--r-12);
-  background: var(--yellow-50); color: #8A5A00; font-size: 13px; line-height: 20px;
-}
-@media (prefers-color-scheme: dark) { .notice { background: #33290F; color: #FFC83B; } }
-
-.section-title { padding: 24px 20px 10px; font-size: 18px; line-height: 20px; font-weight: 700; }
-.section-title small { font-size: 13px; font-weight: 400; color: var(--text-tertiary); margin-left: 6px; }
-
-.list { display: grid; gap: 10px; padding: 0 10px; }
-.card {
-  display: block; background: var(--bg-surface); border-radius: var(--r-16); padding: 16px;
-  box-shadow: var(--shadow-flat); color: inherit; text-decoration: none;
-}
-a.card { transition: box-shadow .15s; }
-a.card:hover { box-shadow: var(--shadow-raised); }
-a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-.row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.route { font-size: 18px; line-height: 20px; font-weight: 700; }
-.route .arrow { color: var(--text-tertiary); font-weight: 400; margin: 0 2px; }
-.when { margin-top: 6px; font-size: 14px; line-height: 17px; color: var(--text-secondary); }
-.badges { display: flex; gap: 4px; margin-bottom: 8px; }
-.badge { font-size: 11px; line-height: 13px; font-weight: 600; padding: 3px 6px; border-radius: 4px; }
-.badge.new { background: var(--accent-soft); color: var(--accent); }
-.badge.jp { background: var(--bg-subtle); color: var(--text-secondary); }
-@media (prefers-color-scheme: light) { .badge.jp { background: var(--n-50); } }
-.badge.trip { background: var(--info-soft); color: var(--info); }
-.badge.sent { background: var(--info-soft); color: var(--info); }
-
-.price { text-align: right; flex: none; }
-.price .total { font-size: 20px; line-height: 24px; font-weight: 700; }
-.price .per { margin-top: 2px; font-size: 12px; line-height: 14px; color: var(--text-tertiary); }
-
-.legs { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); display: grid; gap: 8px; }
-.leg { display: grid; grid-template-columns: 48px 1fr auto; gap: 8px; align-items: baseline; font-size: 13px; line-height: 16px; }
-.leg .label { font-weight: 600; color: var(--text-tertiary); }
-.leg .time { color: var(--text-primary); }
-.leg .time b { font-weight: 600; }
-.leg .sub { color: var(--text-tertiary); }
-.leg .amt { color: var(--text-secondary); }
-.go { margin-top: 12px; font-size: 13px; line-height: 16px; font-weight: 600; color: var(--text-secondary); text-align: right; }
-.go::after { content: " ›"; }
-
-.week { padding: 20px 20px 8px; font-size: 14px; line-height: 17px; font-weight: 600; color: var(--text-secondary); }
-
-/* 모아보기: 전체 / 취항지별 / 주말별 */
-.seg { display: flex; margin: 12px 10px 0; padding: 4px; border-radius: var(--r-12); background: var(--border); }
-.seg button {
-  flex: 1; appearance: none; border: 0; cursor: pointer; height: 36px; border-radius: var(--r-8); background: none;
-  font-size: 14px; line-height: 17px; font-weight: 600; color: var(--text-secondary);
-}
-.seg button[aria-pressed="true"] { background: var(--bg-surface); color: var(--text-primary); box-shadow: var(--shadow-flat); }
-.seg button:focus-visible, .group summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.groups { display: grid; gap: 10px; padding: 0 10px; }
-.group summary {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; cursor: pointer; list-style: none;
-  border-radius: var(--r-16); background: var(--bg-surface); box-shadow: var(--shadow-flat);
-}
-.group summary::-webkit-details-marker { display: none; }
-.group .name { font-size: 18px; line-height: 22px; font-weight: 700; }
-.group .name .badge { margin-left: 6px; vertical-align: 2px; }
-.group .info { margin-top: 4px; font-size: 13px; line-height: 18px; color: var(--text-secondary); }
-.group .low { display: flex; align-items: center; gap: 10px; flex: none; font-size: 16px; line-height: 20px; font-weight: 700; }
-.group .low small { font-size: 12px; font-weight: 400; color: var(--text-tertiary); }
-.group .low::after {
-  content: ""; width: 7px; height: 7px; border: solid var(--text-tertiary); border-width: 0 2px 2px 0;
-  transform: translateY(-2px) rotate(45deg);
-}
-.group[open] .low::after { transform: translateY(2px) rotate(-135deg); }
-.group .list { padding: 10px 0 14px; }
-
-/* 특가 소식 */
-.airline { display: flex; align-items: center; gap: 6px; font-size: 16px; line-height: 19px; font-weight: 700; margin-bottom: 12px; }
-.airline .hot { font-size: 11px; line-height: 13px; font-weight: 600; padding: 3px 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
-.news { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.news li { display: grid; grid-template-columns: 40px 1fr; gap: 8px; font-size: 14px; line-height: 20px; }
-.news .d { color: var(--text-tertiary); font-size: 13px; }
-.news a { color: inherit; text-decoration: underline; text-decoration-color: var(--n-200); text-underline-offset: 3px; }
-.news .badge { margin-left: 6px; vertical-align: 1px; }
-
-.empty { margin: 12px 10px; padding: 48px 20px; text-align: center; border-radius: var(--r-16); background: var(--bg-surface); color: var(--text-tertiary); font-size: 14px; line-height: 20px; }
-.foot { padding: 24px 20px 0; font-size: 12px; line-height: 16px; color: var(--text-tertiary); }
-
-@media (max-width: 400px) {
-  .leg { grid-template-columns: 40px 1fr; }
-  .leg .amt { grid-column: 2; }
+  .filters { gap: 5px; padding-inline: 10px; }
+  .pick { padding: 0 18px 0 8px; font-size: 13px; background-position: right 6px center; }
+  .pick.on { padding-left: 7px; }
+  .cal { grid-template-columns: 28px repeat(5, minmax(0, 1fr)); gap: 3px; }
+  .cal button span { font-size: 12px; }
 }
 </style>
 </head>
 <body>
 <div class="page">
-  <header class="header" id="header">
-    <div class="title-bar">
+  <header class="top">
+    <div>
       <h1>주말 항공권</h1>
       <button class="updated" id="updated" aria-label="새로고침"></button>
     </div>
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" data-tab="deals" aria-selected="true">항공권<span class="count" id="n-deals"></span></button>
-      <button class="tab" role="tab" data-tab="sales" aria-selected="false">특가 소식<span class="count" id="n-sales"></span></button>
-    </div>
-    <div class="filters" id="filters"></div>
+    <button class="sales-btn" id="sales-btn"></button>
   </header>
-
-  <main>
-    <section id="deals">
-      <div class="install" id="install" hidden>
-        <span id="install-text">홈 화면에 앱으로 설치할 수 있어요</span>
-        <span class="acts"><button id="install-no">닫기</button><button class="yes" id="install-yes">설치</button></span>
-      </div>
-      <div id="summary"></div>
-      <div id="notices"></div>
-      <div class="seg" id="seg" role="group" aria-label="모아보기" hidden></div>
-      <div id="deal-list"></div>
-    </section>
-    <section id="sales" hidden>
-      <div class="section-title">최근 21일 특가 기사<small>비슷한 기사는 하나만 보여줘요</small></div>
-      <div class="list" id="sale-list"></div>
-    </section>
-    <p class="foot">가격은 네이버 항공권의 성인·어린이 왕복 직항 운임(카드 할인 제외)을 더한 값이에요. 실제 예약가와 다를 수 있어요. 1시간마다 Kiwi.com에서 전체 노선·주말을 훑고, 싼 후보를 골라 네이버 항공권에서 가격을 확인해요.</p>
-  </main>
+  <div class="bar" id="bar"><div class="seg" id="seg" role="group" aria-label="모아보기"></div></div>
+  <div class="filters" id="filters"></div>
+  <div class="install" id="install" hidden>
+    <span id="install-text">홈 화면에 앱으로 설치할 수 있어요</span>
+    <span><button id="install-no">닫기</button><button class="yes" id="install-yes">설치</button></span>
+  </div>
+  <div id="notices"></div>
+  <main id="main"></main>
+  <p class="foot"><span id="cond"></span>가격은 네이버 항공권의 성인·어린이 왕복 직항 운임(카드 할인 제외)을 더한 값이에요. 실제 예약가와 다를 수 있어요. 1시간마다 Kiwi.com에서 전체 노선·주말을 훑고, 싼 후보를 골라 네이버 항공권에서 가격을 확인해요.</p>
 </div>
 
 <script>
+// 도시 그림 (공항 코드별). 없는 도시는 sky. 'KKJw' 처럼 w 가 붙은 것은 넓은 카드용
+const ART = {
+  TAO: ['0 0 358 230', '<rect width="358" height="230" fill="#FFC9A3"/><circle cx="286" cy="62" r="30" fill="#FFF1D6"/><path d="M0 120 Q60 84 130 108 T260 96 T358 112 V150 H0Z" fill="#E88B73"/><g fill="#C8412F"><path d="M14 128l20-18 20 18zM62 124l24-22 24 22zM118 130l16-15 16 15z"/></g><g fill="#FFE7CC"><path d="M18 128h32v22H18zM66 124h40v26H66zM121 130h26v20h-26z"/></g><rect y="148" width="358" height="82" fill="#1D7F8C"/><path d="M0 170h358v60H0z" fill="#14636F"/><path d="M0 200 L232 160 H262 L60 230 H0Z" fill="#F3DDBE"/><g transform="translate(248 0)"><path d="M-34 160h68v-34h-68z" fill="#F7E8CF"/><path d="M-22 160v-34M-8 160v-34M8 160v-34M22 160v-34" stroke="#B5382A" stroke-width="5"/><path d="M-50 128 Q0 118 0 100 Q0 118 50 128Z" fill="#E0A42B"/><path d="M-20 106h40v-14h-40z" fill="#B5382A"/><path d="M-34 94 Q0 86 0 62 Q0 86 34 94Z" fill="#F0B83C"/></g>'],
+  DLC: ['0 0 172 120', '<rect width="172" height="120" fill="#A9DDF0"/><path d="M0 74 Q50 52 96 70 T172 62 V90 H0Z" fill="#5FA9C4"/><rect y="84" width="172" height="36" fill="#0F5E86"/><path d="M0 80h172" stroke="#FFFFFF" stroke-width="5"/><path d="M48 24v70M124 24v70" stroke="#FFFFFF" stroke-width="7"/><path d="M-20 40 Q10 78 48 28 Q86 92 124 28 Q160 78 192 40" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>'],
+  KKJ: ['0 0 172 120', '<rect width="172" height="120" fill="#F9D5DF"/><path d="M0 96h172v24H0z" fill="#5E7F52"/><path d="M42 98l10-24h68l10 24z" fill="#8C8A86"/><path d="M60 74h52V58H60zM68 48h36V36H68z" fill="#FFFFFF"/><path d="M48 60l12-12h52l12 12zM58 38l28-20 28 20z" fill="#2E3440"/><g fill="#F07F9F"><circle cx="16" cy="78" r="18"/><circle cx="34" cy="90" r="13"/><circle cx="156" cy="82" r="20"/></g>'],
+  HKG: ['0 0 172 120', '<rect width="172" height="120" fill="#2B2A5E"/><path d="M0 72 L40 36 L78 62 L118 30 L172 70 V120H0Z" fill="#413F86"/><g fill="#F2B3C6"><path d="M18 58h16v44H18zM92 48h14v54H92z"/></g><g fill="#8FD3E8"><path d="M40 44h18v58H40zM112 60h20v42h-20z"/></g><g fill="#FFE08A"><path d="M66 26l10-12 10 12v76H66zM138 40h14v62h-14z"/></g><rect y="98" width="172" height="22" fill="#191845"/>'],
+  PEK: ['0 0 172 120', '<rect width="172" height="120" fill="#FFD9A0"/><path d="M26 104h120v16H26zM40 92h92v12H40z" fill="#FFFFFF"/><path d="M58 92V74h56v18z" fill="#B3262B"/><path d="M44 76l14-14h56l14 14zM54 60l12-13h40l12 13zM64 45l22-25 22 25z" fill="#1F4E9E"/><path d="M62 62h48v-3H62zM70 47h32v-3H70z" fill="#B3262B"/><circle cx="86" cy="17" r="4.5" fill="#E5A51F"/>'],
+  TPE: ['0 0 172 120', '<rect width="172" height="120" fill="#BFE8D6"/><path d="M0 92 Q44 58 92 86 T172 76 V120H0Z" fill="#2F8066"/><path d="M84 6h4v14h-4z" fill="#0E5A52"/><g fill="#0F6E64"><path d="M76 20h20l3 12H73zM70 34h32l-4 13H74zM70 48h32l-4 13H74zM70 62h32l-4 13H74zM70 76h32l-4 13H74zM66 90h40v30H66z"/></g>'],
+  KIX: ['0 0 172 120', '<rect width="172" height="120" fill="#FF9A76"/><circle cx="132" cy="36" r="20" fill="#FFE3C2"/><path d="M0 100h172v20H0z" fill="#7A2B2B"/><path d="M38 102l8-20h80l8 20z" fill="#D9C6B2"/><path d="M54 82h64V68H54zM64 56h44V46H64z" fill="#FFFFFF"/><path d="M42 70l14-14h60l14 14zM54 48l32-24 32 24z" fill="#1F7A66"/>'],
+  HIJ: ['0 0 172 120', '<rect width="172" height="120" fill="#FFE0B8"/><circle cx="40" cy="34" r="16" fill="#FFF6E4"/><path d="M0 78 Q46 42 96 70 T172 58 V92 H0Z" fill="#6E9C8A"/><rect y="84" width="172" height="36" fill="#2C7F9E"/><g fill="#D8402B"><path d="M56 40h10v62H56zM106 40h10v62h-10zM50 52h72v7H50z"/><path d="M40 30 Q86 40 132 30 L128 42 Q86 48 44 42Z"/></g><path d="M40 30 Q86 40 132 30 L133 25 Q86 35 39 25Z" fill="#2E3440"/><path d="M52 102h18M102 102h18" stroke="#BFE3EE" stroke-width="3"/>'],
+  KKJw: ['0 0 358 150', '<rect width="358" height="150" fill="#F9D5DF"/><circle cx="78" cy="44" r="20" fill="#FFF3EC"/><path d="M0 104 Q70 62 150 96 T358 84 V150H0Z" fill="#B9C9A4"/><path d="M0 128h358v22H0z" fill="#5E7F52"/><g transform="translate(158 13) scale(1.17)"><path d="M42 98l10-24h68l10 24z" fill="#8C8A86"/><path d="M60 74h52V58H60zM68 48h36V36H68z" fill="#FFFFFF"/><path d="M48 60l12-12h52l12 12zM58 38l28-20 28 20z" fill="#2E3440"/></g><g fill="#F07F9F"><circle cx="30" cy="112" r="24"/><circle cx="62" cy="122" r="17"/><circle cx="336" cy="110" r="26"/><circle cx="186" cy="126" r="13"/></g>'],
+  PVG: ['0 0 172 120', '<rect width="172" height="120" fill="#C9C3F0"/><path d="M0 100h172v20H0z" fill="#4B4A8C"/><g fill="#7F7BC2"><path d="M14 58h20v44H14zM128 34h16v68h-16zM148 64h16v38h-16z"/></g><g fill="#E0507A"><path d="M84 6h4v30h-4zM80 40h12v44H80z"/><circle cx="86" cy="42" r="9"/><circle cx="86" cy="76" r="14"/></g><path d="M78 86l-10 16h6l12-14 12 14h6l-10-16z" fill="#B53A62"/>'],
+  sky: ['0 0 172 120', '<rect width="172" height="120" fill="#8FC7F5"/><circle cx="138" cy="30" r="15" fill="#FFF1C9"/><g fill="#fff"><path d="M8 92a14 14 0 0 1 24-10 18 18 0 0 1 32 4 12 12 0 0 1 2 24H14a10 10 0 0 1-6-18zM112 84a12 12 0 0 1 20-8 15 15 0 0 1 27 4 10 10 0 0 1 1 20h-42a9 9 0 0 1-6-16z"/><path transform="translate(78 48) rotate(60) scale(2) translate(-11.5 -12)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></g>'],
+};
 const DAY = "일월화수목금토";
 const won = n => n.toLocaleString("ko-KR") + "원";
+const man = n => (n / 1e4).toFixed(1) + "만";
 const toDate = s => new Date(s + "T00:00:00");
-const md = s => { const d = toDate(s); return `${d.getMonth() + 1}.${d.getDate()} ${DAY[d.getDay()]}`; };
-const nights = (a, b) => Math.round((toDate(b) - toDate(a)) / 864e5);
-const range = (a, b) => `${md(a)} - ${md(b)} (${nights(a, b)}박)`;
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const day = s => DAY[toDate(s).getDay()];
+const md = s => `${toDate(s).getMonth() + 1}.${toDate(s).getDate()} ${day(s)}`;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const dur = m => `${Math.floor(m / 60)}시간${m % 60 ? " " + (m % 60) + "분" : ""}`;
-const manwon = n => `${(Math.round(n / 1000) / 10).toFixed(1).replace(/\.0$/, "")}만원`;
+const sat = s => { const d = toDate(s); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7)); return iso(d); }; // 출발일이 속한 주말의 토요일
+const weekName = k => `${toDate(k).getMonth() + 1}월 ${toDate(k).getDate()}일 주말`;
+const time = l => `${l.dep}~${l.arr < l.dep ? "다음날 " : ""}${l.arr}`;
+const low = ds => ds.reduce((a, b) => (b.total < a.total ? b : a));
+const $ = id => document.getElementById(id);
+function groupBy(list, key) {
+  const m = new Map();
+  list.forEach(d => { const k = key(d); if (!m.has(k)) m.set(k, []); m.get(k).push(d); });
+  return m;
+}
 
-const state = { origin: "all", trip: "all", sort: "price", group: "none" };
-const GROUPS = [["none", "전체"], ["dest", "취항지별"], ["week", "주말별"]];
-const opened = new Set(); // 펼쳐 둔 묶음 (필터를 바꿔도 유지)
-try { const g = localStorage.getItem("group"); if (GROUPS.some(([k]) => k === g)) state.group = g; } catch {}
-let DEALS = null;
-
+const VIEWS = [["none", "전체"], ["dest", "취항지별"], ["week", "주말별"]];
+const state = { view: "week", sort: "price", origin: "all", trip: "all", week: null };
+let DEALS = null, SALES = null;
 let saved = false; // 인터넷이 안 돼서 저장해 둔 목록을 보여주는 중인지
-const load = name => fetch(`data/${name}.json?t=${Date.now()}`).then(r => { if (name === "deals") saved = r.headers.has("x-saved"); return r.ok ? r.json() : null; }).catch(() => null);
+const load = name => fetch(`data/${name}.json?t=${Date.now()}`)
+  .then(r => { if (name === "deals") saved = r.headers.has("x-saved"); return r.ok ? r.json() : null; }).catch(() => null);
+
+// ── 조각 ──
+const PLANE = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>';
+const head = (a, b) => `<div class="h"><h2>${a}</h2><span>${b}</span></div>`;
+const tags = d => (d.new ? '<span class="tag new">NEW</span>' : "") + (d.japan ? '<span class="tag">일본</span>' : "");
+
+function picture(code, wide) {
+  const [box, body] = (wide && ART[code + "w"]) || (Object.hasOwn(ART, code) ? ART[code] : ART.sky);
+  return `<svg aria-hidden="true" viewBox="${box}" preserveAspectRatio="xMidYMid slice">${body}</svg>`;
+}
+
+function ticket(d) {
+  const leg = (label, l, s) => `<span>${label}</span><b>${md(s)} ${time(l)}</b><span>${esc(l.flight_no)}</span>`;
+  return `<article class="ticket">
+    <div class="body">
+      <div class="row"><b>지금 가장 싼 항공권</b><span>${esc(d.trip)}</span></div>
+      <div class="route">
+        <div><strong>${esc(d.origin_name)}</strong><small>${esc(d.origin)}</small></div>
+        <div class="fly">${PLANE}</div>
+        <div><strong>${esc(d.city)}</strong><small>${esc(d.dest)}</small></div>
+      </div>
+      <div class="legs">${leg("가는 편", d.out, d.depart)}${leg("오는 편", d.back, d.ret)}</div>
+    </div>
+    <div class="cut">
+      <div><small>3인 왕복 · ${esc(d.out.airline)}</small><strong>${won(d.total)}</strong></div>
+      <a class="go" href="${esc(d.url)}" target="_blank" rel="noopener">네이버에서 보기</a>
+    </div>
+  </article>`;
+}
+
+const slim = d => `<a class="slim" href="${esc(d.url)}" target="_blank" rel="noopener">
+    <div class="l">
+      <div class="name"><span>${esc(d.origin_name)} → ${esc(d.city)}</span>${tags(d)}</div>
+      <div class="t">${md(d.depart)} ${time(d.out)}<br>${md(d.ret)} ${time(d.back)}</div>
+    </div>
+    <div class="r"><em>${esc(d.trip.split("(")[0])}</em><strong>${won(d.total)}</strong><span>${esc(d.out.airline)}</span></div>
+  </a>`;
+
+function cityCard(ds, wide) {
+  const d = ds[0], best = won(low(ds).total), from = [...new Set(ds.map(x => x.origin_name))].map(esc).join("·");
+  return `<a class="city${wide ? " wide" : ""}" href="#city-${esc(d.dest)}">${picture(d.dest, wide)}
+    <div class="cut">${wide
+      ? `<div><b>${esc(d.city)}</b>${from} 출발 · ${ds.length}개</div><div>3인 왕복 최저<b>${best}</b></div>`
+      : `<div class="n"><b>${esc(d.city)}</b><span>${ds.length}개</span></div><div class="p">${best}</div>`}</div>
+  </a>`;
+}
+
+// ── 화면 ──
+function viewAll(list) {
+  const best = low(list), jp = list.filter(d => d.japan);
+  let html = ticket(best);
+  if (jp.length && !best.japan) html += head("일본 최저가", `일본 ${jp.length}개`) + slim(low(jp));
+  if (state.sort === "price") {
+    const rest = list.filter(d => d !== best);
+    return html + (rest.length ? head("모든 항공권", `${list.length}개`) + rest.map(slim).join("") : "");
+  }
+  return html + [...groupBy(list, d => sat(d.depart))].map(([k, ds]) => head(weekName(k), `${ds.length}개`) + ds.map(slim).join("")).join("");
+}
+
+function viewCities(list) {
+  const groups = [...groupBy(list, d => d.dest).values()]; // 고른 정렬(가격/날짜) 순서를 따름
+  const block = (title, gs) => gs.length ? head(title, `${gs.length}곳 · ${gs.flat().length}개`)
+    + `<div class="cities">${gs.map((ds, i) => cityCard(ds, i === 0 || (i === gs.length - 1 && gs.length % 2 === 0))).join("")}</div>` : "";
+  return block("일본", groups.filter(ds => ds[0].japan)) + block("다른 나라", groups.filter(ds => !ds[0].japan));
+}
+
+function viewCity(list, code) {
+  const ds = list.filter(d => d.dest === code), any = DEALS.deals.find(d => d.dest === code);
+  const back = `<a class="back" href="#">‹ 취항지 전체</a>`;
+  if (!any) return back + `<div class="empty">지금은 이 도시의 항공권이 없어요.</div>`;
+  if (!ds.length) return back + `<div class="empty">조건에 맞는 ${esc(any.city)} 항공권이 없어요.<br>필터를 바꿔보세요.</div>`;
+  return back + `<div class="city wide">${picture(code, true)}<div class="cut"><div><b>${esc(any.city)}</b>${ds.length}개</div><div>3인 왕복 최저<b>${won(low(ds).total)}</b></div></div></div>`
+    + ds.map(slim).join("");
+}
+
+function viewWeeks(list) {
+  const groups = groupBy(list, d => sat(d.depart));
+  const lows = new Map([...groups].map(([k, ds]) => [k, low(ds).total]));
+  if (!groups.has(state.week)) state.week = sat(low(list).depart);
+  const min = Math.min(...lows.values()), span = Math.max(...lows.values()) - min || 1;
+  const tone = p => ((p - min) / span < 0.27 ? "c1" : (p - min) / span < 0.6 ? "c2" : "c3");
+
+  // 첫 주말부터 검색 기간 끝까지, 항공권이 없는 주말도 빈칸으로 보여줌
+  let cal = "", month = -1;
+  const last = [...groups.keys()].sort().at(-1);
+  for (const d = toDate([sat(iso(new Date())), ...groups.keys()].sort()[0]); ; d.setDate(d.getDate() + 7)) {
+    const k = iso(d), n = d.getDate();
+    if (k > last && k >= DEALS.end_date) break;
+    if (d.getMonth() !== month) { month = d.getMonth(); cal += `<b>${month + 1}월</b>`; }
+    const ds = groups.get(k), at = `style="grid-column:${Math.ceil(n / 7) + 1}"`;
+    cal += ds
+      ? `<button class="${tone(lows.get(k))}" ${at} data-week="${k}" aria-pressed="${k === state.week}"><b>${n}</b><span>${man(lows.get(k))}</span>${ds.length}개</button>`
+      : `<button ${at} disabled aria-label="${weekName(k)} 항공권 없음"><b>${n}</b>없음</button>`;
+  }
+  const ds = groups.get(state.week);
+  return `<section class="panel"><div class="cal-note"><span>토요일 날짜 · 3인 왕복 최저가</span><span>진할수록 싸요</span></div><div class="cal">${cal}</div></section>`
+    + head(weekName(state.week), `항공권 ${ds.length}개`) + ds.map(slim).join("");
+}
+
+function viewSales() {
+  const gs = SALES?.groups ?? [];
+  if (!gs.length) return `<div class="empty">모아둔 특가 소식이 없어요.</div>`;
+  return head("항공사 특가 소식", "최근 21일") + gs.map(g => `<section class="news">
+    <h2>${esc(g.airline)}${g.star ? '<span class="tag">일본·출발지 관련</span>' : ""}</h2>
+    <ul>${g.items.map(i => {
+      const d = toDate(i.date), link = /^https?:/.test(i.link || "");
+      return `<li><span>${d.getMonth() + 1}.${d.getDate()}</span><span>${link ? `<a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.title)}</a>` : esc(i.title)}${i.notified ? ' <span class="tag new">알림 보냄</span>' : ""}</span></li>`;
+    }).join("")}</ul></section>`).join("");
+}
+
+// ── 그리기 ── 주소의 # 로 특가 소식·도시 화면을 구분해서 휴대폰 뒤로 가기가 된다
+const route = () => location.hash.slice(1);
 
 function picker(name, key, options) {
   if (!options.some(([v]) => v === state[key])) state[key] = options[0][0]; // 새 목록에 없는 값이면 처음으로
   const el = document.createElement("select");
-  el.className = "pick" + (key !== "sort" && state[key] !== "all" ? " on" : "");
-  el.setAttribute("aria-label", name);
+  const mark = () => el.classList.toggle("on", key !== "sort" && el.value !== "all");
+  el.className = "pick"; el.id = "f-" + key; el.setAttribute("aria-label", name);
   options.forEach(([v, label]) => el.add(new Option(label, v, false, v === state[key])));
-  el.onchange = () => {
-    state[key] = el.value;
-    el.classList.toggle("on", key !== "sort" && el.value !== "all");
-    renderDeals();
-  };
+  el.onchange = () => { state[key] = el.value; mark(); render(); };
+  mark();
   return el;
 }
 
 function renderFilters() {
   const origins = [...new Map(DEALS.deals.map(d => [d.origin, `${d.origin_name} 출발`]))];
   const trips = [...new Set(DEALS.deals.map(d => d.trip))].sort().map(t => [t, t]);
-  document.getElementById("filters").replaceChildren(
+  $("filters").replaceChildren(
     picker("정렬", "sort", [["price", "가격순"], ["date", "날짜순"]]),
     picker("출발지", "origin", [["all", "전체 출발"], ...origins]),
     picker("일정", "trip", [["all", "모든 일정"], ...trips]));
 }
 
-function dealCard(d) {
-  const leg = (label, l, date) => `<div class="leg">
-      <span class="label">${label}</span>
-      <span class="time"><b>${l.dep} ~ ${l.arr < l.dep ? "다음날 " : ""}${l.arr}</b> <span class="sub">${md(date)} · ${esc(l.airline)} ${esc(l.flight_no)} · ${dur(l.duration)}</span></span>
-      ${l.price ? `<span class="amt">${won(l.price)}</span>` : ""}
-    </div>`;
-  return `<a class="card" href="${esc(d.url)}" target="_blank" rel="noopener">
-    <div class="badges">
-      ${d.new ? '<span class="badge new">NEW</span>' : ""}
-      <span class="badge trip">${esc(d.trip)}</span>
-      ${d.japan ? '<span class="badge jp">일본</span>' : ""}
-    </div>
-    <div class="row">
-      <div>
-        <div class="route">${esc(d.origin_name)}<span class="arrow">→</span>${esc(d.city)}</div>
-        <div class="when">${range(d.depart, d.ret)}</div>
-      </div>
-      <div class="price">
-        <div class="total">${won(d.total)}</div>
-        <div class="per">3인 왕복 · 1인 약 ${manwon(d.total / 3)}</div>
-      </div>
-    </div>
-    <div class="legs">
-      ${leg("가는 편", d.out, d.depart)}
-      ${leg("오는 편", d.back, d.ret)}
-    </div>
-    <div class="go">네이버 항공권에서 보기</div>
-  </a>`;
+function render() {
+  const sales = route() === "sales", city = route().startsWith("city-") ? route().slice(5) : null;
+  const n = SALES?.groups?.length ?? 0;
+  $("sales-btn").textContent = sales ? "항공권 보기" : `특가 소식${n ? " " + n : ""}`;
+  $("bar").hidden = $("filters").hidden = $("notices").hidden = sales || !DEALS?.deals.length;
+  const view = city ? "dest" : state.view;
+  $("seg").innerHTML = VIEWS.map(([k, label]) => `<button data-view="${k}" aria-pressed="${k === view}">${label}</button>`).join("");
+  if (sales) { $("main").innerHTML = viewSales(); return; }
+  if (!DEALS) { $("main").innerHTML = `<div class="empty">아직 검색 결과가 없어요.<br>다음 자동 검색이 끝나면 보여드릴게요.</div>`; return; }
+  if (!DEALS.deals.length) { $("main").innerHTML = `<div class="empty">지금은 예산 안 항공권이 없어요.</div>`; return; }
+
+  const list = DEALS.deals
+    .filter(d => (state.origin === "all" || d.origin === state.origin) && (state.trip === "all" || d.trip === state.trip))
+    .sort(state.sort === "price"
+      ? (a, b) => a.total - b.total || a.depart.localeCompare(b.depart)
+      : (a, b) => a.depart.localeCompare(b.depart) || a.total - b.total);
+  $("main").innerHTML = city ? viewCity(list, city)
+    : !list.length ? `<div class="empty">조건에 맞는 항공권이 없어요.<br>필터를 바꿔보세요.</div>`
+    : view === "dest" ? viewCities(list) : view === "week" ? viewWeeks(list) : viewAll(list);
 }
 
-function filtered() {
-  return DEALS.deals.filter(d =>
-    (state.origin === "all" || d.origin === state.origin) &&
-    (state.trip === "all" || d.trip === state.trip));
-}
+$("seg").onclick = e => {
+  const v = e.target.dataset.view;
+  if (!v) return;
+  state.view = v;
+  if (route()) history.pushState(null, "", location.pathname);
+  render();
+  scrollTo(0, 0);
+  document.querySelector(`[data-view="${v}"]`).focus({ preventScroll: true });
+};
+$("main").onclick = e => {
+  const k = e.target.closest("[data-week]")?.dataset.week;
+  if (!k) return;
+  state.week = k; render();
+  document.querySelector(`[data-week="${k}"]`).focus({ preventScroll: true });
+};
+$("sales-btn").onclick = () => { location.hash = route() === "sales" ? "" : "sales"; };
 
-function renderSummary() {
-  const el = document.getElementById("summary");
-  const list = DEALS.deals;
-  if (!list.length) { el.innerHTML = ""; return; }
-  const best = [...list].sort((a, b) => a.total - b.total)[0];
-  const fresh = list.filter(d => d.new).length;
-  const p = DEALS.passengers;
-  el.innerHTML = `<div class="module">
-    <div class="eyebrow">지금 가장 싼 항공권</div>
-    <div class="headline">${esc(best.origin_name)} → ${esc(best.city)} ${won(best.total)}</div>
-    <div class="detail">${range(best.depart, best.ret)} · ${esc(best.out.airline)}</div>
-    <div class="facts">
-      <span class="fact">성인 ${p.adults}${p.children ? ` · 어린이 ${p.children}` : ""}</span>
-      <span class="fact">${manwon(DEALS.budget)} 이하</span>
-      <span class="fact">직항</span>
-      <span class="fact">${md(DEALS.end_date)}까지</span>
-      ${fresh ? `<span class="fact">새로 찾은 항공권 ${fresh}개</span>` : ""}
-    </div>
-  </div>`;
-}
+let listY = 0, shown = route(); // 도시를 보고 돌아오면 보던 위치로
+document.addEventListener("click", e => { if (e.target.closest('a[href^="#city-"]')) listY = scrollY; }, true);
+addEventListener("popstate", () => {
+  if (route() === shown) return;
+  const fromCity = shown.startsWith("city-");
+  shown = route();
+  if (shown.startsWith("city-") || fromCity) state.view = "dest";
+  render();
+  scrollTo(0, fromCity && !shown ? listY : 0);
+});
 
-// 출발일이 속한 주말의 토요일
-const sat = s => { const d = toDate(s); d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7)); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
-function groupBy(list, key) {
-  const m = new Map();
-  list.forEach(d => { const k = key(d); if (!m.has(k)) m.set(k, []); m.get(k).push(d); });
-  return [...m];
-}
-
-function renderSeg() {
-  const el = document.getElementById("seg");
-  el.hidden = !DEALS.deals.length;
-  el.innerHTML = "";
-  GROUPS.forEach(([k, label]) => {
-    const b = document.createElement("button");
-    b.textContent = label; b.setAttribute("aria-pressed", state.group === k);
-    b.onclick = () => {
-      state.group = k;
-      try { localStorage.setItem("group", k); } catch {}
-      renderDeals();
-      document.querySelector(`#seg button[aria-pressed="true"]`).focus({ preventScroll: true });
-    };
-    el.append(b);
-  });
-}
-
-function groupBlock(id, name, info, ds) {
-  const low = Math.min(...ds.map(d => d.total));
-  return `<details class="group" data-id="${esc(id)}"${opened.has(id) ? " open" : ""}>
-    <summary>
-      <div><div class="name">${name}</div><div class="info">${info}</div></div>
-      <div class="low"><span><small>최저</small> ${won(low)}</span></div>
-    </summary>
-    <div class="list">${ds.map(dealCard).join("")}</div>
-  </details>`;
-}
-
-function renderDeals() {
-  renderSeg();
-  const list = filtered();
-  const el = document.getElementById("deal-list");
-  if (!list.length) { el.innerHTML = `<div class="empty">조건에 맞는 항공권이 없어요.<br>필터를 바꿔보세요.</div>`; return; }
-  const byPrice = state.sort === "price";
-  list.sort(byPrice
-    ? (a, b) => a.total - b.total || a.depart.localeCompare(b.depart)
-    : (a, b) => a.depart.localeCompare(b.depart) || a.total - b.total);
-
-  if (state.group !== "none") {
-    const uniq = xs => [...new Set(xs)];
-    let title, blocks;
-    if (state.group === "dest") { // 묶음 순서는 고른 정렬(가격/날짜)을 따름
-      const gs = groupBy(list, d => d.dest);
-      title = `취항지 ${gs.length}곳`;
-      blocks = gs.map(([k, ds]) => groupBlock("d" + k,
-        esc(ds[0].city) + (ds[0].japan ? '<span class="badge jp">일본</span>' : ""),
-        `${ds.length}개 · ${uniq(ds.map(d => esc(d.origin_name))).join("·")} 출발`, ds));
-    } else { // 주말은 항상 가까운 순서
-      const gs = groupBy(list, d => sat(d.depart)).sort((a, b) => a[0].localeCompare(b[0]));
-      title = `주말 ${gs.length}개`;
-      blocks = gs.map(([k, ds]) => {
-        const d = toDate(k);
-        return groupBlock("w" + k, `${d.getMonth() + 1}월 ${d.getDate()}일 주말`,
-          `${ds.length}개 · ${uniq(ds.map(x => esc(x.city))).join(", ")}`, ds);
-      });
-    }
-    el.innerHTML = `<div class="section-title">${title}<small>항공권 ${list.length}개 · 3인 왕복 합계</small></div><div class="groups">${blocks.join("")}</div>`;
-    el.querySelectorAll(".group").forEach(g => g.ontoggle = () => opened[g.open ? "add" : "delete"](g.dataset.id));
-    return;
-  }
-  if (byPrice) {
-    el.innerHTML = `<div class="section-title">항공권 ${list.length}개<small>3인 왕복 합계</small></div><div class="list">${list.map(dealCard).join("")}</div>`;
-    return;
-  }
-  // 날짜순이면 주말 단위로 제목을 붙임
-  el.innerHTML = groupBy(list, d => sat(d.depart)).map(([w, ds]) =>
-    `<div class="week">${md(w)} 주말 · ${ds.length}개</div><div class="list">${ds.map(dealCard).join("")}</div>`).join("");
-}
-
-function renderSales(data) {
-  const el = document.getElementById("sale-list");
-  if (!data || !data.groups.length) { el.innerHTML = `<div class="empty">모아둔 특가 소식이 없어요.</div>`; return; }
-  document.getElementById("n-sales").textContent = data.groups.length;
-  el.innerHTML = data.groups.map(g => `<div class="card">
-    <div class="airline">${esc(g.airline)}${g.star ? '<span class="hot">일본·출발지 관련</span>' : ""}</div>
-    <ul class="news">${g.items.map(i => {
-      const d = toDate(i.date);
-      const title = i.link ? `<a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.title)}</a>` : esc(i.title);
-      return `<li><span class="d">${d.getMonth() + 1}.${d.getDate()}</span><span>${title}${i.notified ? '<span class="badge sent">알림 보냄</span>' : ""}</span></li>`;
-    }).join("")}</ul>
-  </div>`).join("");
-}
-
-function updatedLabel(iso) {
-  const d = new Date(iso);
-  const mins = Math.round((Date.now() - d) / 6e4);
+function updatedLabel(at) {
+  const d = new Date(at), mins = Math.round((Date.now() - d) / 6e4);
   if (mins < 60) return `${Math.max(mins, 1)}분 전 업데이트`;
   if (mins < 60 * 24) return `${Math.floor(mins / 60)}시간 전 업데이트`;
   return `${d.getMonth() + 1}.${d.getDate()} 업데이트`;
 }
 
-document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
-  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t));
-  const isDeals = t.dataset.tab === "deals";
-  document.getElementById("deals").hidden = !isDeals;
-  document.getElementById("sales").hidden = isDeals;
-  document.getElementById("filters").hidden = !isDeals || !DEALS;
-  history.replaceState(null, "", "#" + t.dataset.tab);
-  window.scrollTo(0, 0);
-});
-
-const header = document.getElementById("header");
-addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 56), { passive: true });
-
 let loadedAt = 0;
 async function refresh() {
   const [deals, sales] = await Promise.all([load("deals"), load("sales")]);
-  if (!deals && DEALS) return; // 새로고침 실패면 보던 화면 유지
-  loadedAt = Date.now();
-  renderSales(sales);
-  if (!deals) {
-    document.getElementById("filters").hidden = true;
-    document.getElementById("deal-list").innerHTML = `<div class="empty">아직 검색 결과가 없어요.<br>다음 자동 검색이 끝나면 보여드릴게요.</div>`;
-  } else {
-    DEALS = deals;
-    document.getElementById("updated").textContent = updatedLabel(deals.updated);
-    document.getElementById("n-deals").textContent = deals.deals.length;
-    const notes = [];
+  SALES = sales ?? SALES;
+  if (deals) {
+    DEALS = deals; loadedAt = Date.now();
+    const hours = (Date.now() - new Date(deals.updated)) / 36e5, p = deals.passengers, notes = [];
+    $("updated").textContent = `${deals.deals.length}개 · ${updatedLabel(deals.updated)} ↻`;
     if (saved) notes.push("인터넷 연결이 없어서 마지막으로 저장된 목록을 보여드려요.");
-    const hours = (Date.now() - new Date(deals.updated)) / 36e5;
     if (hours > 9) notes.push(`마지막 검색이 ${Math.floor(hours)}시간 전이에요. 최근 검색이 실패했을 수 있어요.`);
     if (deals.partial) notes.push("일부 조회가 실패해서 빠진 항공편이 있을 수 있어요.");
-    document.getElementById("notices").innerHTML = notes.map(n => `<div class="notice">${esc(n)}</div>`).join("");
-    renderSummary();
+    $("notices").innerHTML = notes.map(n => `<div class="notice">${esc(n)}</div>`).join("");
+    $("cond").textContent = `성인 ${p.adults}명${p.children ? `·어린이 ${p.children}명` : ""} 합계 ${deals.budget / 1e4}만원 이하, 직항, ${md(deals.end_date)}까지 돌아오는 항공권이에요. `;
     renderFilters();
-    renderDeals();
   }
+  render();
 }
-refresh().then(() => {
-  if (location.hash === "#sales") document.querySelector('[data-tab="sales"]').click();
-});
+refresh();
 
 // 앱으로 열면 새로고침 버튼이 없어서: 시각을 누르거나, 5분 넘게 지나 다시 열면 새로 받음
-document.getElementById("updated").onclick = refresh;
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && Date.now() - loadedAt > 3e5) refresh();
-});
+$("updated").onclick = refresh;
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - loadedAt > 3e5) refresh(); });
 addEventListener("online", refresh);
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
