@@ -57,14 +57,28 @@ def test_sweep_retries_then_counts_failure():
 def test_pick_candidates():
     at = lambda h: (NOW - timedelta(hours=h)).isoformat(timespec="minutes")
     hist = {
-        "deal": {"at": at(1), "total": 900, "kiwi": 950},      # 예산 안, 방금 확인 → 생략
+        "deal": {"at": at(1), "total": 900, "kiwi": 950},      # 예산 안, 방금 확인, 가격은 1% 흔들림 → 생략
         "deal_old": {"at": at(7), "total": 900, "kiwi": 960},  # 예산 안, 6시간 지남
-        "gone": {"at": at(1), "total": 800, "kiwi": 990},      # 예산 안이었는데 Kiwi.com 에서 사라짐
-        "over": {"at": at(7), "total": 1100, "kiwi": 1150},    # 예산 밖은 12시간까지 생략
+        "gone": {"at": at(2), "total": 800, "kiwi": 990},      # 예산 안이었는데 Kiwi.com 에서 사라짐
+        "over": {"at": at(8), "total": 1100, "kiwi": 1150},    # 예산 밖은 12시간까지 생략
         "over_old": {"at": at(13), "total": 1100, "kiwi": 1160},
-        "moved": {"at": at(1), "total": 1100, "kiwi": 1190},   # 가격 바뀜
+        "moved": {"at": at(1), "total": 1100, "kiwi": 1190},   # 가격이 3% 넘게 바뀜
     }
-    prices = {"deal": 950, "deal_old": 960, "over": 1150, "over_old": 1160, "moved": 1140, "new": 1000}
+    prices = {"deal": 959, "deal_old": 960, "over": 1150, "over_old": 1160, "moved": 1100, "new": 1180}
     pick = lambda n: schedule.pick_candidates(prices, hist, NOW, 1000, n, 6)
-    assert pick(9) == ["gone", "new", "moved", "over_old", "deal_old"]
-    assert pick(2) == ["gone", "new"]
+    assert pick(9) == ["new", "over_old", "deal_old", "gone", "moved"]
+    assert pick(3) == ["new", "over_old", "deal_old"]
+
+
+def test_new_candidates_are_not_starved_by_price_noise():
+    # 후보 120개의 가격이 매번 크게 흔들려도 몇 번 안에 모두 확인한다
+    prices = {f"k{i:03}": 700 + i * 4 for i in range(120)}
+    hist = {}
+    for run in range(6):
+        now = NOW + timedelta(hours=run)
+        cur = {k: round(v * (1.05 if run % 2 else 1)) for k, v in prices.items()}
+        picked = schedule.pick_candidates(cur, hist, now, 1000, 30, 6)
+        assert len(picked) == len(set(picked)) == 30
+        for k in picked:
+            schedule.record(hist, k, now, 900, cur[k])
+    assert set(hist) == set(prices)
