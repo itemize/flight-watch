@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-23T04:56+09:00",
+ "updated": "2026-12-23T09:31+09:00",
  "groups": [
+  {
+   "airline": "에어부산",
+   "star": true,
+   "items": [
+    {
+     "date": "2026-12-23",
+     "title": "에어부산, 겨울철 해외여행 수요 공략…국제선 전 노선 할인",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOQk12ZGVoVG1RS1U1N25kUWNQbXZhSDBFUlpReVhnYVM1c05IZUhEaVJUQlZOMVYwbm9MOExCUmJMV3pRSGttdTBhZ0lLeHVpaHhHZ2VuT3EtaVdRLU5LWFI2SlRLdGk0Y0VycjViTEFNaXFiMmVTUHEyVFFrNDRtTlZMWXM?oc=5",
+     "notified": false
+    },
+    {
+     "date": "2026-12-08",
+     "title": "에어부산 KB 할인, 도쿄도 출발지 따라 2만원·3만원 갈린다",
+     "link": null,
+     "notified": true
+    }
+   ]
+  },
   {
    "airline": "에어서울",
    "star": true,
@@ -28,24 +46,6 @@
      "title": "에어서울, 다카마쓰 편도 8만9200원부터…특가에도 수하물 15kg 무료",
      "link": null,
      "notified": false
-    }
-   ]
-  },
-  {
-   "airline": "에어부산",
-   "star": true,
-   "items": [
-    {
-     "date": "2026-12-08",
-     "title": "에어부산 KB 할인, 도쿄도 출발지 따라 2만원·3만원 갈린다",
-     "link": null,
-     "notified": true
-    },
-    {
-     "date": "2026-12-04",
-     "title": "에어부산, 광저우발 입국객 환영→에어프레미아, 전 노선 크리스마스 할인",
-     "link": null,
-     "notified": true
     }
    ]
   },
