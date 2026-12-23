@@ -1,27 +1,15 @@
 {
- "updated": "2026-12-23T22:32+09:00",
+ "updated": "2026-12-24T00:49+09:00",
  "groups": [
   {
    "airline": "에어부산",
    "star": true,
    "items": [
     {
-     "date": "2026-12-23",
-     "title": "“2026 FINAL CALL!” 에어부산, 연말 국제선 전 노선 대상 프로모션 실시",
-     "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE43WXpBOGUzT2JWSmtkUm1NVHdWVGRnSm03Z0cyTFNCVzd0ZWFyeEZKWmR1cTRZRXJ2VlpmZVlCSlJRdTA?oc=5",
+     "date": "2026-12-24",
+     "title": "에어부산, 국제선 29개 노선 연말 특가…일본 9만2900원·동남아 14만9900원부터",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAwR0lEOTZ5ZXU1SF9IWFNDWGh2Tm5NQjBWZE5ubzNVR2tEXy1iUEYydzhJUG9wU2Vib2RHenZlTWs2a05rOER3eXhaZUJLbENlVXJwWUpn?oc=5",
      "notified": false
-    },
-    {
-     "date": "2026-12-23",
-     "title": "일본행 9만원대·동남아 14만원대…에어부산 올해 마지막 특가",
-     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBhcFIwWk0wYzdXTXhoZVZkdkY0cnJUMkZJd09FMkxMVDU1RkRRZkRWNlhfV2J3MXhGa2wzakdUVzRBSXZtSjZhcldDODVKMmtqQ2dlMnI3U1NhMzY1cEE?oc=5",
-     "notified": false
-    },
-    {
-     "date": "2026-12-23",
-     "title": "에어부산, 29일까지 국제선 29개 노선 특가…일본 편도 9만2900원부터",
-     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9mY3JFSUpyQmtQQ1lNVVpWRVl1QTB5dHhQYjZsb1U5X0FILXNsX0h4aUdTYl8yZDBQaFNqS00yT05MVnM3dVB4QTd1R2xWRU85UHQtSnlsWUZqNXNTZHUwcl96N0JhMk1SSUw5TkNEblhUQVXSAXdBVV95cUxNUjk3bV9yVUQ3aU1mRTR1YmI2MlY4QTBvRW1DMGJzTDdTUFNjTGJZWFJscUN2REN2UUkzQWJMS2FRNE5ndEkweUhFdnlqbVRwSHZUV1BhTG1jc0E1SHVVNkx0UWdERGJUcGpETnlGYXIzYTl0ZjdYQQ?oc=5",
-     "notified": true
     },
     {
      "date": "2026-12-08",
@@ -142,12 +130,6 @@
      "title": "트리니티항공, 항공권에 사전 좌석 할인 더했다…겨울 여행객 수요 공략",
      "link": null,
      "notified": false
-    },
-    {
-     "date": "2026-12-02",
-     "title": "트리니티항공, 항공권 할인에 현지 관광 혜택까지…겨울 특가 진행",
-     "link": null,
-     "notified": true
     }
    ]
   },
@@ -190,12 +172,6 @@
      "title": "제주항공 부산~마닐라 할인 9일 마감…50%는 세금 뺀 운임 기준",
      "link": null,
      "notified": true
-    },
-    {
-     "date": "2026-12-02",
-     "title": "[항공 라운지] 트리니티∙제주항공∙진에어…마카오 매일 운항, 겨울 특가에 외투는 공항에",
-     "link": null,
-     "notified": false
     }
    ]
   },
@@ -232,36 +208,6 @@
      "title": "진에어, 연말 항공권·서비스 할인 혜택 선보인다",
      "link": null,
      "notified": false
-    },
-    {
-     "date": "2026-12-02",
-     "title": "[플라이H!] 연말 여객 모으는 LCC..진에어 특가·트리니티 마카오 취항",
-     "link": null,
-     "notified": false
-    },
-    {
-     "date": "2026-12-02",
-     "title": "진에어, 겨울 여행 수요 겨냥…국내선 운임·국제선 부가서비스 할인",
-     "link": null,
-     "notified": false
-    },
-    {
-     "date": "2026-12-02",
-     "title": "[항공 Pick] 진에어, 스타링크 와이파이 도입…트리니티, 국제선 프로모션",
-     "link": null,
-     "notified": true
-    },
-    {
-     "date": "2026-12-02",
-     "title": "진에어 제주행 특가…대구발 2만9600원·포항경주발 3만9200원부터",
-     "link": null,
-     "notified": false
-    },
-    {
-     "date": "2026-12-02",
-     "title": "진에어, 국제선 부가서비스 할인쿠폰 5종 발급...12월 27일까지 운영",
-     "link": null,
-     "notified": true
     }
    ]
   }
