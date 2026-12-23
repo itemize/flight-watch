@@ -59,25 +59,33 @@ def pick(keys: list[str], history: dict, now: datetime, budget: int, n: int) -> 
     return ranked[:n]
 
 
+def moved(before: int | None, after: int | None, ratio: float = 0.03) -> bool:
+    """Kiwi.com 가격이 의미 있게 바뀌었는지 (환율 등으로 늘 조금씩 흔들려서 작은 차이는 무시)."""
+    if before is None or after is None:
+        return before != after
+    return abs(after - before) > before * ratio
+
+
 def pick_candidates(prices: dict, history: dict, now: datetime, budget: int, n: int, recheck_hours: float) -> list[str]:
     """네이버로 확인할 조합 (n개까지). prices 는 {키: Kiwi.com 최저가}.
 
-    1) 처음 보는 후보와 Kiwi.com 가격이 지난 확인 때와 달라진 조합을 싼 순서로
-    2) 가격이 그대로면 예산 안이던 조합은 recheck_hours, 나머지 후보는 그 두 배가 지났을 때만 오래된 순서로
+    - 처음 보는 후보: 싼 순서로 몫의 2/3 까지 먼저
+    - 다시 볼 조합: 확인한 지 오래된 순서. Kiwi.com 가격이 바뀌었거나, 예산 안 조합은 recheck_hours,
+      나머지 후보는 그 두 배가 지났을 때만
+    한쪽이 모자라면 남는 몫은 다른 쪽이 쓴다.
     """
-    changed, stale = [], []
     live = {k for k, e in history.items() if e.get("total") is not None and e["total"] <= budget}
-    for k in set(prices) | live:
-        e = history.get(k)
-        if not e or e.get("kiwi") != prices.get(k):
-            changed.append(k)
-            continue
+    new = sorted((k for k in prices if k not in history), key=lambda k: (prices[k], k))
+    again = []
+    for k in (set(prices) | live) & set(history):
+        e = history[k]
         hours = (now - datetime.fromisoformat(e["at"])).total_seconds() / 3600
-        if hours >= recheck_hours * (1 if k in live else 2):
-            stale.append(k)
-    changed.sort(key=lambda k: (prices.get(k) or history[k]["total"], k))
-    stale.sort(key=lambda k: (history[k]["at"], k))
-    return (changed + stale)[:n]
+        if moved(e.get("kiwi"), prices.get(k)) or hours >= recheck_hours * (1 if k in live else 2):
+            again.append(k)
+    again.sort(key=lambda k: (history[k]["at"], k))
+    n_new = max(n * 2 // 3, n - len(again))
+    picked = new[:n_new]
+    return picked + again[: n - len(picked)]
 
 
 def record(history: dict, k: str, now: datetime, best_total: int | None, kiwi: int | None = None) -> None:

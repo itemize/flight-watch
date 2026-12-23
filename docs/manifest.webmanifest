@@ -1,0 +1,21 @@
+{
+  "id": "/flight-watch/",
+  "name": "주말 항공권",
+  "short_name": "주말 항공권",
+  "description": "3인 왕복 직항 주말 항공권 최저가 모음",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F5F5",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "항공권", "url": "./#deals" },
+    { "name": "특가 소식", "url": "./#sales" }
+  ]
+}

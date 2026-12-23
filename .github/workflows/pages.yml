@@ -1,10 +1,10 @@
 name: 웹페이지 배포
 
-# 화면(docs/index.html)을 고치면 검색을 기다리지 않고 바로 배포. 항공권 데이터는 마지막 검색 결과를 그대로 씀
+# 화면(docs/, 데이터 제외)을 고치면 검색을 기다리지 않고 바로 배포. 항공권 데이터는 마지막 검색 결과를 그대로 씀
 on:
   push:
     branches: [main]
-    paths: [docs/index.html, .github/workflows/pages.yml]
+    paths: [docs/**, '!docs/data/**', .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:
