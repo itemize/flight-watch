@@ -82,6 +82,7 @@ def main() -> int:
     end = cfg["end_date"] if isinstance(cfg["end_date"], date) else date.fromisoformat(str(cfg["end_date"]))
     budget = args.budget or int(cfg["budget_krw"])
     max_dur = int(cfg["max_duration_minutes"])
+    min_stay = float(cfg.get("min_stay_hours", 0))
     pax = cfg["passengers"]
     delay = float(cfg.get("request_delay_sec", 1.0))
     airports = cfg["airports"]
@@ -165,7 +166,7 @@ def main() -> int:
     for (o, d, t), options in results.items():
         pick_best = lambda limit_: best_round_trip(t, o, d, options, limit_, max_dur,
                                                    japan=bool(airports.get(d, {}).get("japan")),
-                                                   same_airline=bool(cfg.get("same_airline", False)))
+                                                   same_airline=bool(cfg.get("same_airline", False)), min_stay=min_stay)
         cheapest = pick_best(10 ** 12)  # 예산과 상관없이 최저가 (다음 조회 순서를 정하는 데 씀)
         k = schedule.key(o, d, t.depart, t.ret)
         schedule.record(history, k, now, cheapest.total if cheapest else None, prices.get(k))
@@ -208,7 +209,8 @@ def main() -> int:
         # 조회가 실패(시간 초과 포함)한 일정은 '검색 안 함'으로 보고 이전 결과를 남긴다
         searched = {f"{o}-{d}-{t.depart}-{t.ret}" for o, d, t in results}
         site.write_deals([site.deal_dict(d, origin_name_of(d), city_of(d), url_of(d), d in fresh) for d in deals],
-                         searched, datetime.now(KST), budget, pax, end.isoformat(), partial=stats["fail"] > 0)
+                         searched, datetime.now(KST), budget, pax, end.isoformat(), partial=stats["fail"] > 0,
+                         min_stay=min_stay)
 
     if fresh:
         blocks = [
