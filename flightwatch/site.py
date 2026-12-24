@@ -7,7 +7,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from .match import Deal
+from .match import Deal, stay_hours
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "docs" / "data"
@@ -34,24 +34,25 @@ def deal_id(d: dict) -> str:
 
 
 def merge_deals(previous: list[dict], deals: list[dict], searched: set[str], today: str, end_date: str,
-                budget: int) -> list[dict]:
+                budget: int, min_stay: float = 0) -> list[dict]:
     """이번에 검색한 일정은 새 결과로 바꾸고, 검색하지 않은 일정은 이전 결과를 유지.
 
     shards 로 노선을 나눠 검색하거나 --dest 등으로 일부만 검색해도 목록 전체가 유지된다.
-    지난 출발일·종료일 이후 일정과 예산을 넘는 이전 결과는 뺀다.
+    지난 출발일·종료일 이후 일정, 예산을 넘거나 현지 체류가 min_stay 시간보다 짧은 이전 결과는 뺀다.
     """
     kept = [dict(d, new=False) for d in previous
-            if deal_id(d) not in searched and today <= d["depart"] and d["ret"] <= end_date and d["total"] <= budget]
+            if deal_id(d) not in searched and today <= d["depart"] and d["ret"] <= end_date and d["total"] <= budget
+            and (not min_stay or stay_hours(d["out"]["date"], d["out"]["dep"], d["out"]["arr"], d["back"]["date"], d["back"]["dep"]) >= min_stay)]
     return deals + kept
 
 
 def write_deals(deals: list[dict], searched: set[str], now: datetime, budget: int, passengers: dict,
-                end_date: str, partial: bool, data_dir: Path = DATA_DIR) -> None:
+                end_date: str, partial: bool, min_stay: float = 0, data_dir: Path = DATA_DIR) -> None:
     path = data_dir / "deals.json"
     previous = json.loads(path.read_text(encoding="utf-8"))["deals"] if path.exists() else []
-    merged = merge_deals(previous, deals, searched, now.date().isoformat(), end_date, budget)
+    merged = merge_deals(previous, deals, searched, now.date().isoformat(), end_date, budget, min_stay)
     _write("deals.json", {"updated": now.isoformat(timespec="minutes"), "budget": budget,
-                          "passengers": passengers, "end_date": end_date, "partial": partial,
+                          "passengers": passengers, "end_date": end_date, "partial": partial, "min_stay_hours": min_stay,
                           "deals": merged}, data_dir)
 
 

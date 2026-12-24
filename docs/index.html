@@ -499,7 +499,7 @@ async function refresh() {
     if (hours > 9) notes.push(`마지막 검색이 ${Math.floor(hours)}시간 전이에요. 최근 검색이 실패했을 수 있어요.`);
     if (deals.partial) notes.push("일부 조회가 실패해서 빠진 항공편이 있을 수 있어요.");
     $("notices").innerHTML = notes.map(n => `<div class="notice">${esc(n)}</div>`).join("");
-    $("cond").textContent = `성인 ${p.adults}명${p.children ? `·어린이 ${p.children}명` : ""} 합계 ${deals.budget / 1e4}만원 이하, 직항, ${md(deals.end_date)}까지 돌아오는 항공권이에요. `;
+    $("cond").textContent = `성인 ${p.adults}명${p.children ? `·어린이 ${p.children}명` : ""} 합계 ${deals.budget / 1e4}만원 이하, 직항, ${deals.min_stay_hours ? `현지 ${deals.min_stay_hours}시간 이상, ` : ""}${md(deals.end_date)}까지 돌아오는 항공권이에요. `;
     renderFilters();
   }
   render();

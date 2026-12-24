@@ -1,6 +1,7 @@
 """가는 편 + 오는 편 조합 및 조건 필터."""
 
 from dataclasses import dataclass
+from datetime import datetime, timedelta
 
 from .dates import Trip
 from .google import Leg
@@ -54,12 +55,25 @@ def best_deal(trip: Trip, origin: str, dest: str, outs: list[Leg], backs: list[L
     return deal if deal and deal.total <= budget else None
 
 
+def stay_hours(out_date: str, out_dep: str, out_arr: str, back_date: str, back_dep: str) -> float:
+    """현지에 도착해서 돌아오는 비행기가 뜰 때까지의 시간 (둘 다 현지 시각).
+
+    도착 시각이 출발보다 2시간 넘게 이르면 다음날 도착으로 본다 (시차 1시간인 곳은 짧은 비행이면 조금 이를 수 있음).
+    """
+    at = lambda day, hhmm: datetime.fromisoformat(f"{day}T{hhmm}")
+    arrive = at(out_date, out_arr)
+    if at(out_date, out_dep) - arrive > timedelta(hours=2):
+        arrive += timedelta(days=1)
+    return (at(back_date, back_dep) - arrive).total_seconds() / 3600
+
+
 def best_round_trip(trip: Trip, origin: str, dest: str, options: list, budget: int, max_duration: int,
-                    japan: bool, same_airline: bool = False) -> Deal | None:
+                    japan: bool, same_airline: bool = False, min_stay: float = 0) -> Deal | None:
     """왕복 조합(naver.RoundTrip) 중 조건에 맞는 가장 싼 것 (없으면 None)."""
     ok = [r for r in options
           if ok_leg(r.out, max_duration, trip.min_depart_hour) and ok_leg(r.back, max_duration)
-          and (not same_airline or airline_code(r.out) == airline_code(r.back))]
+          and (not same_airline or airline_code(r.out) == airline_code(r.back))
+          and stay_hours(r.out.date, r.out.dep_time, r.out.arr_time, r.back.date, r.back.dep_time) >= min_stay]
     # 같은 값이면 일찍 가고 늦게 오는 편
     best = min(ok, key=lambda r: (r.total, r.out.dep_time, -int(r.back.dep_time.replace(":", ""))), default=None)
     if best is None or best.total > budget:
