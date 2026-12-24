@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T11:41+09:00",
+ "updated": "2026-12-24T19:30+09:00",
  "groups": [
   {
    "airline": "에어부산",
@@ -7,8 +7,14 @@
    "items": [
     {
      "date": "2026-12-24",
-     "title": "에어부산, 국제선 29개 노선 연말 특가…일본 9만2900원·동남아 14만9900원부터",
-     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAwR0lEOTZ5ZXU1SF9IWFNDWGh2Tm5NQjBWZE5ubzNVR2tEXy1iUEYydzhJUG9wU2Vib2RHenZlTWs2a05rOER3eXhaZUJLbENlVXJwWUpn?oc=5",
+     "title": "에어부산 국제선 29개 노선 특가 항공권 판매",
+     "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1heGJyQTMxbk55aGQ4aWpvRE5oVlNUTGhJcWpOV1doQXQwVndSSE80Ni1XMUc2N3VTZzI4S0xGNkFrNWFvTVAyY29zY0JLcGh4Tzk2UXRUZ9IBXEFVX3lxTFBzREdFaFJXUkFocUhTX1dyb0FvNmNvQnBQaEhDSjI0UXFxdEtjMUIzemx4RGlHenRIOHdyRUVWU2Q1Nm1KMWJ5R2RTeVFJUDJzVHNrblY5ZnRFM1ZV?oc=5",
+     "notified": false
+    },
+    {
+     "date": "2026-12-23",
+     "title": "일본행 9만원대·동남아 14만원대…에어부산 올해 마지막 특가",
+     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBhcFIwWk0wYzdXTXhoZVZkdkY0cnJUMkZJd09FMkxMVDU1RkRRZkRWNlhfV2J3MXhGa2wzakdUVzRBSXZtSjZhcldDODVKMmtqQ2dlMnI3U1NhMzY1cEE?oc=5",
      "notified": false
     },
     {
