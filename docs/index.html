@@ -19,7 +19,7 @@
   --bg: #0B4FD6; --bg-deep: #083CA6; --line-on-bg: #7FA5F2; --on-bg: #FFFFFF; --on-bg-soft: #E3ECFF;
   --ticket: #FFFFFF; --ink: #101A33; --soft: #56607A; --dash: #C3CBDD; --blue: #0B4FD6;
   --yellow: #FFE14A; --on-yellow: #101A33;
-  --cal-1: #8FB5FF; --cal-2: #C2D7FF; --cal-3: #E9F0FF; --cal-none: #F4F5F8;
+  --cal-1: #8FB5FF; --cal-2: #C2D7FF; --cal-3: #DFE9FF; --place: #CFDFFF; --none: #7C859B;
   --jp: #FFE3E6; --on-jp: #A3123A;
 }
 @media (prefers-color-scheme: dark) {
@@ -27,7 +27,7 @@
     color-scheme: dark;
     --bg: #0A1836; --bg-deep: #050E22; --line-on-bg: #48618F; --on-bg: #F2F5FC; --on-bg-soft: #B4C1DD;
     --ticket: #1A2B52; --ink: #F2F5FC; --soft: #AEBBD6; --dash: #48618F; --blue: #8FB5FF;
-    --cal-1: #3B6FD8; --cal-2: #2D4F94; --cal-3: #253C6D; --cal-none: #1F3059;
+    --cal-1: #3B6FD8; --cal-2: #2D4F94; --cal-3: #27417A; --place: #30529B; --none: #7F8DAD;
     --jp: #57223A; --on-jp: #FFC3CF;
   }
 }
@@ -112,13 +112,15 @@ main { display: flex; flex-direction: column; gap: 10px; padding: 0 16px; }
 .tag.new { background: var(--yellow); color: var(--on-yellow); }
 
 .places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.places button { height: 46px; min-width: 0; padding: 0 6px; border-radius: 10px; background: var(--cal-3); color: var(--ink); display: flex; align-items: center; gap: 7px; text-align: left; font-size: 12px; line-height: 16px; }
+.places button { height: 46px; min-width: 0; padding: 0 6px; border-radius: 10px; background: var(--place); color: var(--ink); display: flex; align-items: center; gap: 7px; text-align: left; font-size: 12px; line-height: 16px; }
 .places svg { flex: none; width: 32px; height: 32px; border-radius: 8px; }
 .places span { min-width: 0; }
 .places b { display: block; font-size: 14px; line-height: 18px; font-weight: 700; white-space: nowrap; }
-.places .more { justify-content: center; font-size: 13px; font-weight: 600; }
-.places button:disabled { background: var(--cal-none); color: var(--soft); cursor: default; }
-.places button:disabled svg { opacity: .35; }
+.places .more { background: none; border: 1px solid var(--dash); justify-content: center; font-size: 13px; font-weight: 600; }
+/* 항공편이 없는 도시·주말: 바탕 없이 흐린 회색 글씨, 그림은 흑백 */
+.places button:disabled, .cal button:disabled { background: none; color: var(--none); cursor: default; }
+.places button:disabled b, .cal button:disabled b { font-weight: 400; }
+.places button:disabled svg { filter: grayscale(1); opacity: .3; }
 .places button[aria-pressed="true"] { background: var(--yellow); color: var(--on-yellow); box-shadow: inset 0 0 0 2px #101A33; }
 .places button:focus-visible { outline-color: var(--ink); }
 .clear { flex: none; height: 44px; margin: -9px 0; padding: 0 4px; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
@@ -133,7 +135,6 @@ main { display: flex; flex-direction: column; gap: 10px; padding: 0 16px; }
 .cal button b { font-size: 20px; line-height: 24px; font-weight: 700; }
 .cal button span { font-size: 13px; line-height: 17px; font-weight: 700; }
 .cal .c1 { background: var(--cal-1); } .cal .c2 { background: var(--cal-2); } .cal .c3 { background: var(--cal-3); }
-.cal button:disabled { background: var(--cal-none); color: var(--soft); cursor: default; }
 .cal button:focus-visible { outline-color: var(--ink); }
 .cal button[aria-pressed="true"] { background: var(--yellow); color: var(--on-yellow); box-shadow: inset 0 0 0 2px #101A33; }
 
