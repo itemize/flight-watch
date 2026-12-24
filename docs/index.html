@@ -71,9 +71,10 @@ main { display: flex; flex-direction: column; gap: 10px; padding: 0 16px; }
 .h:first-child { padding-top: 0; }
 .h h2 { font-size: 19px; line-height: 27px; }
 .h span { flex: none; }
+.h small { font-size: 14px; font-weight: 500; white-space: nowrap; }
 
 /* 탑승권: 절취선 양 끝은 바탕색 동그라미 */
-.ticket, .slim, .city, .panel { display: block; background: var(--ticket); color: var(--ink); border-radius: 16px; }
+.ticket, .slim, .panel { display: block; background: var(--ticket); color: var(--ink); border-radius: 16px; }
 .cut { position: relative; border-top: 2px dashed var(--dash); }
 .cut::before, .cut::after, .slim::before, .slim::after {
   content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--bg);
@@ -110,25 +111,25 @@ main { display: flex; flex-direction: column; gap: 10px; padding: 0 16px; }
 .tag { white-space: nowrap; font-size: 12px; line-height: 16px; font-weight: 700; padding: 2px 6px; border-radius: 5px; background: var(--jp); color: var(--on-jp); }
 .tag.new { background: var(--yellow); color: var(--on-yellow); }
 
-.cities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.city { overflow: hidden; }
-.city svg { display: block; width: 100%; height: 100px; }
-.city .cut { padding: 8px 14px 11px; }
-.city .n { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 13px; color: var(--soft); }
-.city .n b { font-size: 18px; line-height: 26px; font-weight: 700; color: var(--ink); }
-.city .p { font-size: 17px; line-height: 24px; font-weight: 700; }
-.city.wide { grid-column: 1 / -1; }
-.city.wide svg { height: clamp(130px, 40vw, 190px); }
-.city.wide .cut { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px 12px; font-size: 13px; line-height: 19px; color: var(--soft); }
-.city.wide .cut b { display: block; font-size: 23px; line-height: 30px; font-weight: 700; color: var(--ink); }
-.city.wide .cut > :last-child { text-align: right; }
-.back { align-self: flex-start; height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; margin: -8px 0 -4px 4px; }
+.places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.places button { height: 46px; min-width: 0; padding: 0 6px; border-radius: 10px; background: var(--cal-3); color: var(--ink); display: flex; align-items: center; gap: 7px; text-align: left; font-size: 12px; line-height: 16px; }
+.places svg { flex: none; width: 32px; height: 32px; border-radius: 8px; }
+.places span { min-width: 0; }
+.places b { display: block; font-size: 14px; line-height: 18px; font-weight: 700; white-space: nowrap; }
+.places .more { justify-content: center; font-size: 13px; font-weight: 600; }
+.places button:disabled { background: var(--cal-none); color: var(--soft); cursor: default; }
+.places button:disabled svg { opacity: .35; }
+.places button[aria-pressed="true"] { background: var(--yellow); color: var(--on-yellow); box-shadow: inset 0 0 0 2px #101A33; }
+.places button:focus-visible { outline-color: var(--ink); }
+.clear { flex: none; height: 44px; margin: -9px 0; padding: 0 4px; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 .panel { padding: 14px 12px; }
 .cal-note { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; line-height: 18px; color: var(--soft); margin-bottom: 8px; }
+.cal-note b { font-size: 15px; font-weight: 700; color: var(--ink); }
+.cal + .cal-note { margin-top: 16px; }
 .cal { display: grid; grid-template-columns: 32px repeat(5, minmax(0, 1fr)); gap: 5px; align-items: center; }
 .cal > b { grid-column: 1; font-size: 14px; font-weight: 700; }
-.cal button { height: 74px; padding: 0; border-radius: 10px; color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; line-height: 15px; }
+.cal button { height: 56px; padding: 0; border-radius: 10px; color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; line-height: 15px; }
 .cal button b { font-size: 20px; line-height: 24px; font-weight: 700; }
 .cal button span { font-size: 13px; line-height: 17px; font-weight: 700; }
 .cal .c1 { background: var(--cal-1); } .cal .c2 { background: var(--cal-2); } .cal .c3 { background: var(--cal-3); }
@@ -157,6 +158,8 @@ main { display: flex; flex-direction: column; gap: 10px; padding: 0 16px; }
   .pick.on { padding-left: 7px; }
   .cal { grid-template-columns: 28px repeat(5, minmax(0, 1fr)); gap: 3px; }
   .cal button span { font-size: 12px; }
+  .places svg { display: none; }
+  .places button { padding-left: 10px; }
 }
 </style>
 </head>
@@ -181,7 +184,7 @@ main { display: flex; flex-direction: column; gap: 10px; padding: 0 16px; }
 </div>
 
 <script>
-// 도시 그림 (공항 코드별): [바탕색, 172x120 안의 그림]. 넓은 카드에서는 그 바깥(x -100~272)까지 보임.
+// 도시 그림 (공항 코드별): [바탕색, 172x120 안의 그림].
 // 여기 없는 도시는 defaultArt() 가 공항 코드를 넣은 그림을 만들어줌
 const ART = {
   NRT: ['#F7B7C6', '<circle cx="136" cy="28" r="13" fill="#FFF1E0"/><g fill="#5A5794"><path d="M-84 60h24v44h-24zM-52 46h18v58h-18zM-24 66h22v38h-22zM6 56h18v48H6zM30 70h16v34H30zM126 52h20v52h-20zM150 68h18v36h-18zM178 44h20v60h-20zM206 62h26v42h-26zM240 54h16v50h-16z"/></g><path d="M85 4h2l3 26 6 36 14 38h-10L90 78h-8l-10 26H62l14-38 6-36z" fill="#E8432E"/><path d="M78 46h16v6H78zM72 66h28v7H72z" fill="#FFFFFF"/><path d="M-100 102h372v18h-372z" fill="#33305F"/>'],
@@ -230,8 +233,8 @@ function groupBy(list, key) {
   return m;
 }
 
-const VIEWS = [["none", "전체"], ["dest", "취항지별"], ["week", "주말별"]];
-const state = { view: "week", sort: "price", origin: "all", trip: "all", week: null };
+const VIEWS = [["find", "골라보기"], ["list", "목록보기"]];
+const state = { view: "find", sort: "price", origin: "all", trip: "all", week: null, cities: new Set(), more: false };
 let DEALS = null, SALES = null;
 let saved = false; // 인터넷이 안 돼서 저장해 둔 목록을 보여주는 중인지
 const load = name => fetch(`data/${name}.json?t=${Date.now()}`)
@@ -250,9 +253,9 @@ function defaultArt(code) {
     <text x="86" y="92" text-anchor="middle" fill="#fff" font-weight="700" font-size="36">${esc(code)}</text>`];
 }
 
-function picture(code, wide) {
-  const [bg, body] = Object.hasOwn(ART, code) ? ART[code] : defaultArt(code), big = code === "TAO"; // 칭다오만 큰 그림
-  return `<svg aria-hidden="true" style="background:${bg}" viewBox="${big ? "0 0 358 230" : "0 0 172 120"}" preserveAspectRatio="xMidYMid ${wide && !big ? "meet" : "slice"}">${body}</svg>`;
+function picture(code) {
+  const [bg, body] = Object.hasOwn(ART, code) ? ART[code] : defaultArt(code);
+  return `<svg aria-hidden="true" style="background:${bg}" viewBox="${code === "TAO" ? "0 0 358 230" : "0 0 172 120"}" preserveAspectRatio="xMidYMid slice">${body}</svg>`; // 칭다오만 큰 그림
 }
 
 function ticket(d) {
@@ -282,15 +285,6 @@ const slim = d => `<a class="slim" href="${esc(d.url)}" target="_blank" rel="noo
     <div class="r"><em>${esc(d.trip.split("(")[0])}</em><strong>${won(d.total)}</strong><span>${esc(d.out.airline)}</span></div>
   </a>`;
 
-function cityCard(ds, wide) {
-  const d = ds[0], best = won(low(ds).total), from = [...new Set(ds.map(x => x.origin_name))].map(esc).join("·");
-  return `<a class="city${wide ? " wide" : ""}" href="#city-${esc(d.dest)}">${picture(d.dest, wide)}
-    <div class="cut">${wide
-      ? `<div><b>${esc(d.city)}</b>${from} 출발 · ${ds.length}개</div><div>3인 왕복 최저<b>${best}</b></div>`
-      : `<div class="n"><b>${esc(d.city)}</b><span>${ds.length}개</span></div><div class="p">${best}</div>`}</div>
-  </a>`;
-}
-
 // ── 화면 ──
 function viewAll(list) {
   const best = low(list), jp = list.filter(d => d.japan);
@@ -303,44 +297,56 @@ function viewAll(list) {
   return html + [...groupBy(list, d => sat(d.depart))].map(([k, ds]) => head(weekName(k), `${ds.length}개`) + ds.map(slim).join("")).join("");
 }
 
-function viewCities(list) {
-  const groups = [...groupBy(list, d => d.dest).values()]; // 고른 정렬(가격/날짜) 순서를 따름
-  const block = (title, gs) => gs.length ? head(title, `${gs.length}곳 · ${gs.flat().length}개`)
-    + `<div class="cities">${gs.map((ds, i) => cityCard(ds, i === 0 || (i === gs.length - 1 && gs.length % 2 === 0))).join("")}</div>` : "";
-  return block("일본", groups.filter(ds => ds[0].japan)) + block("다른 나라", groups.filter(ds => !ds[0].japan));
-}
+// 주말과 취항지를 아무 쪽부터 골라 좁혀가는 화면. 달력 가격은 고른 취항지만, 취항지 가격은 고른 주말만 반영한다.
+const MAX_PLACES = 9;
+const inWeek = d => !state.week || sat(d.depart) === state.week;
+const inCity = d => !state.cities.size || state.cities.has(d.dest);
+const shortCity = name => name.match(/\((.+)\)/)?.[1] ?? name; // 도쿄(나리타) → 나리타
 
-function viewCity(list, code) {
-  const ds = list.filter(d => d.dest === code), any = DEALS.deals.find(d => d.dest === code);
-  const back = `<a class="back" href="#">‹ 취항지 전체</a>`;
-  if (!any) return back + `<div class="empty">지금은 이 도시의 항공권이 없어요.</div>`;
-  if (!ds.length) return back + `<div class="empty">조건에 맞는 ${esc(any.city)} 항공권이 없어요.<br>필터를 바꿔보세요.</div>`;
-  return back + `<div class="city wide">${picture(code, true)}<div class="cut"><div><b>${esc(any.city)}</b>${ds.length}개</div><div>3인 왕복 최저<b>${won(low(ds).total)}</b></div></div></div>`
-    + ds.map(slim).join("");
-}
-
-function viewWeeks(list) {
-  const groups = groupBy(list, d => sat(d.depart));
+function calendar(list) {
+  const groups = groupBy(list.filter(inCity), d => sat(d.depart));
   const lows = new Map([...groups].map(([k, ds]) => [k, low(ds).total]));
-  if (!groups.has(state.week)) state.week = sat(low(list).depart);
   const min = Math.min(...lows.values()), span = Math.max(...lows.values()) - min || 1;
   const tone = p => ((p - min) / span < 0.27 ? "c1" : (p - min) / span < 0.6 ? "c2" : "c3");
 
-  // 첫 주말부터 검색 기간 끝까지, 항공권이 없는 주말도 빈칸으로 보여줌
+  // 첫 주말부터 검색 기간 끝까지. 고를 때마다 칸이 움직이지 않게 전체 목록 기준으로 그리고, 없는 주말은 빈칸으로 둠
+  const weeks = DEALS.deals.map(d => sat(d.depart)).sort(), last = weeks.at(-1), today = sat(iso(new Date()));
   let cal = "", month = -1;
-  const last = [...groups.keys()].sort().at(-1);
-  for (const d = toDate([sat(iso(new Date())), ...groups.keys()].sort()[0]); ; d.setDate(d.getDate() + 7)) {
+  for (const d = toDate(weeks[0] < today ? weeks[0] : today); ; d.setDate(d.getDate() + 7)) {
     const k = iso(d), n = d.getDate();
     if (k > last && k >= DEALS.end_date) break;
     if (d.getMonth() !== month) { month = d.getMonth(); cal += `<b>${month + 1}월</b>`; }
-    const ds = groups.get(k), at = `style="grid-column:${Math.ceil(n / 7) + 1}"`;
-    cal += ds
-      ? `<button class="${tone(lows.get(k))}" ${at} data-week="${k}" aria-pressed="${k === state.week}"><b>${n}</b><span>${man(lows.get(k))}</span>${ds.length}개</button>`
+    const ds = groups.get(k), on = k === state.week, at = `style="grid-column:${Math.ceil(n / 7) + 1}"`;
+    cal += ds || on
+      ? `<button class="${ds ? tone(lows.get(k)) : ""}" ${at} data-week="${k}" aria-pressed="${on}" aria-label="${weekName(k)} ${ds ? `최저 ${won(lows.get(k))}, ${ds.length}개` : "항공권 없음"}"><b>${n}</b><span>${ds ? man(lows.get(k)) : "없음"}</span></button>`
       : `<button ${at} disabled aria-label="${weekName(k)} 항공권 없음"><b>${n}</b>없음</button>`;
   }
-  const ds = groups.get(state.week);
-  return `<section class="panel"><div class="cal-note"><span>토요일 날짜 · 3인 왕복 최저가</span><span>진할수록 싸요</span></div><div class="cal">${cal}</div></section>`
-    + head(weekName(state.week), `항공권 ${ds.length}개`) + ds.map(slim).join("");
+  return cal;
+}
+
+function places(list) {
+  const now = groupBy(list.filter(inWeek), d => d.dest);
+  // 순서도 고를 때마다 바뀌지 않게: 일본 먼저, 그 안에서 전체 최저가순
+  const all = [...groupBy(DEALS.deals, d => d.dest).values()].map(low).sort((a, b) => b.japan - a.japan || a.total - b.total);
+  const few = all.length > MAX_PLACES && !state.more;
+  const show = few ? all.filter((d, i) => i < MAX_PLACES - 1 || state.cities.has(d.dest)) : all;
+  return show.map(d => {
+    const ds = now.get(d.dest), on = state.cities.has(d.dest);
+    return `<button data-city="${esc(d.dest)}" aria-pressed="${on}"${ds || on ? "" : " disabled"}>${picture(d.dest)}<span><b>${esc(shortCity(d.city))}</b>${ds ? man(low(ds).total) : "없음"}</span></button>`;
+  }).join("") + (all.length > MAX_PLACES ? `<button class="more" data-more>${few ? `+${all.length - show.length}곳 더 보기` : "접기"}</button>` : "");
+}
+
+function viewFind(list) {
+  const found = list.filter(d => inWeek(d) && inCity(d)), picked = state.week || state.cities.size;
+  const names = [...state.cities].map(c => esc(shortCity(DEALS.deals.find(d => d.dest === c).city)));
+  const cities = names.length > 2 ? `${names[0]} 외 ${names.length - 1}곳` : names.join("·");
+  const title = [state.week && weekName(state.week), cities].filter(Boolean).join(" · ") || "모든 항공권";
+  return `<section class="panel">
+      <div class="cal-note"><b>주말</b><span>토요일 날짜 · 3인 왕복 최저가</span></div><div class="cal">${calendar(list)}</div>
+      <div class="cal-note"><b>취항지</b><span>여러 곳을 고를 수 있어요</span></div><div class="places">${places(list)}</div>
+    </section>`
+    + `<div class="h"><h2 aria-live="polite">${title} <small>${found.length}개</small></h2>${picked ? '<button class="clear" data-clear>선택 지우기</button>' : ""}</div>`
+    + (found.map(slim).join("") || `<div class="empty">조건에 맞는 항공권이 없어요.<br>선택을 지우거나 필터를 바꿔보세요.</div>`);
 }
 
 function viewSales() {
@@ -354,7 +360,7 @@ function viewSales() {
     }).join("")}</ul></section>`).join("");
 }
 
-// ── 그리기 ── 주소의 # 로 특가 소식·도시 화면을 구분해서 휴대폰 뒤로 가기가 된다
+// ── 그리기 ── 주소의 # 로 특가 소식 화면을 구분해서 휴대폰 뒤로 가기가 된다
 const route = () => location.hash.slice(1);
 
 function picker(name, key, options) {
@@ -378,12 +384,11 @@ function renderFilters() {
 }
 
 function render() {
-  const sales = route() === "sales", city = route().startsWith("city-") ? route().slice(5) : null;
+  const sales = route() === "sales";
   const n = SALES?.groups?.length ?? 0;
   $("sales-btn").textContent = sales ? "항공권 보기" : `특가 소식${n ? " " + n : ""}`;
   $("bar").hidden = $("filters").hidden = $("notices").hidden = sales || !DEALS?.deals.length;
-  const view = city ? "dest" : state.view;
-  $("seg").innerHTML = VIEWS.map(([k, label]) => `<button data-view="${k}" aria-pressed="${k === view}">${label}</button>`).join("");
+  $("seg").innerHTML = VIEWS.map(([k, label]) => `<button data-view="${k}" aria-pressed="${k === state.view}">${label}</button>`).join("");
   if (sales) { $("main").innerHTML = viewSales(); return; }
   if (!DEALS) { $("main").innerHTML = `<div class="empty">아직 검색 결과가 없어요.<br>다음 자동 검색이 끝나면 보여드릴게요.</div>`; return; }
   if (!DEALS.deals.length) { $("main").innerHTML = `<div class="empty">지금은 예산 안 항공권이 없어요.</div>`; return; }
@@ -393,14 +398,12 @@ function render() {
     .sort(state.sort === "price"
       ? (a, b) => a.total - b.total || a.depart.localeCompare(b.depart)
       : (a, b) => a.depart.localeCompare(b.depart) || a.total - b.total);
-  $("main").innerHTML = city ? viewCity(list, city)
-    : !list.length ? `<div class="empty">조건에 맞는 항공권이 없어요.<br>필터를 바꿔보세요.</div>`
-    : view === "dest" ? viewCities(list) : view === "week" ? viewWeeks(list) : viewAll(list);
+  $("main").innerHTML = state.view === "find" ? viewFind(list)
+    : list.length ? viewAll(list) : `<div class="empty">조건에 맞는 항공권이 없어요.<br>필터를 바꿔보세요.</div>`;
 }
 
 function show(view) {
   state.view = view;
-  if (route()) { history.pushState(null, "", location.pathname); shown = ""; }
   render();
   scrollTo(0, 0);
 }
@@ -427,7 +430,7 @@ $("seg").onclick = e => {
     start = null;
     const { clientX: x, clientY: y } = e.touches[0];
     if (e.touches.length > 1 || $("bar").hidden || x < EDGE || x > innerWidth - EDGE || (visualViewport?.scale ?? 1) > 1.01) return;
-    const at = VIEWS.findIndex(([k]) => k === (route() ? "dest" : state.view));
+    const at = VIEWS.findIndex(([k]) => k === state.view);
     start = { x, y, t: e.timeStamp, at, on: false };
   }, { passive: true });
 
@@ -455,22 +458,23 @@ $("seg").onclick = e => {
   addEventListener("touchcancel", () => { if (start?.on) slide(0); start = null; });
 }
 $("main").onclick = e => {
-  const k = e.target.closest("[data-week]")?.dataset.week;
-  if (!k) return;
-  state.week = k; render();
-  document.querySelector(`[data-week="${k}"]`).focus({ preventScroll: true });
+  const b = e.target.closest("button"), { week, city } = b?.dataset ?? {};
+  if (!b) return;
+  if (week) state.week = state.week === week ? null : week;
+  else if (city) state.cities.delete(city) || state.cities.add(city);
+  else if (b.matches("[data-more]")) state.more = !state.more;
+  else { state.week = null; state.cities.clear(); }
+  render();
+  document.querySelector(week ? `[data-week="${week}"]` : city ? `[data-city="${city}"]` : "[data-more]")?.focus({ preventScroll: true });
 };
 $("sales-btn").onclick = () => { location.hash = route() === "sales" ? "" : "sales"; };
 
-let listY = 0, shown = route(); // 도시를 보고 돌아오면 보던 위치로
-document.addEventListener("click", e => { if (e.target.closest('a[href^="#city-"]')) listY = scrollY; }, true);
+let shown = route();
 addEventListener("popstate", () => {
   if (route() === shown) return;
-  const fromCity = shown.startsWith("city-");
   shown = route();
-  if (shown.startsWith("city-") || fromCity) state.view = "dest";
   render();
-  scrollTo(0, fromCity && !shown ? listY : 0);
+  scrollTo(0, 0);
 });
 
 function updatedLabel(at) {
@@ -486,6 +490,8 @@ async function refresh() {
   SALES = sales ?? SALES;
   if (deals) {
     DEALS = deals; loadedAt = Date.now();
+    state.cities.forEach(c => deals.deals.some(d => d.dest === c) || state.cities.delete(c)); // 새 목록에서 사라진 선택은 지움
+    if (!deals.deals.some(d => sat(d.depart) === state.week)) state.week = null;
     const hours = (Date.now() - new Date(deals.updated)) / 36e5, p = deals.passengers, notes = [];
     $("updated").textContent = `${deals.deals.length}개 · ${updatedLabel(deals.updated)} ↻`;
     if (saved) notes.push("인터넷 연결이 없어서 마지막으로 저장된 목록을 보여드려요.");
