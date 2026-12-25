@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T19:41+09:00",
+ "updated": "2026-12-26T02:49+09:00",
  "groups": [
   {
    "airline": "에어부산",
@@ -26,12 +26,6 @@
     {
      "date": "2026-12-08",
      "title": "에어부산 KB 할인, 도쿄도 출발지 따라 2만원·3만원 갈린다",
-     "link": null,
-     "notified": true
-    },
-    {
-     "date": "2026-12-04",
-     "title": "에어부산, 광저우발 입국객 환영→에어프레미아, 전 노선 크리스마스 할인",
      "link": null,
      "notified": true
     }
@@ -136,12 +130,6 @@
      "title": "유럽 기차·투어 할인 혜택 더했다···트리니티항공 ‘연말연초’ 항공권 할인",
      "link": null,
      "notified": false
-    },
-    {
-     "date": "2026-12-04",
-     "title": "트리니티항공, 항공권에 사전 좌석 할인 더했다…겨울 여행객 수요 공략",
-     "link": null,
-     "notified": false
     }
    ]
   },
@@ -202,24 +190,6 @@
      "title": "하와이 왕복 83만원대…에어프레미아 크리스마스 특가",
      "link": null,
      "notified": true
-    },
-    {
-     "date": "2026-12-04",
-     "title": "에어프레미아, 크리스마스 맞아 미주·아시아 전 노선 프로모션",
-     "link": null,
-     "notified": false
-    }
-   ]
-  },
-  {
-   "airline": "진에어",
-   "star": false,
-   "items": [
-    {
-     "date": "2026-12-04",
-     "title": "진에어, 연말 항공권·서비스 할인 혜택 선보인다",
-     "link": null,
-     "notified": false
     }
    ]
   }
