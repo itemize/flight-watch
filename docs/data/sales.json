@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T19:09+09:00",
+ "updated": "2026-12-27T01:28+09:00",
  "groups": [
   {
    "airline": "에어부산",
@@ -118,18 +118,6 @@
      "title": "트리니티항공, ‘친한친구’ 고객 300명에 항공권 할인쿠폰 제공",
      "link": null,
      "notified": false
-    },
-    {
-     "date": "2026-12-05",
-     "title": "“항공권부터 현지 교통까지”…트리니티항공, 연말 프로모션",
-     "link": null,
-     "notified": false
-    },
-    {
-     "date": "2026-12-05",
-     "title": "유럽 기차·투어 할인 혜택 더했다···트리니티항공 ‘연말연초’ 항공권 할인",
-     "link": null,
-     "notified": false
     }
    ]
   },
@@ -184,12 +172,6 @@
      "title": "에어프레미아, 한국행 항공권 할인",
      "link": null,
      "notified": false
-    },
-    {
-     "date": "2026-12-05",
-     "title": "하와이 왕복 83만원대…에어프레미아 크리스마스 특가",
-     "link": null,
-     "notified": true
     }
    ]
   }
