@@ -1,6 +1,7 @@
 """텔레그램 알림."""
 
 import html
+import time
 from datetime import date
 
 import requests
@@ -58,10 +59,24 @@ def chunk(blocks: list[str], header: str) -> list[str]:
     return msgs
 
 
-def send(token: str, chat_id: str, text: str) -> None:
-    r = requests.post(
-        f"https://api.telegram.org/bot{token}/sendMessage",
-        json={"chat_id": chat_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True},
-        timeout=30,
-    )
-    r.raise_for_status()
+def send(token: str, chat_id: str, text: str, tries: int = 3, wait: float = 5) -> None:
+    """텔레그램 발송. 응답이 없거나 서버 오류·요청 제한이면 잠시 뒤 다시 시도한다.
+
+    응답만 늦은 경우엔 같은 메시지가 두 번 갈 수 있지만, 알림을 놓치는 것보다 낫다.
+    """
+    for i in range(tries):
+        last = i == tries - 1
+        try:
+            r = requests.post(
+                f"https://api.telegram.org/bot{token}/sendMessage",
+                json={"chat_id": chat_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True},
+                timeout=30,
+            )
+        except (requests.Timeout, requests.ConnectionError):
+            if last:
+                raise
+        else:
+            if last or not (r.status_code == 429 or r.status_code >= 500):
+                r.raise_for_status()
+                return
+        time.sleep(wait * (i + 1))

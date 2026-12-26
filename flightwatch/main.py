@@ -17,6 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+import requests
 import yaml
 
 from . import health, kiwi, notify, schedule, site, state as st
@@ -30,6 +31,17 @@ KST = timezone(timedelta(hours=9))
 
 def log(*args):
     print(*args, flush=True)
+
+
+def deliver(token: str, chat_id: str, msgs: list[str]) -> bool:
+    """메시지를 모두 보냈으면 True. 텔레그램이 안 되더라도 검색 기록은 저장할 수 있게 오류를 올리지 않는다."""
+    try:
+        for m in msgs:
+            notify.send(token, chat_id, m)
+        return True
+    except requests.RequestException as e:
+        log(f"텔레그램 발송 실패: {type(e).__name__}")  # 오류 내용에는 토큰이 든 주소가 있을 수 있어 종류만
+        return False
 
 
 def show_list(send: bool) -> int:
@@ -190,8 +202,8 @@ def main() -> int:
         log(msg)
         now = datetime.now(KST)
         if not args.dry_run and token and chat_id and health.should_alert(alert_path, now):
-            notify.send(token, chat_id, msg)
-            health.mark_alerted(alert_path, now)
+            if deliver(token, chat_id, [msg]):
+                health.mark_alerted(alert_path, now)
     elif not args.dry_run:
         health.clear(alert_path)
 
@@ -212,6 +224,7 @@ def main() -> int:
                          searched, datetime.now(KST), budget, pax, end.isoformat(), partial=stats["fail"] > 0,
                          min_stay=min_stay)
 
+    unsent = False
     if fresh:
         blocks = [
             notify.format_deal(
@@ -228,17 +241,20 @@ def main() -> int:
             for m in msgs:
                 log("-" * 40 + "\n" + m)
         elif token and chat_id:
-            for m in msgs:
-                notify.send(token, chat_id, m)
-            log(f"텔레그램 {len(msgs)}개 메시지 발송")
-            st.record(state, fresh)  # 보낸 것만 기록
+            if deliver(token, chat_id, msgs):
+                log(f"텔레그램 {len(msgs)}개 메시지 발송")
+                st.record(state, fresh)  # 보낸 것만 기록
+            else:
+                unsent = True
+                for d in fresh:  # 다음 실행에서 바로 다시 확인하고 알리도록
+                    history.pop(d.key, None)
         else:
             log("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID 없음 — 발송 생략")
 
     if not args.dry_run:
         st.save(state_path, state)
         schedule.save(hist_path, history)
-    return 0
+    return 1 if unsent else 0  # 기록은 저장하되, 알림을 못 보낸 것은 실행 실패로 표시
 
 
 if __name__ == "__main__":
