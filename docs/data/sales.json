@@ -1,6 +1,36 @@
 {
- "updated": "2026-12-28T10:14+09:00",
+ "updated": "2026-12-28T17:19+09:00",
  "groups": [
+  {
+   "airline": "에어서울",
+   "star": true,
+   "items": [
+    {
+     "date": "2026-12-28",
+     "title": "에어서울 연말 특가, 후쿠오카 편도 9만 3,200원부터…1월 추천 항공편은",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5ESVlIWXhnekcwRnUwLTM5T29WeEVyY0VrcDc3OXlwdHVfX3JyellSVXJhYW1rWU1KVnEtdm9sSWJmQWJ4cnBfSVBneHhnTlBtWlZpLUE3VFFEeWhtZ1ZHVGNaNklhUzNHYmpmYQ?oc=5",
+     "notified": false
+    },
+    {
+     "date": "2026-12-20",
+     "title": "에어서울, 국내선 모든 노선 할인 이",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1Rcm05MVpfQ2tYZWFVTE5JX04tcndkclF1ZmJLbzAxMlByenJlRFQ2QjQ3anZnYkxyZzNwY0FBTzhuV0pyS3VoSnlVSGtSY3F5c3ZiZmVVYWxyZjNzUlhtaWpjVnpjbmE5?oc=5",
+     "notified": true
+    },
+    {
+     "date": "2026-12-11",
+     "title": "에어서울, 인천~다카마쓰 연말연시 특가 프로모션 진행",
+     "link": null,
+     "notified": false
+    },
+    {
+     "date": "2026-12-10",
+     "title": "에어서울, 다카마쓰 편도 8만9200원부터…특가에도 수하물 15kg 무료",
+     "link": null,
+     "notified": false
+    }
+   ]
+  },
   {
    "airline": "에어부산",
    "star": true,
@@ -28,36 +58,6 @@
      "title": "에어부산 KB 할인, 도쿄도 출발지 따라 2만원·3만원 갈린다",
      "link": null,
      "notified": true
-    }
-   ]
-  },
-  {
-   "airline": "에어서울",
-   "star": true,
-   "items": [
-    {
-     "date": "2026-12-20",
-     "title": "에어서울, 국내선 모든 노선 할인 이",
-     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1Rcm05MVpfQ2tYZWFVTE5JX04tcndkclF1ZmJLbzAxMlByenJlRFQ2QjQ3anZnYkxyZzNwY0FBTzhuV0pyS3VoSnlVSGtSY3F5c3ZiZmVVYWxyZjNzUlhtaWpjVnpjbmE5?oc=5",
-     "notified": true
-    },
-    {
-     "date": "2026-12-11",
-     "title": "에어서울, 인천~다카마쓰 연말연시 특가 프로모션 진행",
-     "link": null,
-     "notified": false
-    },
-    {
-     "date": "2026-12-10",
-     "title": "일본행 8만원대에 수하물까지 무료…에어서울 연말 특가",
-     "link": null,
-     "notified": false
-    },
-    {
-     "date": "2026-12-10",
-     "title": "에어서울, 다카마쓰 편도 8만9200원부터…특가에도 수하물 15kg 무료",
-     "link": null,
-     "notified": false
     }
    ]
   },

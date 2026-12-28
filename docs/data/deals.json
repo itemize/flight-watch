@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T10:41+09:00",
+ "updated": "2026-12-28T17:54+09:00",
  "budget": 1000000,
  "passengers": {
   "adults": 2,
@@ -9,6 +9,192 @@
  "partial": false,
  "min_stay_hours": 12.0,
  "deals": [
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "NRT",
+   "city": "도쿄(나리타)",
+   "japan": true,
+   "trip": "3박4일(금~월)",
+   "depart": "2027-02-05",
+   "ret": "2027-02-08",
+   "total": 909561,
+   "url": "https://flight.naver.com/flights/international/ICN-NRT-20270205/NRT-ICN-20270208?adult=2&child=1&isDirect=true&fareType=Y",
+   "new": true,
+   "out": {
+    "date": "2027-02-05",
+    "dep": "11:20",
+    "arr": "13:40",
+    "duration": 140,
+    "airline": "파라타항공",
+    "flight_no": "WE503",
+    "price": 0
+   },
+   "back": {
+    "date": "2027-02-08",
+    "dep": "13:25",
+    "arr": "16:15",
+    "duration": 170,
+    "airline": "파라타항공",
+    "flight_no": "WE502",
+    "price": 0
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "KKJ",
+   "city": "기타큐슈",
+   "japan": true,
+   "trip": "2박3일(금~일)",
+   "depart": "2027-01-08",
+   "ret": "2027-01-10",
+   "total": 909900,
+   "url": "https://flight.naver.com/flights/international/ICN-KKJ-20270108/KKJ-ICN-20270110?adult=2&child=1&isDirect=true&fareType=Y",
+   "new": true,
+   "out": {
+    "date": "2027-01-08",
+    "dep": "10:30",
+    "arr": "12:00",
+    "duration": 90,
+    "airline": "진에어",
+    "flight_no": "LJ387",
+    "price": 0
+   },
+   "back": {
+    "date": "2027-01-10",
+    "dep": "13:00",
+    "arr": "14:30",
+    "duration": 90,
+    "airline": "진에어",
+    "flight_no": "LJ388",
+    "price": 0
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "KKJ",
+   "city": "기타큐슈",
+   "japan": true,
+   "trip": "2박3일(토~월)",
+   "depart": "2027-01-23",
+   "ret": "2027-01-25",
+   "total": 962100,
+   "url": "https://flight.naver.com/flights/international/ICN-KKJ-20270123/KKJ-ICN-20270125?adult=2&child=1&isDirect=true&fareType=Y",
+   "new": true,
+   "out": {
+    "date": "2027-01-23",
+    "dep": "10:30",
+    "arr": "12:00",
+    "duration": 90,
+    "airline": "진에어",
+    "flight_no": "LJ387",
+    "price": 0
+   },
+   "back": {
+    "date": "2027-01-25",
+    "dep": "13:00",
+    "arr": "14:30",
+    "duration": 90,
+    "airline": "진에어",
+    "flight_no": "LJ388",
+    "price": 0
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "TAO",
+   "city": "칭다오",
+   "japan": false,
+   "trip": "3박4일(금~월)",
+   "depart": "2027-01-22",
+   "ret": "2027-01-25",
+   "total": 776000,
+   "url": "https://flight.naver.com/flights/international/ICN-TAO-20270122/TAO-ICN-20270125?adult=2&child=1&isDirect=true&fareType=Y",
+   "new": false,
+   "out": {
+    "date": "2027-01-22",
+    "dep": "12:20",
+    "arr": "13:00",
+    "duration": 100,
+    "airline": "중국국제항공",
+    "flight_no": "CA8888",
+    "price": 0
+   },
+   "back": {
+    "date": "2027-01-25",
+    "dep": "18:30",
+    "arr": "21:10",
+    "duration": 100,
+    "airline": "중국국제항공",
+    "flight_no": "CA8881",
+    "price": 0
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "TAO",
+   "city": "칭다오",
+   "japan": false,
+   "trip": "2박3일(금~일)",
+   "depart": "2027-02-12",
+   "ret": "2027-02-14",
+   "total": 835300,
+   "url": "https://flight.naver.com/flights/international/ICN-TAO-20270212/TAO-ICN-20270214?adult=2&child=1&isDirect=true&fareType=Y",
+   "new": false,
+   "out": {
+    "date": "2027-02-12",
+    "dep": "06:55",
+    "arr": "07:25",
+    "duration": 90,
+    "airline": "산동항공",
+    "flight_no": "SC4624",
+    "price": 0
+   },
+   "back": {
+    "date": "2027-02-14",
+    "dep": "21:15",
+    "arr": "23:35",
+    "duration": 80,
+    "airline": "산동항공",
+    "flight_no": "SC4623",
+    "price": 0
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "DLC",
+   "city": "다롄",
+   "japan": false,
+   "trip": "2박3일(금~일)",
+   "depart": "2027-01-01",
+   "ret": "2027-01-03",
+   "total": 869900,
+   "url": "https://flight.naver.com/flights/international/ICN-DLC-20270101/DLC-ICN-20270103?adult=2&child=1&isDirect=true&fareType=Y",
+   "new": true,
+   "out": {
+    "date": "2027-01-01",
+    "dep": "22:55",
+    "arr": "23:25",
+    "duration": 90,
+    "airline": "중국남방항공",
+    "flight_no": "CZ676",
+    "price": 0
+   },
+   "back": {
+    "date": "2027-01-03",
+    "dep": "19:30",
+    "arr": "21:55",
+    "duration": 85,
+    "airline": "중국남방항공",
+    "flight_no": "CZ675",
+    "price": 0
+   }
+  },
   {
    "origin": "ICN",
    "origin_name": "인천",
@@ -3013,68 +3199,6 @@
     "duration": 120,
     "airline": "중국국제항공",
     "flight_no": "CA123",
-    "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
-   "trip": "3박4일(금~월)",
-   "depart": "2027-01-22",
-   "ret": "2027-01-25",
-   "total": 773600,
-   "url": "https://flight.naver.com/flights/international/ICN-TAO-20270122/TAO-ICN-20270125?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": false,
-   "out": {
-    "date": "2027-01-22",
-    "dep": "07:20",
-    "arr": "08:15",
-    "duration": 115,
-    "airline": "진에어",
-    "flight_no": "LJ841",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-01-25",
-    "dep": "09:20",
-    "arr": "11:50",
-    "duration": 90,
-    "airline": "진에어",
-    "flight_no": "LJ842",
-    "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
-   "trip": "2박3일(금~일)",
-   "depart": "2027-02-12",
-   "ret": "2027-02-14",
-   "total": 821800,
-   "url": "https://flight.naver.com/flights/international/ICN-TAO-20270212/TAO-ICN-20270214?adult=2&child=1&isDirect=true&fareType=Y",
-   "new": false,
-   "out": {
-    "date": "2027-02-12",
-    "dep": "07:20",
-    "arr": "08:15",
-    "duration": 115,
-    "airline": "진에어",
-    "flight_no": "LJ841",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-02-14",
-    "dep": "09:20",
-    "arr": "11:50",
-    "duration": 90,
-    "airline": "진에어",
-    "flight_no": "LJ842",
     "price": 0
    }
   }
