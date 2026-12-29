@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T12:00+09:00",
+ "updated": "2026-12-29T20:09+09:00",
  "groups": [
   {
    "airline": "에어서울",
@@ -67,8 +67,14 @@
    "items": [
     {
      "date": "2026-12-29",
-     "title": "트리니티항공, 소방청과 7년 동행…소방가족 전 노선 운임 할인",
-     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPeWZBT1ZMZzY2RHkyaEFBVmE3M3JJY05YRU1idGdMM1RLWlRaRmRBMWx3dWhrNWRRSnlqMnI5blhlRTN6R19KZFFMVEIyVkhhRk9NYnI2dHNXc25idEJFZkZndTMzOGRieVFRVnVJY3lPTVowZDZWUTdiZENuLXlBMEYxRF8?oc=5",
+     "title": "트리니티항공, 소방공무원·직계가족에 전 노선 항공권 상시 할인",
+     "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5SX0ZQc2IxOEtRN3FTdEU0eEFpZTFjYlVUWmVqdENfZWNEdVBWa055UHo3cmMxb0EwZ0k5bXVSaXk1YWZGN0ZHaEdYZw?oc=5",
+     "notified": false
+    },
+    {
+     "date": "2026-12-29",
+     "title": "트리니티항공, 소방가족 운임 할인→에어프레미아, 기내 콘텐츠 강화",
+     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5vYThCd3U2Tl8xdWJCX2c0SGc0RHdUc1VkbjBjSWNnX2tMdnUyQXdKNC1zXzBEZ2UyMlo2RTJOSGVKcFM2QVlmOXhmemJCRjVJcEQ4U2lFaXZxbzlwcFZXVGc2Uk9yQQ?oc=5",
      "notified": false
     },
     {
@@ -91,12 +97,6 @@
     },
     {
      "date": "2026-12-17",
-     "title": "트리니티항공, 23일까지 ‘우리 동네 할인’ 프로모션…대구 등 5개 지방 공항 출발 국내·외 항공권 최대 2만원 할인",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1SUU5XMnQyV0NZZVIyTzFjSHVnaGp2OFJCbXkzeFptV1B3aUNmVHdJZGNob0x2T181RHZrT0xZbi1HRThmZGVvWEkxdXk3VXJIbFMzaHVGWDJ3SGFJLUJ4Z3RqSVJaRDNmeGc?oc=5",
-     "notified": false
-    },
-    {
-     "date": "2026-12-17",
      "title": "내년 여행 항공권 미리 산다…트리니티항공 국제선 얼리버드 프로모션",
      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPTFgxYlpyb0o5OU9QdWpMZ2N0alZQV3Vla3VXRnB5Qno2eWVVZWVCZUdMYVhxd0gwWGdiakRBalV1Zy1hU3A2QjE5Y2Zpa0I0MlNKZHQ1LWx2UlZkWHRibngteVFqWVFPTXZtZEc1LUxEVEVGZDdPREJrbWk5ZEVVZXhsQmJjZGfSAXtBVV95cUxQb1lwVkVFaGxNWEE0eThhaGo4MEJ6NHNYSmV2TENFeTBIX2NVOGhabTJac04tbVlkcElqbHo2T0VKS3pwWGRycDZkQmdyUURWUkk1T1FDdFNjYUxNR0g4a1d0dkROQ2RRV1YyNGlFT2U5cHIzU0VZNEhsZEU?oc=5",
      "notified": false
@@ -108,9 +108,15 @@
      "notified": false
     },
     {
-     "date": "2026-12-14",
-     "title": "SK이노 E&S, 전남해상풍력 금융 협력... 트리니티항공 국제선 할인 외 [시경Today-에너지·항공·정유]",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5FWEc2M09GZGN4endzVkpBY2d0SXRTbzM1WWdDdXRJX1NCakZsWDRaN0ZtSEVyT0N2dnk4b2cya09GTW5FclFGQWdlRnlBZXF0eE04N0JOVEgyS2lkRDFzUmNjcW1vQ2FJOFpZMmF4WFY?oc=5",
+     "date": "2026-12-16",
+     "title": "대한항공, '착한 기부대상' 대통령 표창... 트리니티항공, 5개 지역 공항 출발 편 할인 외 [시경Today-항공]",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE53UDVFN2Q5emowb3dvY2NpdHJQLTlMVTFfQTFfQXRmMUpyN05SV3dxUmNDdFFxNEtFQ2U2aF91bVh1NTVkamVxX1Q5VVFoZjhFenhsWWZPcElORGlNR0FmS3RCTEI4d0h4b1Raak95SVU?oc=5",
+     "notified": false
+    },
+    {
+     "date": "2026-12-15",
+     "title": "트리니티항공, '우리 동네 할인' 프로모션 …부산·대구 등 출발 최대 2만원 혜택",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1hanRUajNQRzA3eUZkSkhnTlIzWUd4bDBfV1pMUGphQXczRVA4T0RkYjNtaFE5T0pYUkg0V0lGVWpaNV9pcjR2dkZBbWNmUVFtbVhjQ3ZqeXhuVHRJUV9HSml1RlRSc005MEE?oc=5",
      "notified": false
     },
     {
