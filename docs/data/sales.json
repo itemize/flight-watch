@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T05:05+09:00",
+ "updated": "2026-12-29T12:00+09:00",
  "groups": [
   {
    "airline": "에어서울",
@@ -66,6 +66,12 @@
    "star": false,
    "items": [
     {
+     "date": "2026-12-29",
+     "title": "트리니티항공, 소방청과 7년 동행…소방가족 전 노선 운임 할인",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPeWZBT1ZMZzY2RHkyaEFBVmE3M3JJY05YRU1idGdMM1RLWlRaRmRBMWx3dWhrNWRRSnlqMnI5blhlRTN6R19KZFFMVEIyVkhhRk9NYnI2dHNXc25idEJFZkZndTMzOGRieVFRVnVJY3lPTVowZDZWUTdiZENuLXlBMEYxRF8?oc=5",
+     "notified": false
+    },
+    {
      "date": "2026-12-23",
      "title": "[항공 레이더] 에어부산·트리니티항공·대한항공, 연말 고객 접점 확대…특가·아동 초청·기타큐슈 취항",
      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE03a0V4RkhTeGR0Qm94RmV5M29aQ09aUzZ3VmVQTkRiOV9FVDAwRFV2T2g5Z1phM0g2VzBaTl9lbFFWQlRDekJlNkstUFk3bENXX0hKMw?oc=5",
@@ -97,12 +103,6 @@
     },
     {
      "date": "2026-12-16",
-     "title": "트리니티항공, 태국 노선 최대 20% 할인…방콕·치앙마이 특가 공략",
-     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5wWkRLbXZ6R3ZXdnUwSnY1dF9KR2pXWjFmRDhwekhrVXBJZGV6Wk5xNVlJc0ZwTm5nSWJjM3FBQ0tBS1VSTDctSmFsNlJvUnd5ZDhiYXFIWlY2b0hVcHNuQlFFOTk1TURXRVE?oc=5",
-     "notified": false
-    },
-    {
-     "date": "2026-12-16",
      "title": "트리니티 내년 3~10월 얼리버드…할인코드와 쿠폰 탑승 시작일이 다릅니다",
      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE15djh3cUp6cHFXOUxfVEt4UWJ1bXVjUzk4SkNCUnNoTk84Q2UyZjBYYUVacTJwN0hKREF4aW5ON1pRZWFIY3lIcHdrUzdyQmR6cVlsMGZYclllR3hIQWpndk15dTBYZU9td3VidA?oc=5",
      "notified": false
@@ -118,6 +118,18 @@
      "title": "트리니티항공, ‘친한친구’ 고객 300명에 항공권 할인쿠폰 제공",
      "link": null,
      "notified": false
+    }
+   ]
+  },
+  {
+   "airline": "대한항공",
+   "star": false,
+   "items": [
+    {
+     "date": "2026-12-29",
+     "title": "대한항공 미주 노선 예약할인 티켓 신설…Q등급 평균 29.3% 저렴",
+     "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB1ZFdMN2tnSEhSR3FWbGtNNW1ybHFKRk5waEpMMDgtUUctOElpNUd3bnFoZXg5Y25SUzFHbnZPMmlNZnYwM1h3WkN1YUFUa2s?oc=5",
+     "notified": true
     }
    ]
   },
