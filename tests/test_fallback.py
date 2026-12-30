@@ -1,0 +1,63 @@
+"""네이버가 안 될 때 Kiwi.com 가격으로 대신하기."""
+from datetime import datetime, timedelta, timezone
+
+from flightwatch import health, kiwi, site
+
+NOW = datetime(2026, 12, 30, 20, 0, tzinfo=timezone(timedelta(hours=9)))
+ago = lambda h: (NOW - timedelta(hours=h)).isoformat(timespec="minutes")
+
+
+def seg(a, b, dep, arr, code="KE", name="Korean Air"):
+    return {"from": a, "to": b, "departureTime": dep, "arrivalTime": arr, "durationSeconds": 5400,
+            "carrier": code, "carrierName": name, "flightNumber": code + "1"}
+
+
+def itin(out, back):
+    return {"price": 830500.4, "bookingUrl": "https://kiwi.com/u/x", "outbound": {"segments": out}, "inbound": {"segments": back}}
+
+
+def test_to_round_trip():
+    out, back = seg("ICN", "KKJ", "2027-02-19T19:00:00", "2027-02-19T20:30:00"), seg("KKJ", "ICN", "2027-02-22T21:30:00", "2027-02-22T23:20:00", "XX", "New Air")
+    r = kiwi.to_round_trip(itin([out], [back]))
+    assert (r.total, r.kiwi_url, r.out.airline, r.out.dep_time, r.out.arr_time, r.out.date, r.out.duration) == \
+           (830500, "https://kiwi.com/u/x", "대한항공", "19:00", "20:30", "2027-02-19", 90)
+    assert r.back.airline == "New Air"
+    assert kiwi.to_round_trip(itin([out, out], [back])) is None  # 경유
+    assert kiwi.to_round_trip({"price": 1}) is None
+
+
+def prev(dest, total, source="naver", checked=None):
+    d = {"origin": "ICN", "dest": dest, "depart": "2027-02-19", "ret": "2027-02-22", "total": total, "source": source, "checked": checked}
+    return d, site.deal_id(d)
+
+
+def test_blend():
+    fresh, k1 = prev("KKJ", 700, checked=ago(10))            # 최근 네이버, Kiwi 가 더 비쌈 → 네이버 유지
+    beaten, k2 = prev("KIX", 900, checked=ago(10))           # Kiwi 가 더 쌈 → Kiwi
+    stale, k3 = prev("TAO", 600, checked=ago(60))            # 오래된 네이버 → Kiwi
+    gone, k4 = prev("DLC", 600)                              # 기록에서도 오래됨, Kiwi 에도 없음 → 뺌
+    old_format, k5 = prev("TPE", 800)                        # checked 가 없는 이전 형식은 조회 기록의 시각으로 판단
+    kiwi_missed, k6 = prev("HKG", 800, "kiwi", ago(5))       # 이번에 답을 못 받은 Kiwi → 유지
+    kiwi_gone, k7 = prev("PVG", 800, "kiwi", ago(5))         # 이번에 사라진 Kiwi → 뺌
+    found = {k1: 830, k2: 850, k3: 750, "ICN-NRT-2027-02-19-2027-02-22": 990}
+    show, drop = site.blend([fresh, beaten, stale, gone, old_format, kiwi_missed, kiwi_gone], found, {k6},
+                            {k4: {"at": ago(90)}, k5: {"at": ago(3)}}, NOW)
+    assert show == {k2, k3, "ICN-NRT-2027-02-19-2027-02-22"}
+    assert drop == {k2, k3, k4, k7}
+
+
+def test_old_kiwi_prices_expire(tmp_path):
+    leg = {"date": "2027-02-19", "dep": "10:00", "arr": "12:00"}
+    old = [dict(prev(dest, 1, "kiwi", ago(h))[0], out=leg, back=dict(leg, date="2027-02-22")) for dest, h in (("KIX", 60), ("KKJ", 5))]
+    site._write("deals.json", {"deals": old}, tmp_path)
+    site.write_deals([], set(), NOW, 10, {}, "2027-03-01", False, data_dir=tmp_path)
+    assert [d["dest"] for d in site.load_deals(tmp_path)] == ["KKJ"]
+
+
+def test_fallback_mode_is_remembered(tmp_path):
+    p = tmp_path / "alert.json"
+    assert not health.in_fallback(p)
+    health.mark_alerted(p, NOW, mode="kiwi")
+    assert health.in_fallback(p) and health.should_alert(p, NOW)  # Kiwi.com 까지 고장 나면 바로 경고
+    health.mark_alerted(p, NOW)
+    assert not health.in_fallback(p) and not health.should_alert(p, NOW)

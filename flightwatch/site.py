@@ -4,13 +4,14 @@ docs/index.html 이 docs/data/*.json 을 읽어 항공권·특가 소식 목록�
 """
 
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from .match import Deal, stay_hours
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "docs" / "data"
+KEEP_HOURS = 48  # 네이버가 안 될 때 이전 네이버 가격을 남겨 두는 시간, 네이버가 될 때 Kiwi.com 가격을 남겨 두는 시간
 
 
 def _leg(l) -> dict:
@@ -18,10 +19,11 @@ def _leg(l) -> dict:
             "airline": l.airline, "flight_no": l.flight_no, "price": l.price}
 
 
-def deal_dict(d: Deal, origin_name: str, city: str, url: str, new: bool) -> dict:
+def deal_dict(d: Deal, origin_name: str, city: str, url: str, new: bool, now: datetime | None = None) -> dict:
     return {"origin": d.origin, "origin_name": origin_name, "dest": d.dest, "city": city, "japan": d.japan,
             "trip": d.trip.name, "depart": d.trip.depart.isoformat(), "ret": d.trip.ret.isoformat(),
-            "total": d.total, "url": url, "new": new, "out": _leg(d.out), "back": _leg(d.back)}
+            "total": d.total, "url": url, "new": new, "source": "kiwi" if d.kiwi_url else "naver",
+            "checked": now.isoformat(timespec="minutes") if now else None, "out": _leg(d.out), "back": _leg(d.back)}
 
 
 def _write(name: str, data: dict, data_dir: Path) -> None:
@@ -31,6 +33,32 @@ def _write(name: str, data: dict, data_dir: Path) -> None:
 
 def deal_id(d: dict) -> str:
     return f"{d['origin']}-{d['dest']}-{d['depart']}-{d['ret']}"
+
+
+def recent(checked: str | None, now: datetime) -> bool:
+    return bool(checked) and now - datetime.fromisoformat(checked) <= timedelta(hours=KEEP_HOURS)
+
+
+def blend(previous: list[dict], found: dict[str, int], missed: set[str], history: dict, now: datetime) -> tuple[set, set]:
+    """네이버가 안 될 때, 이전 목록과 이번 Kiwi.com 결과(found: {키: 가격})를 어떻게 섞을지.
+
+    - 최근에 확인한 네이버 가격은 그대로 둔다 (Kiwi.com 이 더 싸면 바꿈). 오래된 것은 못 믿으므로 뺀다.
+    - 이전 Kiwi.com 가격은 이번에 답을 못 받은 것만 남긴다.
+    돌려주는 값: (목록에 넣을 Kiwi.com 키, 이전 목록에서 뺄 키)
+    """
+    show, drop = set(found), set()
+    for d in previous:
+        k = deal_id(d)
+        if d.get("source") == "kiwi":
+            keep = k in missed and k not in found and recent(d.get("checked"), now)
+        else:
+            keep = (recent(d.get("checked") or history.get(k, {}).get("at"), now)
+                    and found.get(k, float("inf")) >= d["total"])
+        if keep:
+            show.discard(k)
+        else:
+            drop.add(k)
+    return show, drop
 
 
 def merge_deals(previous: list[dict], deals: list[dict], searched: set[str], today: str, end_date: str,
@@ -46,13 +74,17 @@ def merge_deals(previous: list[dict], deals: list[dict], searched: set[str], tod
     return deals + kept
 
 
-def write_deals(deals: list[dict], searched: set[str], now: datetime, budget: int, passengers: dict,
-                end_date: str, partial: bool, min_stay: float = 0, data_dir: Path = DATA_DIR) -> None:
+def load_deals(data_dir: Path = DATA_DIR) -> list[dict]:
     path = data_dir / "deals.json"
-    previous = json.loads(path.read_text(encoding="utf-8"))["deals"] if path.exists() else []
-    merged = merge_deals(previous, deals, searched, now.date().isoformat(), end_date, budget, min_stay)
+    return json.loads(path.read_text(encoding="utf-8"))["deals"] if path.exists() else []
+
+
+def write_deals(deals: list[dict], searched: set[str], now: datetime, budget: int, passengers: dict,
+                end_date: str, partial: bool, min_stay: float = 0, fallback: bool = False, data_dir: Path = DATA_DIR) -> None:
+    merged = merge_deals(load_deals(data_dir), deals, searched, now.date().isoformat(), end_date, budget, min_stay)
+    merged = [d for d in merged if d.get("source") != "kiwi" or recent(d.get("checked"), now)]
     _write("deals.json", {"updated": now.isoformat(timespec="minutes"), "budget": budget,
-                          "passengers": passengers, "end_date": end_date, "partial": partial, "min_stay_hours": min_stay,
+                          "passengers": passengers, "end_date": end_date, "partial": partial, "min_stay_hours": min_stay, "fallback": fallback,
                           "deals": merged}, data_dir)
 
 
