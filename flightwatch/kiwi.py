@@ -87,7 +87,7 @@ def to_round_trip(it: dict) -> RoundTrip | None:
     """검색 결과 하나를 네이버 결과와 같은 모양으로. 직항 왕복이 아니거나 정보가 모자라면 None."""
     try:
         (out,), (back,) = it["outbound"]["segments"], it["inbound"]["segments"]
-        return RoundTrip(_leg(out), _leg(back), round(it["price"]), kiwi_url=it["bookingUrl"])
+        return RoundTrip(_leg(out), _leg(back), round(it["price"]), source="kiwi", url=it["bookingUrl"])
     except (KeyError, ValueError, TypeError):
         return None
 

@@ -16,7 +16,8 @@ class Deal:
     back: Leg
     japan: bool
     fare: int = 0  # 왕복 운임 총액 (편도 가격을 따로 알 수 없을 때)
-    kiwi_url: str = ""  # 네이버 대신 Kiwi.com 가격을 쓴 경우 예약 링크
+    source: str = "naver"  # 가격을 가져온 곳: naver, kiwi, google
+    url: str = ""  # 네이버가 아닐 때 예약 링크
 
     @property
     def total(self) -> int:
@@ -80,7 +81,7 @@ def best_round_trip(trip: Trip, origin: str, dest: str, options: list, budget: i
     if best is None or best.total > budget:
         return None
     return Deal(trip, origin, dest, best.out, best.back, japan, fare=best.total,
-                kiwi_url=getattr(best, "kiwi_url", ""))
+                source=getattr(best, "source", "naver"), url=getattr(best, "url", ""))
 
 
 def sort_deals(deals: list[Deal]) -> list[Deal]:

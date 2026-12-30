@@ -19,7 +19,7 @@ def itin(out, back):
 def test_to_round_trip():
     out, back = seg("ICN", "KKJ", "2027-02-19T19:00:00", "2027-02-19T20:30:00"), seg("KKJ", "ICN", "2027-02-22T21:30:00", "2027-02-22T23:20:00", "XX", "New Air")
     r = kiwi.to_round_trip(itin([out], [back]))
-    assert (r.total, r.kiwi_url, r.out.airline, r.out.dep_time, r.out.arr_time, r.out.date, r.out.duration) == \
+    assert (r.total, r.url, r.out.airline, r.out.dep_time, r.out.arr_time, r.out.date, r.out.duration) == \
            (830500, "https://kiwi.com/u/x", "대한항공", "19:00", "20:30", "2027-02-19", 90)
     assert r.back.airline == "New Air"
     assert kiwi.to_round_trip(itin([out, out], [back])) is None  # 경유
@@ -61,3 +61,28 @@ def test_fallback_mode_is_remembered(tmp_path):
     assert health.in_fallback(p) and health.should_alert(p, NOW)  # Kiwi.com 까지 고장 나면 바로 경고
     health.mark_alerted(p, NOW)
     assert not health.in_fallback(p) and not health.should_alert(p, NOW)
+
+
+def test_google_is_retried_and_stops_when_blocked(monkeypatch):
+    from datetime import date
+    from flightwatch import google, main, notify
+    from flightwatch.dates import Trip
+    from flightwatch.match import best_round_trip
+    trip = Trip("2박3일", date(2027, 2, 20), date(2027, 2, 22), 0)
+    jobs = [("ICN", x, trip) for x in ("KIX", "FUK", "KKJ", "TPE", "HKG", "TAO")]
+    calls = []
+
+    def blocked(o, d, day, pax, **kw):
+        calls.append(d)
+        raise google.EmptyResult("항공편 0건")
+    monkeypatch.setattr(google, "search_one_way", blocked)
+    assert main.try_google(jobs, {}, 0, 9e12) == ({}, "항공편 0건") and len(calls) == main.PROBE
+
+    monkeypatch.setattr(google, "search_one_way", lambda o, d, day, pax, **kw: [google.Leg(o, d, day, "09:00", "11:00", 120, "진에어", "LJ1", 400000)])
+    monkeypatch.setattr(google, "round_trip_url", lambda *a: "https://www.google.com/x")
+    results, _ = main.try_google(jobs, {}, 0, 9e12)
+    assert len(results) == 6
+    deal = best_round_trip(trip, "ICN", "KIX", results[jobs[0]], 1000000, 240, japan=True, same_airline=True, min_stay=12)
+    assert (deal.total, deal.source) == (800000, "google")
+    text = notify.format_deal(deal, "오사카", "인천", deal.url, None)
+    assert "구글 가격" in text and "구글 항공권에서 보기" in text
