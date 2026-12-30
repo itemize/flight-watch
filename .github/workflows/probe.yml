@@ -1,0 +1,27 @@
+name: AviaSeek 시험 (임시)
+on:
+  push:
+    branches: [main-lmqmjl]
+    paths: [.github/workflows/probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          pip -q install requests
+          python3 - <<'PY'
+          import json,time,requests
+          def rpc(a):
+              r=requests.post('https://aviaseek.com/mcp',json={"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"searchFlights","arguments":a}},headers={'accept':'application/json, text/event-stream'},timeout=60)
+              t=r.content.decode(); print(r.status_code,len(t),t[:120].replace('\n',' '))
+              j=json.loads(t[t.index('data:')+5:] if 'data:' in t[:40] else t)
+              return j if 'error' in j else j['result'].get('structuredContent') or json.loads(j['result']['content'][0]['text'])
+          for d,a,b in (('DLC','2027-01-23','2027-01-25'),('KKJ','2027-02-20','2027-02-22')):
+              q=dict(origin='ICN',destination=d,departure_date=a,return_date=b,adults=2,children=1,limit=5,filters={'direct_only':True})
+              t=time.time(); x=rpc(q); n=0
+              while x.get('is_complete') is False and n<8: time.sleep(4); x=rpc({**q,'search_id':x['search_id']}); n+=1
+              print('결과',d,round(time.time()-t),x.get('total_after_filters'),x.get('is_complete'),[(r['airline_name'],r['flight_number'],r['price']) for r in x.get('results',[])] or str(x)[:400])
+          PY
