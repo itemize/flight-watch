@@ -27,6 +27,7 @@ from .match import best_round_trip, sort_deals
 
 ROOT = Path(__file__).resolve().parent.parent
 KST = timezone(timedelta(hours=9))
+PROBE = 3  # 네이버가 되는지 먼저 확인해 보는 건수
 
 
 def log(*args):
@@ -120,7 +121,6 @@ def main() -> int:
     pool = ThreadPoolExecutor(max_workers=int(cfg.get("workers", 3)))
     stats = {"ok": 0, "fail": 0, "empty": 0}
     errors: list[str] = []
-    failed: set = set()  # 조회가 실패한 (구간, 날짜) — 이 일정은 이전 목록을 유지
     # 이 시간이 지나면 남은 조회를 건너뜀 (Actions 제한 시간 전에 기록을 저장하도록)
     deadline = time.time() + float(cfg.get("time_budget_min", 30)) * 60
 
@@ -140,6 +140,7 @@ def main() -> int:
     # 1) Kiwi.com 으로 전체를 훑어 후보만 추림
     prices: dict[str, int] = {}
     swept = False
+    sw = kiwi.Sweep()
     kc = cfg.get("kiwi") or {}
     if kc.get("enabled"):
         sw = kiwi.sweep(routes, trips, pax, cap=int(budget * float(kc.get("price_margin", 1.2))),
@@ -159,31 +160,62 @@ def main() -> int:
     picked += schedule.pick([k for k in all_jobs if k not in set(picked)], history, now, budget, room)
     log(f"조합 {len(all_jobs)}개 중 네이버로 {len(picked)}개 확인 (후보 {n_cand}개 + 순환 {len(picked) - n_cand}개)")
     jobs = [all_jobs[k] for k in picked]
-    futures = {(o, d, t): pool.submit(search, o, d, t) for o, d, t in jobs}
     results: dict = {}
-    for k, f in futures.items():
-        try:
-            results[k] = f.result()
-            stats["ok"] += 1
-            if not results[k]:
-                stats["empty"] += 1
-        except Exception as e:
-            failed.add(k)
-            stats["fail"] += 1
-            errors.append(str(e))
+
+    def check(batch):
+        futures = {job: pool.submit(search, *job) for job in batch}
+        for k, f in futures.items():
+            try:
+                results[k] = f.result()
+                stats["ok"] += 1
+                if not results[k]:
+                    stats["empty"] += 1
+            except Exception as e:
+                stats["fail"] += 1
+                errors.append(str(e))
+
+    # 네이버가 막혔거나 장애면 전부 실패하므로, 몇 건만 먼저 물어보고 모두 실패하면 그만둔다
+    check(jobs[:PROBE])
+    if stats["ok"] or not stats["fail"] or not swept:
+        check(jobs[PROBE:])
+    else:
+        jobs = jobs[:PROBE]
+        log("네이버가 응답하지 않아 나머지 조회는 건너뜀")
     pool.shutdown()
     log(f"왕복 {len(jobs)}건 조회 ({time.time() - t0:.0f}초) | 실패 {stats['fail']}건 | 직항 없음 {stats['empty']}건")
 
+    def pick_best(o, d, t, options, limit_):
+        return best_round_trip(t, o, d, options, limit_, max_dur, japan=bool(airports.get(d, {}).get("japan")),
+                               same_airline=bool(cfg.get("same_airline", False)), min_stay=min_stay)
+
     deals = []
     for (o, d, t), options in results.items():
-        pick_best = lambda limit_: best_round_trip(t, o, d, options, limit_, max_dur,
-                                                   japan=bool(airports.get(d, {}).get("japan")),
-                                                   same_airline=bool(cfg.get("same_airline", False)), min_stay=min_stay)
-        cheapest = pick_best(10 ** 12)  # 예산과 상관없이 최저가 (다음 조회 순서를 정하는 데 씀)
+        cheapest = pick_best(o, d, t, options, 10 ** 12)  # 예산과 상관없이 최저가 (다음 조회 순서를 정하는 데 씀)
         k = schedule.key(o, d, t.depart, t.ret)
         schedule.record(history, k, now, cheapest.total if cheapest else None, prices.get(k))
         if cheapest and cheapest.total <= budget:
             deals.append(cheapest)
+    found = sum(len(v) for v in results.values())
+    reason = health.problem(stats["ok"], stats["fail"], found)
+    searched = {schedule.key(o, d, t.depart, t.ret) for o, d, t in results}
+
+    # 네이버 조회가 안 되는데 Kiwi.com 훑기는 됐으면, 훑으면서 받은 항공편으로 목록을 대신 만든다
+    fallback = reason is not None and swept
+    if fallback:
+        if not found:
+            searched = set()  # 전부 0건이면 믿을 수 없는 답이므로 조회하지 않은 것으로 봄
+        by_key = {}
+        for key_, options in sw.options.items():
+            k = "-".join(key_)
+            if k in all_jobs and k not in searched:
+                best = pick_best(*all_jobs[k], options, budget)
+                if best:
+                    by_key[k] = best
+        show, drop = site.blend(site.load_deals(), {k: d.total for k, d in by_key.items()},
+                                {"-".join(m) for m in sw.missed}, history, now)
+        deals += [by_key[k] for k in show]
+        searched |= drop | show
+        log(f"네이버 대신 Kiwi.com 가격 사용: 조건 충족 {len(by_key)}건 중 {len(show)}건을 목록에 넣음")
     deals = sort_deals(deals)
     log(f"조건 충족 {len(deals)}건")
 
@@ -191,9 +223,7 @@ def main() -> int:
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "")
 
     # 검색이 고장 난 듯하면 경고 (하루 한 번) — 대부분 실패했거나, 성공했는데 항공편이 하나도 없을 때
-    found = sum(len(v) for v in results.values())
-    reason = health.problem(stats["ok"], stats["fail"], found)
-    broken = reason is not None
+    broken = reason is not None and not fallback
     alert_path = Path(args.state).parent / "alert.json"
     if broken:
         msg = (f"⚠️ 항공권 검색이 제대로 안 되고 있어요\n{reason}\n"
@@ -204,7 +234,15 @@ def main() -> int:
         if not args.dry_run and token and chat_id and health.should_alert(alert_path, now):
             if deliver(token, chat_id, [msg]):
                 health.mark_alerted(alert_path, now)
+    elif fallback:
+        log(f"네이버 조회 실패 — {reason}" + (f"\n예: {errors[0][:300]}" if errors else ""))
+        if not args.dry_run and token and chat_id and not health.in_fallback(alert_path) and deliver(token, chat_id, [
+                "ℹ️ 네이버 항공권 조회가 안 돼서, 다시 될 때까지 Kiwi.com 가격으로 대신 알려드려요.\n"
+                "네이버보다 비싸게 나오거나 빠지는 항공사가 있을 수 있어요."]):
+            health.mark_alerted(alert_path, now, mode="kiwi")
     elif not args.dry_run:
+        if health.in_fallback(alert_path) and token and chat_id:
+            deliver(token, chat_id, ["✅ 네이버 항공권 조회가 다시 돼요. Kiwi.com 가격은 차례로 네이버 가격으로 바뀌어요."])
         health.clear(alert_path)
 
     state_path = Path(args.state)
@@ -212,17 +250,16 @@ def main() -> int:
     fresh = st.select_new(deals, state, float(cfg.get("renotify_drop_ratio", 0.05)))
     log(f"새 알림 대상 {len(fresh)}건")
 
-    url_of = lambda d: booking_url(d.origin, d.dest, d.trip.depart.isoformat(), d.trip.ret.isoformat(), pax)
+    url_of = lambda d: d.kiwi_url or booking_url(d.origin, d.dest, d.trip.depart.isoformat(), d.trip.ret.isoformat(), pax)
     city_of = lambda d: airports.get(d.dest, {}).get("city", d.dest)
     origin_name_of = lambda d: cfg["origins"][d.origin].get("name", d.origin)
 
     # 웹페이지용 목록: 이번에 검색한 일정만 갱신 (고장 난 실행은 이전 목록 유지)
     if not args.dry_run and not broken:
-        # 조회가 실패(시간 초과 포함)한 일정은 '검색 안 함'으로 보고 이전 결과를 남긴다
-        searched = {f"{o}-{d}-{t.depart}-{t.ret}" for o, d, t in results}
-        site.write_deals([site.deal_dict(d, origin_name_of(d), city_of(d), url_of(d), d in fresh) for d in deals],
-                         searched, datetime.now(KST), budget, pax, end.isoformat(), partial=stats["fail"] > 0,
-                         min_stay=min_stay)
+        # 조회가 실패(시간 초과 포함)한 일정은 searched 에 없어서 이전 결과가 남는다
+        site.write_deals([site.deal_dict(d, origin_name_of(d), city_of(d), url_of(d), d in fresh, now) for d in deals],
+                         searched, datetime.now(KST), budget, pax, end.isoformat(), partial=stats["fail"] > 0 and not fallback,
+                         min_stay=min_stay, fallback=fallback)
 
     unsent = False
     if fresh:
@@ -247,7 +284,8 @@ def main() -> int:
             else:
                 unsent = True
                 for d in fresh:  # 다음 실행에서 바로 다시 확인하고 알리도록
-                    history.pop(d.key, None)
+                    if not d.kiwi_url:
+                        history.pop(d.key, None)
         else:
             log("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID 없음 — 발송 생략")
 

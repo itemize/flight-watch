@@ -42,6 +42,7 @@ class RoundTrip:
     out: Leg
     back: Leg
     total: int  # 전체 인원 왕복 총액 (원)
+    kiwi_url: str = ""  # Kiwi.com 결과일 때 예약 링크
 
 
 def _session() -> requests.Session:

@@ -24,12 +24,12 @@ def format_deal(d: Deal, city: str, origin_name: str, url: str, prev_total: int 
     price = lambda l: f" · {l.price:,}원" if l.price else ""
     return (
         f"{flag}<b>{html.escape(origin_name)} → {html.escape(city)}</b> · {d.trip.name}\n"
-        f"💰 <b>{d.total:,}원</b> (3인 왕복){drop}\n"
+        f"💰 <b>{d.total:,}원</b> (3인 왕복{' · Kiwi 가격' if d.kiwi_url else ''}){drop}\n"
         f"🛫 {_d(d.trip.depart)} {d.out.dep_time}→{d.out.arr_time} {html.escape(d.out.airline)} {d.out.flight_no}"
         f"{price(d.out)}\n"
         f"🛬 {_d(d.trip.ret)} {d.back.dep_time}→{d.back.arr_time} {html.escape(d.back.airline)} {d.back.flight_no}"
         f"{price(d.back)}\n"
-        f'<a href="{html.escape(url)}">네이버 항공권에서 보기</a>'
+        f'<a href="{html.escape(url)}">{"Kiwi.com" if d.kiwi_url else "네이버 항공권"}에서 보기</a>'
     )
 
 
@@ -40,7 +40,7 @@ def format_listed(d: dict) -> str:
     o, b = d["out"], d["back"]
     return (
         f"{flag}<b>{html.escape(d['origin_name'])} → {html.escape(d['city'])}</b> · {html.escape(d['trip'])}\n"
-        f"{day(d['depart'])}~{day(d['ret'])} · <b>{d['total']:,}원</b>\n"
+        f"{day(d['depart'])}~{day(d['ret'])} · <b>{d['total']:,}원</b>{' (Kiwi 가격)' if d.get('source') == 'kiwi' else ''}\n"
         f"{html.escape(o['airline'])} {o['flight_no']} {o['dep']} / {b['flight_no']} {b['dep']} · "
         f'<a href="{html.escape(d["url"])}">보기</a>'
     )

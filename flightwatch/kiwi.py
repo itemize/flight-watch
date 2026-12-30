@@ -3,6 +3,7 @@
 일정마다 목적지 몇 개를 한 번에 물어 최저가를 받는다 (기간을 넓게 물으면 결과가 많이 빠진다). 네이버보다 비싸게 나오는 편이라
 (확인한 후보에서 2~20%) 예산보다 여유를 두고 후보를 고르고, 최종 가격은 네이버로 확인한다.
 응답은 15건까지라, 꽉 차면 목적지를 반으로 나눠 다시 묻는다.
+네이버 조회가 안 될 때는 여기서 받은 항공편(options)으로 목록을 대신 만든다.
 """
 
 import json
@@ -14,9 +15,20 @@ from dataclasses import dataclass, field
 
 import requests
 
+from .google import Leg
+from .naver import RoundTrip
+
 URL = "https://mcp.kiwi.com"
 HEADERS = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
 PAGE = 15  # 응답 최대 건수
+AIRLINES = {  # Kiwi.com 은 영어 이름을 줘서 네이버와 같은 이름으로 바꿈
+    "KE": "대한항공", "OZ": "아시아나항공", "7C": "제주항공", "LJ": "진에어", "TW": "티웨이항공", "ZE": "이스타항공",
+    "RS": "에어서울", "BX": "에어부산", "RF": "에어로케이", "WE": "파라타항공", "YP": "에어프레미아",
+    "MM": "피치항공", "ZG": "집에어", "JL": "일본항공", "NH": "전일본공수", "IT": "타이거에어 타이완", "TR": "스쿠트항공",
+    "CI": "중화항공", "BR": "에바항공", "CX": "캐세이퍼시픽", "HX": "홍콩항공", "UO": "홍콩익스프레스", "NX": "에어마카오",
+    "MU": "중국동방항공", "CZ": "중국남방항공", "CA": "중국국제항공", "SC": "산동항공", "QW": "칭다오항공",
+    "FM": "상하이항공", "9C": "춘추 항공",
+}
 
 
 class KiwiError(Exception):
@@ -26,6 +38,8 @@ class KiwiError(Exception):
 @dataclass
 class Sweep:
     prices: dict = field(default_factory=dict)  # {(출발, 도착, 가는 날, 오는 날): 최저가}
+    options: dict = field(default_factory=dict)  # {같은 키: [RoundTrip, ...]}
+    missed: set = field(default_factory=set)     # 답을 못 받은 키
     calls: int = 0
     failed: int = 0   # 끝내 답을 못 받은 묶음 수
     total: int = 0    # 답을 받아야 했던 묶음 수
@@ -63,6 +77,21 @@ def query(origin, dests, trip, pax, cap) -> list[dict]:
     return decode(r.content).get("itineraries", [])
 
 
+def _leg(seg: dict) -> Leg:
+    day, dep = seg["departureTime"].split("T")
+    return Leg(seg["from"], seg["to"], day, dep[:5], seg["arrivalTime"].split("T")[1][:5], seg["durationSeconds"] // 60,
+               AIRLINES.get(seg["carrier"], seg["carrierName"]), seg["flightNumber"], 0)
+
+
+def to_round_trip(it: dict) -> RoundTrip | None:
+    """검색 결과 하나를 네이버 결과와 같은 모양으로. 직항 왕복이 아니거나 정보가 모자라면 None."""
+    try:
+        (out,), (back,) = it["outbound"]["segments"], it["inbound"]["segments"]
+        return RoundTrip(_leg(out), _leg(back), round(it["price"]), kiwi_url=it["bookingUrl"])
+    except (KeyError, ValueError, TypeError):
+        return None
+
+
 def sweep(routes, trips, pax, cap, group=5, workers=2, tries=6, wait=1.0, deadline=None, ask=query) -> Sweep:
     """모든 노선×일정에서 cap 이하인 왕복 직항 최저가를 모은다."""
     out = Sweep()
@@ -88,6 +117,7 @@ def sweep(routes, trips, pax, cap, group=5, workers=2, tries=6, wait=1.0, deadli
         its = fetch(o, dests, trip)
         if its is None:
             out.failed += 1
+            out.missed.update((o, d, str(trip.depart), str(trip.ret)) for d in dests)
             return []
         if len(its) >= PAGE and len(dests) > 1:
             m = len(dests) // 2
@@ -102,4 +132,7 @@ def sweep(routes, trips, pax, cap, group=5, workers=2, tries=6, wait=1.0, deadli
             for it in its:
                 k = (o, it["outbound"]["segments"][-1]["to"], str(t.depart), str(t.ret))
                 out.prices[k] = min(it["price"], out.prices.get(k, float("inf")))
+                rt = to_round_trip(it)
+                if rt:
+                    out.options.setdefault(k, []).append(rt)
     return out
