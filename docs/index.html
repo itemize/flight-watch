@@ -245,8 +245,8 @@ const load = name => fetch(`data/${name}.json?t=${Date.now()}`)
 // ── 조각 ──
 const PLANE = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>';
 const head = (a, b) => `<div class="h"><h2>${a}</h2><span>${b}</span></div>`;
-const kiwi = d => d.source === "kiwi"; // 네이버가 안 될 때 대신 쓴 가격
-const tags = d => (d.new ? '<span class="tag new">NEW</span>' : "") + (d.japan ? '<span class="tag">일본</span>' : "") + (kiwi(d) ? '<span class="tag kiwi">Kiwi 가격</span>' : "");
+const from = d => ({kiwi: "Kiwi", google: "구글"})[d.source]; // 네이버가 안 될 때 대신 쓴 곳
+const tags = d => (d.new ? '<span class="tag new">NEW</span>' : "") + (d.japan ? '<span class="tag">일본</span>' : "") + (from(d) ? `<span class="tag kiwi">${from(d)} 가격</span>` : "");
 
 function defaultArt(code) {
   const colors = ["#2E7FD9", "#0F8A83", "#B8487A", "#7A5BC4", "#C2572B"];
@@ -274,8 +274,8 @@ function ticket(d) {
       <div class="legs">${leg("가는 편", d.out, d.depart)}${leg("오는 편", d.back, d.ret)}</div>
     </div>
     <div class="cut">
-      <div><small>3인 왕복 · ${esc(d.out.airline)}${kiwi(d) ? " · Kiwi 가격" : ""}</small><strong>${won(d.total)}</strong></div>
-      <a class="go" href="${esc(d.url)}" target="_blank" rel="noopener">${kiwi(d) ? "Kiwi" : "네이버"}에서 보기</a>
+      <div><small>3인 왕복 · ${esc(d.out.airline)}${from(d) ? ` · ${from(d)} 가격` : ""}</small><strong>${won(d.total)}</strong></div>
+      <a class="go" href="${esc(d.url)}" target="_blank" rel="noopener">${from(d) || "네이버"}에서 보기</a>
     </div>
   </article>`;
 }
@@ -499,7 +499,7 @@ async function refresh() {
     $("updated").textContent = `${deals.deals.length}개 · ${updatedLabel(deals.updated)} ↻`;
     if (saved) notes.push("인터넷 연결이 없어서 마지막으로 저장된 목록을 보여드려요.");
     if (hours > 9) notes.push(`마지막 검색이 ${Math.floor(hours)}시간 전이에요. 최근 검색이 실패했을 수 있어요.`);
-    if (deals.fallback) notes.push("지금 네이버 조회가 안 돼서 일부는 Kiwi.com 가격이에요. 네이버보다 비싸게 나올 수 있어요.");
+    if (deals.fallback) notes.push("지금 네이버 조회가 안 돼서 일부는 Kiwi.com이나 구글 가격이에요. 네이버보다 비싸게 나올 수 있어요.");
     if (deals.partial) notes.push("일부 조회가 실패해서 빠진 항공편이 있을 수 있어요.");
     $("notices").innerHTML = notes.map(n => `<div class="notice">${esc(n)}</div>`).join("");
     $("cond").textContent = `성인 ${p.adults}명${p.children ? `·어린이 ${p.children}명` : ""} 합계 ${deals.budget / 1e4}만원 이하, 직항, ${deals.min_stay_hours ? `현지 ${deals.min_stay_hours}시간 이상, ` : ""}${md(deals.end_date)}까지 돌아오는 항공권이에요. `;

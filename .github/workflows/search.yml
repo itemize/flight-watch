@@ -32,6 +32,8 @@ jobs:
       url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # 앞 검색을 기다렸다 시작해도 그때의 최신 기록을 받게 (기본값은 신청한 시점의 커밋이라 저장할 때 충돌)
 
       - uses: actions/setup-python@v5
         with:

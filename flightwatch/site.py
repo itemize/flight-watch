@@ -11,7 +11,7 @@ from .match import Deal, stay_hours
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "docs" / "data"
-KEEP_HOURS = 48  # 네이버가 안 될 때 이전 네이버 가격을 남겨 두는 시간, 네이버가 될 때 Kiwi.com 가격을 남겨 두는 시간
+KEEP_HOURS = 48  # 네이버가 안 될 때 이전 네이버 가격을 남겨 두는 시간, 네이버가 될 때 다른 곳 가격을 남겨 두는 시간
 
 
 def _leg(l) -> dict:
@@ -22,7 +22,7 @@ def _leg(l) -> dict:
 def deal_dict(d: Deal, origin_name: str, city: str, url: str, new: bool, now: datetime | None = None) -> dict:
     return {"origin": d.origin, "origin_name": origin_name, "dest": d.dest, "city": city, "japan": d.japan,
             "trip": d.trip.name, "depart": d.trip.depart.isoformat(), "ret": d.trip.ret.isoformat(),
-            "total": d.total, "url": url, "new": new, "source": "kiwi" if d.kiwi_url else "naver",
+            "total": d.total, "url": url, "new": new, "source": d.source,
             "checked": now.isoformat(timespec="minutes") if now else None, "out": _leg(d.out), "back": _leg(d.back)}
 
 
@@ -82,7 +82,7 @@ def load_deals(data_dir: Path = DATA_DIR) -> list[dict]:
 def write_deals(deals: list[dict], searched: set[str], now: datetime, budget: int, passengers: dict,
                 end_date: str, partial: bool, min_stay: float = 0, fallback: bool = False, data_dir: Path = DATA_DIR) -> None:
     merged = merge_deals(load_deals(data_dir), deals, searched, now.date().isoformat(), end_date, budget, min_stay)
-    merged = [d for d in merged if d.get("source") != "kiwi" or recent(d.get("checked"), now)]
+    merged = [d for d in merged if d.get("source", "naver") == "naver" or recent(d.get("checked"), now)]
     _write("deals.json", {"updated": now.isoformat(timespec="minutes"), "budget": budget,
                           "passengers": passengers, "end_date": end_date, "partial": partial, "min_stay_hours": min_stay, "fallback": fallback,
                           "deals": merged}, data_dir)

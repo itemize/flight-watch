@@ -8,6 +8,7 @@ import requests
 
 from .match import Deal
 
+SOURCES = {"kiwi": ("Kiwi 가격", "Kiwi.com"), "google": ("구글 가격", "구글 항공권")}  # 네이버가 아닌 곳: (표시, 링크 이름)
 WEEKDAY_KO = "월화수목금토일"
 MAX_LEN = 3800  # 텔레그램 한도 4096자
 SITE_URL = "https://itemize.github.io/flight-watch/"
@@ -24,12 +25,12 @@ def format_deal(d: Deal, city: str, origin_name: str, url: str, prev_total: int 
     price = lambda l: f" · {l.price:,}원" if l.price else ""
     return (
         f"{flag}<b>{html.escape(origin_name)} → {html.escape(city)}</b> · {d.trip.name}\n"
-        f"💰 <b>{d.total:,}원</b> (3인 왕복{' · Kiwi 가격' if d.kiwi_url else ''}){drop}\n"
+        f"💰 <b>{d.total:,}원</b> (3인 왕복{' · ' + SOURCES[d.source][0] if d.source in SOURCES else ''}){drop}\n"
         f"🛫 {_d(d.trip.depart)} {d.out.dep_time}→{d.out.arr_time} {html.escape(d.out.airline)} {d.out.flight_no}"
         f"{price(d.out)}\n"
         f"🛬 {_d(d.trip.ret)} {d.back.dep_time}→{d.back.arr_time} {html.escape(d.back.airline)} {d.back.flight_no}"
         f"{price(d.back)}\n"
-        f'<a href="{html.escape(url)}">{"Kiwi.com" if d.kiwi_url else "네이버 항공권"}에서 보기</a>'
+        f'<a href="{html.escape(url)}">{SOURCES[d.source][1] if d.source in SOURCES else "네이버 항공권"}에서 보기</a>'
     )
 
 
@@ -40,7 +41,7 @@ def format_listed(d: dict) -> str:
     o, b = d["out"], d["back"]
     return (
         f"{flag}<b>{html.escape(d['origin_name'])} → {html.escape(d['city'])}</b> · {html.escape(d['trip'])}\n"
-        f"{day(d['depart'])}~{day(d['ret'])} · <b>{d['total']:,}원</b>{' (Kiwi 가격)' if d.get('source') == 'kiwi' else ''}\n"
+        f"{day(d['depart'])}~{day(d['ret'])} · <b>{d['total']:,}원</b>{' (' + SOURCES[d['source']][0] + ')' if d.get('source') in SOURCES else ''}\n"
         f"{html.escape(o['airline'])} {o['flight_no']} {o['dep']} / {b['flight_no']} {b['dep']} · "
         f'<a href="{html.escape(d["url"])}">보기</a>'
     )

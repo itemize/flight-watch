@@ -20,9 +20,9 @@ from pathlib import Path
 import requests
 import yaml
 
-from . import health, kiwi, notify, schedule, site, state as st
+from . import google, health, kiwi, notify, schedule, site, state as st
 from .dates import weekend_trips
-from .naver import booking_url, search_round_trip
+from .naver import RoundTrip, booking_url, search_round_trip
 from .match import best_round_trip, sort_deals
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -72,6 +72,24 @@ def show_list(send: bool) -> int:
         for m in msgs:
             log("-" * 40 + "\n" + m)
     return 0
+
+
+def try_google(jobs, pax, delay, deadline, limit: int = 20) -> tuple[dict, str]:
+    """구글 항공권으로 왕복(편도 두 장의 합)을 조회. 연달아 PROBE 번 실패하면 막힌 것으로 보고 그만둔다."""
+    results, error, streak = {}, "", 0
+    for o, d, t in jobs[:limit]:
+        if streak >= PROBE or time.time() > deadline:
+            break
+        try:
+            dep, ret = t.depart.isoformat(), t.ret.isoformat()
+            outs = google.search_one_way(o, d, dep, pax, retries=1, delay=delay)
+            backs = google.search_one_way(d, o, ret, pax, retries=1, delay=delay)
+            url = google.round_trip_url(o, d, dep, ret, pax)
+            results[(o, d, t)] = [RoundTrip(a, b, a.price + b.price, source="google", url=url) for a in outs for b in backs]
+            streak = 0
+        except Exception as e:
+            error, streak = str(e), streak + 1
+    return results, error
 
 
 def main() -> int:
@@ -179,10 +197,9 @@ def main() -> int:
     if stats["ok"] or not stats["fail"] or not swept:
         check(jobs[PROBE:])
     else:
-        jobs = jobs[:PROBE]
         log("네이버가 응답하지 않아 나머지 조회는 건너뜀")
     pool.shutdown()
-    log(f"왕복 {len(jobs)}건 조회 ({time.time() - t0:.0f}초) | 실패 {stats['fail']}건 | 직항 없음 {stats['empty']}건")
+    log(f"왕복 {stats['ok'] + stats['fail']}건 조회 ({time.time() - t0:.0f}초) | 실패 {stats['fail']}건 | 직항 없음 {stats['empty']}건")
 
     def pick_best(o, d, t, options, limit_):
         return best_round_trip(t, o, d, options, limit_, max_dur, japan=bool(airports.get(d, {}).get("japan")),
@@ -205,17 +222,24 @@ def main() -> int:
         if not found:
             searched = set()  # 전부 0건이면 믿을 수 없는 답이므로 조회하지 않은 것으로 봄
         by_key = {}
+        # 구글도 매번 다시 시도한다. 되면 Kiwi.com 과 비교해 싼 쪽을 씀
+        g_results, g_error = try_google(jobs, pax, delay, deadline)
+        log(f"구글 {len(g_results)}건 성공" + (f" | 마지막 오류: {g_error[:200]}" if g_error else ""))
+        for job, options in g_results.items():
+            best = pick_best(*job, options, budget)
+            if best:
+                by_key[best.key] = best
         for key_, options in sw.options.items():
             k = "-".join(key_)
             if k in all_jobs and k not in searched:
                 best = pick_best(*all_jobs[k], options, budget)
-                if best:
+                if best and (k not in by_key or best.total < by_key[k].total):
                     by_key[k] = best
         show, drop = site.blend(site.load_deals(), {k: d.total for k, d in by_key.items()},
                                 {"-".join(m) for m in sw.missed}, history, now)
         deals += [by_key[k] for k in show]
         searched |= drop | show
-        log(f"네이버 대신 Kiwi.com 가격 사용: 조건 충족 {len(by_key)}건 중 {len(show)}건을 목록에 넣음")
+        log(f"네이버 대신 다른 곳 가격 사용: 조건 충족 {len(by_key)}건 중 {len(show)}건을 목록에 넣음")
     deals = sort_deals(deals)
     log(f"조건 충족 {len(deals)}건")
 
@@ -237,12 +261,12 @@ def main() -> int:
     elif fallback:
         log(f"네이버 조회 실패 — {reason}" + (f"\n예: {errors[0][:300]}" if errors else ""))
         if not args.dry_run and token and chat_id and not health.in_fallback(alert_path) and deliver(token, chat_id, [
-                "ℹ️ 네이버 항공권 조회가 안 돼서, 다시 될 때까지 Kiwi.com 가격으로 대신 알려드려요.\n"
+                "ℹ️ 네이버 항공권 조회가 안 돼서, 다시 될 때까지 Kiwi.com이나 구글 가격으로 대신 알려드려요.\n"
                 "네이버보다 비싸게 나오거나 빠지는 항공사가 있을 수 있어요."]):
             health.mark_alerted(alert_path, now, mode="kiwi")
     elif not args.dry_run:
         if health.in_fallback(alert_path) and token and chat_id:
-            deliver(token, chat_id, ["✅ 네이버 항공권 조회가 다시 돼요. Kiwi.com 가격은 차례로 네이버 가격으로 바뀌어요."])
+            deliver(token, chat_id, ["✅ 네이버 항공권 조회가 다시 돼요. 다른 곳 가격은 차례로 네이버 가격으로 바뀌어요."])
         health.clear(alert_path)
 
     state_path = Path(args.state)
@@ -250,7 +274,7 @@ def main() -> int:
     fresh = st.select_new(deals, state, float(cfg.get("renotify_drop_ratio", 0.05)))
     log(f"새 알림 대상 {len(fresh)}건")
 
-    url_of = lambda d: d.kiwi_url or booking_url(d.origin, d.dest, d.trip.depart.isoformat(), d.trip.ret.isoformat(), pax)
+    url_of = lambda d: d.url or booking_url(d.origin, d.dest, d.trip.depart.isoformat(), d.trip.ret.isoformat(), pax)
     city_of = lambda d: airports.get(d.dest, {}).get("city", d.dest)
     origin_name_of = lambda d: cfg["origins"][d.origin].get("name", d.origin)
 
@@ -284,7 +308,7 @@ def main() -> int:
             else:
                 unsent = True
                 for d in fresh:  # 다음 실행에서 바로 다시 확인하고 알리도록
-                    if not d.kiwi_url:
+                    if d.source == "naver":
                         history.pop(d.key, None)
         else:
             log("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID 없음 — 발송 생략")
