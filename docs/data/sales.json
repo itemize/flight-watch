@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T16:58+09:00",
+ "updated": "2026-12-31T01:12+09:00",
  "groups": [
   {
    "airline": "에어서울",
@@ -112,12 +112,6 @@
      "title": "트리니티항공, '우리 동네 할인' 프로모션 …부산·대구 등 출발 최대 2만원 혜택",
      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1hanRUajNQRzA3eUZkSkhnTlIzWUd4bDBfV1pMUGphQXczRVA4T0RkYjNtaFE5T0pYUkg0V0lGVWpaNV9pcjR2dkZBbWNmUVFtbVhjQ3ZqeXhuVHRJUV9HSml1RlRSc005MEE?oc=5",
      "notified": false
-    },
-    {
-     "date": "2026-12-09",
-     "title": "트리니티항공, ‘친한친구’ 고객 300명에 항공권 할인쿠폰 제공",
-     "link": null,
-     "notified": false
     }
    ]
   },
@@ -159,12 +153,6 @@
      "date": "2026-12-14",
      "title": "제주항공 웨이하이 9만6700원·싱가포르 13만2300원부터…15일 마감 두 특가",
      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1JWUEtZzMtaUtiUXowZnY1N1FkOFdTLTdESjA1ajBnUEJ3MGE1M1ZlbGJFN3E4d3JObno2N0JWTzFFU1BERU1rM0lhcmlnWUFSdDJxWEkwUGd6VE4zVFJQZFhTYlltUW03NTJqWg?oc=5",
-     "notified": true
-    },
-    {
-     "date": "2026-12-09",
-     "title": "제주항공 부산~마닐라 할인 9일 마감…50%는 세금 뺀 운임 기준",
-     "link": null,
      "notified": true
     }
    ]
