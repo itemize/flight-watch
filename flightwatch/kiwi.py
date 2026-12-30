@@ -59,13 +59,13 @@ def decode(content: bytes) -> dict:
     return data
 
 
-def query(origin, dests, trip, pax, cap) -> list[dict]:
+def query(origin, dests, trip, pax, cap, currency="KRW") -> list[dict]:
     day, nights = trip.depart.strftime("%d/%m/%Y"), (trip.ret - trip.depart).days
     args = {
         "flyFrom": origin, "flyTo": ",".join(dests), "departureDate": day, "departureDateTo": day,
         "nights_in_dst_from": nights, "nights_in_dst_to": nights,
         "adults": pax.get("adults", 1), "children": pax.get("children", 0),
-        "currency": "KRW", "max_sector_stopovers": 0, "price_to": cap,
+        "currency": currency, "max_sector_stopovers": 0, "price_to": cap,
     }
     body = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
             "params": {"name": "search-flight", "arguments": args}}

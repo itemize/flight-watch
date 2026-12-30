@@ -16,7 +16,7 @@ class Deal:
     back: Leg
     japan: bool
     fare: int = 0  # 왕복 운임 총액 (편도 가격을 따로 알 수 없을 때)
-    source: str = "naver"  # 가격을 가져온 곳: naver, kiwi, google
+    source: str = "naver"  # 가격을 가져온 곳: naver, kiwi, google, aviaseek
     url: str = ""  # 네이버가 아닐 때 예약 링크
 
     @property

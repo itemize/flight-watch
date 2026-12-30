@@ -42,7 +42,7 @@ class RoundTrip:
     out: Leg
     back: Leg
     total: int  # 전체 인원 왕복 총액 (원)
-    source: str = "naver"  # 가격을 가져온 곳: naver, kiwi, google
+    source: str = "naver"  # 가격을 가져온 곳: naver, kiwi, google, aviaseek
     url: str = ""  # 네이버가 아닐 때 예약 링크
 
 

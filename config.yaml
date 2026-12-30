@@ -47,6 +47,11 @@ max_queries_per_run: 45  # 네이버는 GitHub Actions에서 실행 한 번에 5
                          # 오래전에 본 조합부터, 예산에 가까웠던 조합을 더 자주 조회 (flightwatch/schedule.py)
 
 # Kiwi.com 으로 전체 노선×주말을 먼저 훑고, 싼 후보만 네이버로 확인 (전체를 실행마다 한 번씩 봄)
+# 네이버가 안 될 때만 쓰는 AviaSeek (하루 50건 무료라 실행마다 조금씩)
+aviaseek:
+  enabled: true
+  max_per_run: 9
+
 kiwi:
   enabled: true
   price_margin: 1.2     # 예산의 몇 배까지 후보로 볼지 (Kiwi.com 이 네이버보다 2~20% 비싸게 나옴)

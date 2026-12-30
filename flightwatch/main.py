@@ -20,7 +20,7 @@ from pathlib import Path
 import requests
 import yaml
 
-from . import google, health, kiwi, notify, schedule, site, state as st
+from . import aviaseek, google, health, kiwi, notify, schedule, site, state as st
 from .dates import weekend_trips
 from .naver import RoundTrip, booking_url, search_round_trip
 from .match import best_round_trip, sort_deals
@@ -229,6 +229,23 @@ def main() -> int:
             best = pick_best(*job, options, budget)
             if best:
                 by_key[best.key] = best
+        ac = cfg.get("aviaseek") or {}
+        if ac.get("enabled"):
+            asked_path = Path(args.state).parent / "aviaseek.json"
+            asked = {k: v for k, v in schedule.load(asked_path).items() if k in all_jobs}
+            rate = aviaseek.usd_rate(sw.options, pax, 3000)
+            keys = aviaseek.pick(prices, asked, history, now, int(ac.get("max_per_run", 9)), site.KEEP_HOURS) if rate else []
+            a_results, a_error = aviaseek.check(keys, all_jobs, pax, aviaseek.known_flights(sw.options, site.load_deals()),
+                                                rate, deadline)
+            log(f"AviaSeek {len(a_results)}/{len(keys)}건 성공 (환율 {rate and round(rate)}원)"
+                + (f" | 마지막 오류: {a_error[:200]}" if a_error else ""))
+            for k, options in a_results.items():
+                asked[k] = now.isoformat(timespec="minutes")
+                best = pick_best(*all_jobs[k], options, budget)
+                if best and (k not in by_key or best.total < by_key[k].total):
+                    by_key[k] = best
+            if not args.dry_run:
+                schedule.save(asked_path, asked)
         for key_, options in sw.options.items():
             k = "-".join(key_)
             if k in all_jobs and k not in searched:
@@ -261,7 +278,7 @@ def main() -> int:
     elif fallback:
         log(f"네이버 조회 실패 — {reason}" + (f"\n예: {errors[0][:300]}" if errors else ""))
         if not args.dry_run and token and chat_id and not health.in_fallback(alert_path) and deliver(token, chat_id, [
-                "ℹ️ 네이버 항공권 조회가 안 돼서, 다시 될 때까지 Kiwi.com이나 구글 가격으로 대신 알려드려요.\n"
+                "ℹ️ 네이버 항공권 조회가 안 돼서, 다시 될 때까지 Kiwi.com 같은 다른 곳 가격으로 대신 알려드려요.\n"
                 "네이버보다 비싸게 나오거나 빠지는 항공사가 있을 수 있어요."]):
             health.mark_alerted(alert_path, now, mode="kiwi")
     elif not args.dry_run:
