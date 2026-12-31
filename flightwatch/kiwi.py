@@ -130,9 +130,13 @@ def sweep(routes, trips, pax, cap, group=5, workers=2, tries=6, wait=1.0, deadli
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for (o, _, t), its in zip(jobs, pool.map(lambda j: run(*j), jobs)):
             for it in its:
-                k = (o, it["outbound"]["segments"][-1]["to"], str(t.depart), str(t.ret))
+                dest = it["outbound"]["segments"][-1]["to"]
+                if it["inbound"]["segments"][0]["from"] != dest or it["inbound"]["segments"][-1]["to"] != o:
+                    continue  # 목적지를 묶어 물으면 상하이로 가서 타이베이에서 돌아오는 여정도 섞여 옴
+                k = (o, dest, str(t.depart), str(t.ret))
                 out.prices[k] = min(it["price"], out.prices.get(k, float("inf")))
                 rt = to_round_trip(it)
-                if rt:
+                # 밤에 떠나 다음 날 도착하면 Kiwi.com 은 숙박을 도착일부터 세서 돌아오는 날이 하루 밀림
+                if rt and (rt.out.date, rt.back.date) == k[2:]:
                     out.options.setdefault(k, []).append(rt)
     return out
