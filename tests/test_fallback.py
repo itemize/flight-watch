@@ -86,3 +86,16 @@ def test_google_is_retried_and_stops_when_blocked(monkeypatch):
     assert (deal.total, deal.source) == (800000, "google")
     text = notify.format_deal(deal, "오사카", "인천", deal.url, None)
     assert "구글 가격" in text and "구글 항공권에서 보기" in text
+
+
+def test_sweep_drops_open_jaw_and_shifted_dates():
+    from datetime import date
+    from flightwatch.dates import Trip
+    out = seg("CJJ", "PVG", "2027-01-01T23:40:00", "2027-01-02T01:20:00")
+    rows = [itin([out], [seg("TPE", "CJJ", "2027-01-04T02:35:00", "2027-01-04T06:05:00")]),   # 다른 도시에서 돌아옴
+            itin([out], [seg("PVG", "CJJ", "2027-01-05T03:30:00", "2027-01-05T06:00:00")]),   # 하루 밀림
+            itin([out], [seg("PVG", "CJJ", "2027-01-04T03:30:00", "2027-01-04T06:00:00")])]
+    sw = kiwi.sweep([("CJJ", "PVG"), ("CJJ", "TPE")], [Trip("3박4일", date(2027, 1, 1), date(2027, 1, 4), 0)], {}, 1e6, ask=lambda *a: rows)
+    (options,) = sw.options.values()
+    assert list(sw.options) == [("CJJ", "PVG", "2027-01-01", "2027-01-04")]
+    assert {(r.back.origin, r.back.date) for r in options} == {("PVG", "2027-01-04")}

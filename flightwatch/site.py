@@ -82,6 +82,7 @@ def load_deals(data_dir: Path = DATA_DIR) -> list[dict]:
 def write_deals(deals: list[dict], searched: set[str], now: datetime, budget: int, passengers: dict,
                 end_date: str, partial: bool, min_stay: float = 0, fallback: bool = False, data_dir: Path = DATA_DIR) -> None:
     merged = merge_deals(load_deals(data_dir), deals, searched, now.date().isoformat(), end_date, budget, min_stay)
+    merged = [d for d in merged if (d["out"]["date"], d["back"]["date"]) == (d["depart"], d["ret"])]  # 날짜가 어긋난 것은 뺌
     merged = [d for d in merged if d.get("source", "naver") == "naver" or recent(d.get("checked"), now)]
     _write("deals.json", {"updated": now.isoformat(timespec="minutes"), "budget": budget,
                           "passengers": passengers, "end_date": end_date, "partial": partial, "min_stay_hours": min_stay, "fallback": fallback,

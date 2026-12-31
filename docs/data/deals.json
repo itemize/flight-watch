@@ -341,39 +341,6 @@
    }
   },
   {
-   "origin": "CJJ",
-   "origin_name": "청주",
-   "dest": "PVG",
-   "city": "상하이",
-   "japan": false,
-   "trip": "3박4일(금~월)",
-   "depart": "2027-01-01",
-   "ret": "2027-01-04",
-   "total": 787295,
-   "url": "https://kiwi.com/u/qvuxyq9unh",
-   "new": true,
-   "source": "kiwi",
-   "checked": "2027-01-01T03:50+09:00",
-   "out": {
-    "date": "2027-01-01",
-    "dep": "23:40",
-    "arr": "01:20",
-    "duration": 160,
-    "airline": "이스타항공",
-    "flight_no": "ZE821",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-01-05",
-    "dep": "02:35",
-    "arr": "06:05",
-    "duration": 150,
-    "airline": "이스타항공",
-    "flight_no": "ZE782",
-    "price": 0
-   }
-  },
-  {
    "origin": "ICN",
    "origin_name": "인천",
    "dest": "TAO",
@@ -403,105 +370,6 @@
     "duration": 90,
     "airline": "진에어",
     "flight_no": "LJ842",
-    "price": 0
-   }
-  },
-  {
-   "origin": "CJJ",
-   "origin_name": "청주",
-   "dest": "PVG",
-   "city": "상하이",
-   "japan": false,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-01-09",
-   "ret": "2027-01-11",
-   "total": 796604,
-   "url": "https://kiwi.com/u/tuc8ztsbgk",
-   "new": true,
-   "source": "kiwi",
-   "checked": "2027-01-01T03:50+09:00",
-   "out": {
-    "date": "2027-01-09",
-    "dep": "23:40",
-    "arr": "01:20",
-    "duration": 160,
-    "airline": "이스타항공",
-    "flight_no": "ZE821",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-01-12",
-    "dep": "03:30",
-    "arr": "06:00",
-    "duration": 90,
-    "airline": "이스타항공",
-    "flight_no": "ZE822",
-    "price": 0
-   }
-  },
-  {
-   "origin": "CJJ",
-   "origin_name": "청주",
-   "dest": "TPE",
-   "city": "타이베이",
-   "japan": false,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-01-09",
-   "ret": "2027-01-11",
-   "total": 874689,
-   "url": "https://kiwi.com/u/mwn24hzmw2",
-   "new": false,
-   "source": "kiwi",
-   "checked": "2027-01-01T03:50+09:00",
-   "out": {
-    "date": "2027-01-09",
-    "dep": "23:55",
-    "arr": "01:25",
-    "duration": 150,
-    "airline": "이스타항공",
-    "flight_no": "ZE781",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-01-12",
-    "dep": "03:30",
-    "arr": "06:00",
-    "duration": 90,
-    "airline": "이스타항공",
-    "flight_no": "ZE822",
-    "price": 0
-   }
-  },
-  {
-   "origin": "CJJ",
-   "origin_name": "청주",
-   "dest": "PVG",
-   "city": "상하이",
-   "japan": false,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-01-02",
-   "ret": "2027-01-04",
-   "total": 884606,
-   "url": "https://kiwi.com/u/w6hq5brshf",
-   "new": false,
-   "source": "kiwi",
-   "checked": "2027-01-01T03:50+09:00",
-   "out": {
-    "date": "2027-01-02",
-    "dep": "23:40",
-    "arr": "01:20",
-    "duration": 160,
-    "airline": "이스타항공",
-    "flight_no": "ZE821",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-01-05",
-    "dep": "02:35",
-    "arr": "06:05",
-    "duration": 150,
-    "airline": "이스타항공",
-    "flight_no": "ZE782",
     "price": 0
    }
   },
@@ -638,72 +506,6 @@
    }
   },
   {
-   "origin": "CJJ",
-   "origin_name": "청주",
-   "dest": "PVG",
-   "city": "상하이",
-   "japan": false,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-01-30",
-   "ret": "2027-02-01",
-   "total": 930309,
-   "url": "https://kiwi.com/u/7h4hq5wwu5",
-   "new": true,
-   "source": "kiwi",
-   "checked": "2027-01-01T03:50+09:00",
-   "out": {
-    "date": "2027-01-30",
-    "dep": "23:40",
-    "arr": "01:20",
-    "duration": 160,
-    "airline": "이스타항공",
-    "flight_no": "ZE821",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-02-02",
-    "dep": "03:30",
-    "arr": "06:00",
-    "duration": 90,
-    "airline": "이스타항공",
-    "flight_no": "ZE822",
-    "price": 0
-   }
-  },
-  {
-   "origin": "CJJ",
-   "origin_name": "청주",
-   "dest": "PVG",
-   "city": "상하이",
-   "japan": false,
-   "trip": "3박4일(금~월)",
-   "depart": "2027-01-29",
-   "ret": "2027-02-01",
-   "total": 931371,
-   "url": "https://kiwi.com/u/62n43b3fps",
-   "new": true,
-   "source": "kiwi",
-   "checked": "2027-01-01T03:50+09:00",
-   "out": {
-    "date": "2027-01-29",
-    "dep": "23:40",
-    "arr": "01:20",
-    "duration": 160,
-    "airline": "이스타항공",
-    "flight_no": "ZE821",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-02-02",
-    "dep": "03:30",
-    "arr": "06:00",
-    "duration": 90,
-    "airline": "이스타항공",
-    "flight_no": "ZE822",
-    "price": 0
-   }
-  },
-  {
    "origin": "ICN",
    "origin_name": "인천",
    "dest": "PEK",
@@ -836,39 +638,6 @@
    }
   },
   {
-   "origin": "CJJ",
-   "origin_name": "청주",
-   "dest": "PVG",
-   "city": "상하이",
-   "japan": false,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-01-23",
-   "ret": "2027-01-25",
-   "total": 963643,
-   "url": "https://kiwi.com/u/ntrxwww5vy",
-   "new": false,
-   "source": "kiwi",
-   "checked": "2027-01-01T03:50+09:00",
-   "out": {
-    "date": "2027-01-23",
-    "dep": "23:40",
-    "arr": "01:20",
-    "duration": 160,
-    "airline": "이스타항공",
-    "flight_no": "ZE821",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-01-26",
-    "dep": "03:30",
-    "arr": "06:00",
-    "duration": 90,
-    "airline": "이스타항공",
-    "flight_no": "ZE822",
-    "price": 0
-   }
-  },
-  {
    "origin": "ICN",
    "origin_name": "인천",
    "dest": "TAO",
@@ -931,39 +700,6 @@
     "duration": 130,
     "airline": "춘추 항공",
     "flight_no": "9C7049",
-    "price": 0
-   }
-  },
-  {
-   "origin": "CJJ",
-   "origin_name": "청주",
-   "dest": "TPE",
-   "city": "타이베이",
-   "japan": false,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-01-16",
-   "ret": "2027-01-18",
-   "total": 972514,
-   "url": "https://kiwi.com/u/mxrx4ckgc5",
-   "new": true,
-   "source": "kiwi",
-   "checked": "2027-01-01T03:50+09:00",
-   "out": {
-    "date": "2027-01-16",
-    "dep": "23:55",
-    "arr": "01:25",
-    "duration": 150,
-    "airline": "이스타항공",
-    "flight_no": "ZE781",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-01-19",
-    "dep": "03:30",
-    "arr": "06:00",
-    "duration": 90,
-    "airline": "이스타항공",
-    "flight_no": "ZE822",
     "price": 0
    }
   },
@@ -1135,39 +871,6 @@
   {
    "origin": "ICN",
    "origin_name": "인천",
-   "dest": "HND",
-   "city": "도쿄(하네다)",
-   "japan": true,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-01-30",
-   "ret": "2027-02-01",
-   "total": 992126,
-   "url": "https://kiwi.com/u/xsnpqh88ru",
-   "new": false,
-   "source": "kiwi",
-   "checked": "2026-12-31T20:05+09:00",
-   "out": {
-    "date": "2027-01-30",
-    "dep": "22:50",
-    "arr": "00:55",
-    "duration": 125,
-    "airline": "피치항공",
-    "flight_no": "MM808",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-02-02",
-    "dep": "07:40",
-    "arr": "09:45",
-    "duration": 125,
-    "airline": "피치항공",
-    "flight_no": "MM701",
-    "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
    "dest": "DLC",
    "city": "다롄",
    "japan": false,
@@ -1195,39 +898,6 @@
     "duration": 85,
     "airline": "중국남방항공",
     "flight_no": "CZ675",
-    "price": 0
-   }
-  },
-  {
-   "origin": "CJJ",
-   "origin_name": "청주",
-   "dest": "TPE",
-   "city": "타이베이",
-   "japan": false,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-02-20",
-   "ret": "2027-02-22",
-   "total": 862383,
-   "url": "https://kiwi.com/u/bg4p6bqkt5",
-   "new": false,
-   "source": "kiwi",
-   "checked": "2026-12-31T20:05+09:00",
-   "out": {
-    "date": "2027-02-20",
-    "dep": "23:55",
-    "arr": "01:25",
-    "duration": 150,
-    "airline": "이스타항공",
-    "flight_no": "ZE781",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-02-23",
-    "dep": "02:35",
-    "arr": "06:05",
-    "duration": 150,
-    "airline": "이스타항공",
-    "flight_no": "ZE782",
     "price": 0
    }
   },
@@ -1261,39 +931,6 @@
     "duration": 90,
     "airline": "진에어",
     "flight_no": "LJ842",
-    "price": 0
-   }
-  },
-  {
-   "origin": "CJJ",
-   "origin_name": "청주",
-   "dest": "PVG",
-   "city": "상하이",
-   "japan": false,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-02-20",
-   "ret": "2027-02-22",
-   "total": 933055,
-   "url": "https://kiwi.com/u/qs6wm4hv9y",
-   "new": false,
-   "source": "kiwi",
-   "checked": "2026-12-31T20:05+09:00",
-   "out": {
-    "date": "2027-02-20",
-    "dep": "23:40",
-    "arr": "01:20",
-    "duration": 160,
-    "airline": "이스타항공",
-    "flight_no": "ZE821",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-02-23",
-    "dep": "02:35",
-    "arr": "06:05",
-    "duration": 150,
-    "airline": "이스타항공",
-    "flight_no": "ZE782",
     "price": 0
    }
   },
