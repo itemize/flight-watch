@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:05+09:00",
+ "updated": "2027-01-01T08:17+09:00",
  "groups": [
   {
    "airline": "에어서울",
@@ -20,12 +20,6 @@
     {
      "date": "2026-12-11",
      "title": "에어서울, 인천~다카마쓰 연말연시 특가 프로모션 진행",
-     "link": null,
-     "notified": false
-    },
-    {
-     "date": "2026-12-10",
-     "title": "에어서울, 다카마쓰 편도 8만9200원부터…특가에도 수하물 15kg 무료",
      "link": null,
      "notified": false
     }
@@ -166,18 +160,6 @@
      "title": "제주항공 웨이하이 9만6700원·싱가포르 13만2300원부터…15일 마감 두 특가",
      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1JWUEtZzMtaUtiUXowZnY1N1FkOFdTLTdESjA1ajBnUEJ3MGE1M1ZlbGJFN3E4d3JObno2N0JWTzFFU1BERU1rM0lhcmlnWUFSdDJxWEkwUGd6VE4zVFJQZFhTYlltUW03NTJqWg?oc=5",
      "notified": true
-    }
-   ]
-  },
-  {
-   "airline": "에어프레미아",
-   "star": false,
-   "items": [
-    {
-     "date": "2026-12-10",
-     "title": "에어프레미아, 한국행 항공권 할인",
-     "link": null,
-     "notified": false
     }
    ]
   }
