@@ -81,10 +81,10 @@ Actions 탭 → **항공권 검색** → Run workflow. `budget`에 `3000000`처�
 AviaSeek(하루 50건 무료, 달러 가격을 환산)은 실행마다 9건씩, Kiwi.com 가격이 예산의 1.2배 이하인 후보를 물어본 지 오래된 순서로 확인합니다(`config.yaml`의 `aviaseek:`, `kiwi.price_margin`). 조회에 실패한 후보도 물어본 것으로 쳐서 뒤로 보냅니다. 후보가 200개쯤이면 한 바퀴 도는 데 엿새쯤 걸립니다. 구글 가격은 집 PC 가 확인해 올린 것을 씁니다(아래).
 
 ## 구글 가격 확인 (집 PC)
-Actions 검색이 Kiwi.com 으로 추린 후보(`state/candidates.json`)를 PC 가 구글 왕복 검색으로 확인해 `state/google_deals.json` 에 올립니다. 기존 목록보다 싸거나 새로 찾은 조합은 이때 웹페이지 목록에도 바로 넣어 올려서 1~2분 뒤 웹페이지에 보입니다("Google" 표시). Chrome 으로 확인했는데 조건에 맞는 조합이 없으면 목록에 있던 이전 구글 가격을 뺍니다. 텔레그램 알림은 다음 Actions 검색이 보내고, 그 검색은 12시간(`google.fresh_hours`) 안에 확인된 구글 가격을 Kiwi.com·AviaSeek 과 비교해 싼 쪽을 씁니다. 어느 브랜치에서 돌리든 `main` 에서 받고 `main` 에 올립니다.
+Actions 검색이 Kiwi.com 으로 추린 후보(`state/candidates.json`)를 PC 가 구글 왕복 검색으로 확인해 `state/google_deals.json` 에 올립니다. 기존 목록보다 싸거나 새로 찾은 조합은 이때 웹페이지 목록에도 바로 넣어 올려서 1~2분 뒤 웹페이지에 보입니다("Google" 표시). Chrome 으로 확인했는데 조건에 맞는 조합이 없으면 목록에 있던 이전 구글 가격을 뺍니다. 텔레그램 알림은 다음 Actions 검색이 보내고, 그 검색은 12시간(`google.fresh_hours`) 안에 확인된 구글 가격을 Kiwi.com·AviaSeek 과 비교해 싼 쪽을 씁니다. 저장소 폴더가 어느 브랜치에 있든, 고치던 파일이 있든 상관없이 `main` 의 기록을 읽고 `main` 에 올립니다. 올리는 일은 `.git` 안에 따로 풀어 둔 `main` 사본에서 하므로 작업 중인 브랜치와 파일은 건드리지 않고, 푸시 안 한 커밋이 딸려 올라가지도 않습니다. 그래서 올린 가격을 이 폴더에서 보려면 `git pull` 을 해야 합니다.
 ```bash
 pip install -r requirements-pc.txt     # 한 번만. Chrome 이 설치돼 있어야 함
-python -m flightwatch.gcheck           # git pull → 확인 → commit → push
+python -m flightwatch.gcheck           # main 받기 → 확인 → commit → push
 python -m flightwatch.gcheck --method fast-flights --limit 200   # Chrome 없이 전체 후보 (2~3분)
 python -m flightwatch.gcheck --no-push --limit 5   # 시험: 저장소에 올리지 않음
 ```

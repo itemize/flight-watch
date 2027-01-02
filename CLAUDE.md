@@ -25,7 +25,7 @@ python -m http.server 8765 -d docs                                   # 웹페이
 - 로컬 가상환경은 `.venv` (Windows: `.venv/Scripts/python`). 린터·빌드 단계는 없다.
 - Windows 콘솔(cp949)에서는 `₩` 등을 찍다 죽으므로 `PYTHONIOENCODING=utf-8` 을 붙인다.
 - `--dry-run` 이어도 Kiwi.com·AviaSeek 에는 실제로 묻는다. AviaSeek 은 IP 당 하루 50건 제한이 있다.
-- `gcheck` 를 `--no-push` 없이 돌리면 `main` 을 받아 커밋·푸시까지 한다.
+- `gcheck` 를 `--no-push` 없이 돌리면 `main` 에 커밋·푸시까지 한다. 이 폴더가 아니라 `.git/gcheck-main` 에 풀어 둔 `origin/main` 사본(`gcheck.main_copy`, git worktree)에서 읽고 고치고 올리므로, 이 폴더의 브랜치·푸시 안 한 커밋·고치던 파일은 건드리지 않는다. `--no-push` 는 이 폴더의 파일을 고친다.
 
 ## 구조
 

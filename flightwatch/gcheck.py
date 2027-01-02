@@ -5,8 +5,8 @@ Google 은 GitHub Actions 같은 서버에서 온 조회를 거절해서, 구글
 웹페이지 목록(docs/data/deals.json)에는 이때 바로 넣어 올리고, 텔레그램 알림은 1시간마다 도는 Actions 검색(main.py)이
 그 가격을 다시 읽으면서 보낸다.
 
-  python -m flightwatch.gcheck              # 확인 + 저장소(main)에 올리기 (git pull → 확인 → commit → push)
-  python -m flightwatch.gcheck --no-push    # 확인만 하고 파일만 고침
+  python -m flightwatch.gcheck              # 확인 + 저장소(main)에 올리기
+  python -m flightwatch.gcheck --no-push    # 확인만 하고 이 폴더의 파일만 고침
   python -m flightwatch.gcheck --limit 5 --no-push
   python -m flightwatch.gcheck --method fast-flights --limit 200 --minutes 40   # Chrome 없이 전체 후보를 한 번에
 
@@ -14,6 +14,8 @@ Google 은 GitHub Actions 같은 서버에서 온 조회를 거절해서, 구글
 - 기록: state/google.json (언제 물어봤는지, 실패 포함), state/google_deals.json (받은 왕복 조합). 이 두 파일은 PC 만 고친다
 - docs/data/deals.json 은 Actions 검색도 고친다. 그쪽이 먼저 올렸으면 받아서 다시 넣고, 겹치면 Actions 쪽 목록이 남는다
   (그때 빠진 구글 가격은 다음 Actions 검색이 state/google_deals.json 에서 다시 넣는다)
+- 올릴 때는 이 폴더가 아니라 origin/main 을 따로 풀어 둔 사본(main_copy)에서 읽고 고치고 커밋한다.
+  이 폴더에서 어느 브랜치로 무엇을 하고 있든 건드리지 않고, 푸시 안 한 커밋이 main 에 딸려 올라가지도 않는다
 """
 
 import argparse
@@ -37,7 +39,7 @@ ROOT = Path(__file__).resolve().parent.parent
 KST = timezone(timedelta(hours=9))
 PROBE = 3  # 연달아 이만큼 실패하면 막힌 것으로 보고 그만둠
 KEEP = 3   # 조합마다 남겨 둘 왕복 조합 수 (싼 순)
-BRANCH = "main"  # Actions 검색과 웹페이지가 읽는 브랜치. 어느 브랜치에서 돌리든 여기서 받고 여기에 올린다
+BRANCH = "main"  # Actions 검색과 웹페이지가 읽는 브랜치. 이 폴더가 어느 브랜치든 여기서 받고 여기에 올린다
 FILES = ["state/google.json", "state/google_deals.json", "docs/data/deals.json"]  # PC 가 고쳐 올리는 파일
 
 
@@ -151,11 +153,28 @@ def full_answers(store: dict) -> dict[str, str]:
     return {k: e["at"] for k, e in store.items() if isinstance(e, dict) and e.get("full") and e.get("at")}
 
 
-def git(*args: str) -> bool:
-    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+def git(*args: str, cwd: Path | None = None) -> bool:
+    r = subprocess.run(["git", *args], cwd=cwd or ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode:
         print(f"git {' '.join(args)} 실패: {(r.stderr or r.stdout).strip()[:300]}", flush=True)
     return r.returncode == 0
+
+
+def main_copy() -> Path | None:
+    """origin/main 의 최신 내용을 풀어 둔 사본 폴더 (없으면 만든다). 실패하면 None.
+
+    .git 안에 두는 별도 작업 폴더(git worktree)다. 여기서만 커밋하고 푸시하므로, 저장소 폴더에서
+    다른 브랜치로 작업 중이어도 그 브랜치와 고치던 파일은 그대로이고, 올라가는 것은 구글 가격 커밋 하나뿐이다.
+    이 사본은 gcheck 만 쓰며, 부를 때마다 origin/main 과 똑같이 되돌린다.
+    """
+    r = subprocess.run(["git", "rev-parse", "--git-common-dir"], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode or not git("fetch", "-q", "origin", BRANCH):
+        return None
+    copy = (ROOT / r.stdout.strip()).resolve() / "gcheck-main"
+    if not (copy / ".git").exists():
+        git("worktree", "prune")  # 폴더만 지워진 옛 기록 정리
+        return copy if git("worktree", "add", "-q", "--detach", str(copy), f"origin/{BRANCH}") else None
+    return copy if git("reset", "-q", "--hard", f"origin/{BRANCH}", cwd=copy) else None
 
 
 def apply_to_page(results: dict, cfg: dict, now: datetime, data_dir: Path = site.DATA_DIR, full: set = frozenset()) -> int:
@@ -196,36 +215,40 @@ def apply_to_page(results: dict, cfg: dict, now: datetime, data_dir: Path = site
 
 
 def publish(write) -> bool:
-    """최신 저장소 위에 write() 로 파일을 고쳐 올린다. Actions 가 그사이 먼저 올렸으면 받아서 다시 고친다."""
+    """main 사본을 최신으로 맞춘 뒤 write() 로 파일을 고쳐 올린다. Actions 가 그사이 먼저 올렸으면 다시 맞추고 다시 고친다."""
     for _ in range(3):
-        if not git("pull", "--rebase", "--autostash", "-q", "origin", BRANCH):
+        copy = main_copy()  # 앞 시도에서 만든 커밋도 여기서 버려진다
+        if copy is None:
             return False
         write()
-        git("add", *FILES)
-        if not subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode:
+        git("add", *FILES, cwd=copy)
+        if not subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=copy).returncode:
             return True  # 바뀐 것이 없음
-        if not git("commit", "-q", "-m", "구글 가격 갱신"):
+        if not git("commit", "-q", "-m", "구글 가격 갱신", cwd=copy):
             return False
-        if git("push", "-q", "origin", f"HEAD:{BRANCH}"):
+        if git("push", "-q", "origin", f"HEAD:{BRANCH}", cwd=copy):
             return True
-        git("reset", "-q", "--mixed", "HEAD~1")  # 방금 커밋만 되돌리고, 우리가 고친 세 파일을 받은 상태로 돌려 다시 시도
-        git("checkout", "--", *FILES)
     return False
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=str(ROOT / "config.yaml"))
-    ap.add_argument("--state-dir", default=str(ROOT / "state"))
+    ap.add_argument("--state-dir", default=str(ROOT / "state"), help="--no-push 일 때 읽고 쓸 기록 폴더 (올릴 때는 main 사본을 씀)")
     ap.add_argument("--limit", type=int, help="확인할 왕복 건수 (기본: config 의 google.max_per_run)")
     ap.add_argument("--method", choices=google.METHODS, help="구글을 읽는 방법 (기본: config 의 google.method)")
     ap.add_argument("--workers", type=int, help="fast-flights 조회를 동시에 몇 개 보낼지 (기본: config 의 google.workers)")
     ap.add_argument("--minutes", type=float, help="최대 시간(분) (기본: config 의 google.time_budget_min)")
-    ap.add_argument("--no-push", action="store_true", help="저장소에 올리지 않음 (git 을 건드리지 않음)")
+    ap.add_argument("--no-push", action="store_true", help="저장소에 올리지 않고 이 폴더의 파일만 고침 (git 을 건드리지 않음)")
     args = ap.parse_args()
     push = not args.no_push
-    if push and not git("pull", "--rebase", "--autostash", "-q", "origin", BRANCH):
-        return 1
+    # 올릴 때는 main 사본의 기록을 읽고 고친다. 이 폴더는 다른 브랜치이거나 고치는 중일 수 있다
+    state, data_dir = Path(args.state_dir), site.DATA_DIR
+    if push:
+        copy = main_copy()
+        if copy is None:
+            return 1
+        state, data_dir = copy / "state", copy / "docs" / "data"
 
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
     gc = cfg.get("google") or {}
@@ -236,7 +259,6 @@ def main() -> int:
     jobs = {schedule.key(o, d, t.depart, t.ret): (o, d, t)
             for t in weekend_trips(now.date(), end, cfg["trips"])
             for o, oc in cfg["origins"].items() for d in oc["destinations"]}
-    state = Path(args.state_dir)
     prices = {k: v for k, v in schedule.load(state / "candidates.json").items() if k in jobs}
     if not prices:
         print("후보 없음 (state/candidates.json 은 Actions 검색이 만든다)", flush=True)
@@ -256,7 +278,7 @@ def main() -> int:
     if not results and not failed:
         return 1
 
-    def write():  # 저장소를 새로 받은 뒤에 다시 불릴 수 있어서, 파일은 그때마다 새로 읽는다
+    def write():  # main 사본을 새로 맞춘 뒤에 다시 불릴 수 있어서, 파일은 그때마다 새로 읽는다
         stamp = now.isoformat(timespec="minutes")
         asked = {k: v for k, v in schedule.load(state / "google.json").items() if k in jobs}
         store = {k: v for k, v in schedule.load(state / "google_deals.json").items() if k in jobs}
@@ -270,7 +292,7 @@ def main() -> int:
         schedule.save(state / "google.json", asked)
         schedule.save(state / "google_deals.json", store)
         if gc.get("enabled", True):
-            print(f"웹페이지 목록에 {apply_to_page(results, cfg, now, full=full)}건 반영", flush=True)
+            print(f"웹페이지 목록에 {apply_to_page(results, cfg, now, data_dir, full=full)}건 반영", flush=True)
 
     if not push:
         write()
