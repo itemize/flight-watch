@@ -124,8 +124,8 @@ def main() -> int:
     sw = kiwi.sweep(routes, trips, pax, cap=int(budget * float(kc.get("price_margin", 1.2))),
                     deadline=t0 + float(kc.get("time_budget_min", 8)) * 60)
     prices = {k: round(price) for (o, d, dep, ret), price in sw.prices.items() if (k := f"{o}-{d}-{dep}-{ret}") in all_jobs}
-    log(f"Kiwi.com 훑기 ({time.time() - t0:.0f}초, 호출 {sw.calls}번) | 묶음 {sw.total}개 중 실패 {sw.failed}개 | 후보 {len(prices)}개")
-    reason = health.problem(sw.total - sw.failed, sw.failed, len(sw.options))  # 훑기를 못 믿으면 이전 목록을 그대로 둔다
+    log(f"Kiwi.com 훑기 ({time.time() - t0:.0f}초, 호출 {sw.calls}번) | 묶음 {sw.total}개 중 실패 {sw.failed}개, 시간 부족 {sw.skipped}개 | 후보 {len(prices)}개")
+    reason = health.problem(sw.total - sw.failed - sw.skipped, sw.failed, len(sw.options), skipped=sw.skipped)  # 훑기를 못 믿으면 이전 목록을 그대로 둔다
 
     deals, searched = [], set()
     if reason is None:
@@ -181,7 +181,7 @@ def main() -> int:
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "")
 
-    # Kiwi.com 훑기가 고장 난 듯하면 경고 (하루 한 번) — 대부분 실패했거나, 성공했는데 항공편이 하나도 없을 때
+    # Kiwi.com 훑기를 믿을 수 없으면 경고 (하루 한 번) — 절반 넘게 실패했거나 시간이 모자랐거나, 성공했는데 항공편이 하나도 없을 때
     broken = reason is not None
     alert_path = state_dir / "alert.json"
     if broken:
@@ -205,7 +205,7 @@ def main() -> int:
     # 웹페이지용 목록: 이번에 답을 받은 일정만 갱신 (고장 난 실행은 이전 목록 유지)
     if not args.dry_run and not broken:
         site.write_deals([site.deal_dict(d, origin_name_of(d), city_of(d), url_of(d), d in fresh, now) for d in deals],
-                         searched, datetime.now(KST), budget, pax, end.isoformat(), partial=sw.failed > 0,
+                         searched, datetime.now(KST), budget, pax, end.isoformat(), partial=sw.failed + sw.skipped > 0,
                          min_stay=min_stay)
 
     unsent = False

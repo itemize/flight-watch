@@ -1,4 +1,6 @@
 fast-flights==3.1.0
+primp          # google.py 가 직접 씀 (fast-flights 와 같은 요청을 보내려고)
+selectolax     # google.py 가 직접 씀 (검색 페이지에서 결과 꺼내기)
 typing_extensions>=4.12
 pyyaml>=6.0
 requests>=2.32

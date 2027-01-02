@@ -40,7 +40,8 @@ class Sweep:
     options: dict = field(default_factory=dict)  # {같은 키: [RoundTrip, ...]}
     missed: set = field(default_factory=set)     # 답을 못 받은 키
     calls: int = 0
-    failed: int = 0   # 끝내 답을 못 받은 묶음 수
+    failed: int = 0   # 끝내 답을 못 받은 묶음 수 (오류)
+    skipped: int = 0  # 시간이 다 돼서 묻지 못했거나 다시 묻기를 그만둔 묶음 수
     total: int = 0    # 답을 받아야 했던 묶음 수
 
 
@@ -115,7 +116,10 @@ def sweep(routes, trips, pax, cap, group=5, workers=2, tries=6, wait=1.0, deadli
         out.total += 1
         its = fetch(o, dests, trip)
         if its is None:
-            out.failed += 1
+            if deadline and time.time() > deadline:  # 고장이 아니라 시간이 모자란 것
+                out.skipped += 1
+            else:
+                out.failed += 1
             out.missed.update((o, d, str(trip.depart), str(trip.ret)) for d in dests)
             return []
         if len(its) >= PAGE and len(dests) > 1:

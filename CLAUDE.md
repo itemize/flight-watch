@@ -11,6 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 pip install -r requirements.txt        # Actions 와 같은 환경
 pip install -r requirements-pc.txt     # + Playwright (구글을 Chrome 으로 확인할 때만)
+pip install -r requirements-dev.txt    # + pytest
 
 pytest                                 # 전체 (네트워크를 쓰지 않음)
 pytest tests/test_fallback.py          # 파일 하나
