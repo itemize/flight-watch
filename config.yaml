@@ -12,7 +12,7 @@ passengers:
 budget_krw: 1000000
 
 # 직항만 검색. 편도 최대 비행시간 (분, 0이면 제한 없음)
-max_duration_minutes: 0
+max_duration_minutes: 420
 
 # 가는 편과 오는 편을 같은 항공사로만 조합
 same_airline: true
@@ -29,8 +29,14 @@ trips:
   - name: "2박3일(토~월)"
     depart_weekday: sat
     nights: 2
+  - name: "3박4일(목~일)"
+    depart_weekday: thu
+    nights: 3
   - name: "3박4일(금~월)"
     depart_weekday: fri
+    nights: 3
+  - name: "3박4일(토~화)"
+    depart_weekday: sat
     nights: 3
 
 # 이미 알린 항공편은 이 비율 이상 싸졌을 때만 다시 알림
@@ -83,14 +89,13 @@ origins:
       TPE, KHH, RMQ, HKG, MFM, UBN,
       # 중국
       PVG, TAO, PEK, DLC, PKX, CAN, SZX, HGH, NKG, TSN, TNA, YNT, WEH, SHE, CGQ, HRB, YNJ, XIY, TFU, CKG, KMG,
-      XMN, FOC, CSX, WUH, CGO, WUX, HAK, DYG, HFE, NGB, WNZ, SJW, YTY, YNZ,
+      XMN, FOC, CSX, WUH, CGO, WUX, HAK,   # 주 4회 이하인 중국 노선은 넣지 않는다
       # 동남아·괌·사이판
       DAD, HAN, SGN, CXR, PQC, HPH, BKK, CNX, HKT, MNL, CEB, CRK, TAG, KLO, BKI, KUL, SIN, VTE, KTI, RGN, BWN,
       MDC, BTH, CGK, DPS, GUM, SPN]
   CJJ:
     name: 청주
-    destinations: [NRT, KIX, NGO, FUK, CTS, OKA, KMJ, KKJ, HIJ, MYJ, UKB, OBO, TPE, PVG, TAO, XMN, KMG, YNJ,
-                   DAD, CXR, CRK]
+    destinations: [NRT, KIX, NGO, FUK, CTS, OKA, KMJ, KKJ, HIJ, MYJ, UKB, OBO, TPE, PVG, DAD, CXR, CRK]
 
 # 공항 정보: 도시명, 일본 여부 (일본이 알림 상단에 표시됨)
 airports:
@@ -157,13 +162,6 @@ airports:
   CGO: {city: 정저우, japan: false}
   WUX: {city: 우시, japan: false}
   HAK: {city: 하이커우, japan: false}
-  DYG: {city: 장자제, japan: false}
-  HFE: {city: 허페이, japan: false}
-  NGB: {city: 닝보, japan: false}
-  WNZ: {city: 원저우, japan: false}
-  SJW: {city: 스자좡, japan: false}
-  YTY: {city: 양저우, japan: false}
-  YNZ: {city: 옌청, japan: false}
   DAD: {city: 다낭, japan: false}
   HAN: {city: 하노이, japan: false}
   SGN: {city: 호찌민, japan: false}
