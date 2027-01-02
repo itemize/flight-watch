@@ -238,6 +238,7 @@ const time = l => `${l.dep}~${l.arr < l.dep ? "다음날 " : ""}${l.arr}`;
 const STALE_HOURS = 48; // 확인한 지 이보다 오래된 가격은 흐리게
 const age = d => d.checked ? (Date.now() - new Date(d.checked)) / 36e5 : Infinity; // 가격을 확인한 지 몇 시간
 const stale = d => age(d) > STALE_HOURS;
+const left = d => new Date(`${d.out.date}T${d.out.dep}:00+09:00`) <= Date.now(); // 가는 편이 이미 떠남 (출발지는 한국 시각)
 const ageText = d => { const h = age(d); return h === Infinity ? "확인 시각 모름" : h < 1 ? "방금 확인" : h < 48 ? `${Math.floor(h)}시간 전 확인` : `${Math.floor(h / 24)}일 전 확인`; };
 const ageLabel = d => `<span class="age${stale(d) ? " late" : ""}">${ageText(d)}</span>`; // 확인 시각은 색으로 구분 (오래됐으면 붉게)
 const cheapest = ds => ds.reduce((a, b) => (b.total < a.total ? b : a));
@@ -506,6 +507,7 @@ async function refresh() {
   const [deals, sales] = await Promise.all([load("deals"), load("sales")]);
   SALES = sales ?? SALES;
   if (deals) {
+    deals.deals = deals.deals.filter(d => !left(d)); // 목록은 몇 시간 전 것일 수 있어서 그사이 떠난 편을 뺌
     DEALS = deals; loadedAt = Date.now();
     state.cities.forEach(c => deals.deals.some(d => d.dest === c) || state.cities.delete(c)); // 새 목록에서 사라진 선택은 지움
     if (!deals.deals.some(d => sat(d.depart) === state.week)) state.week = null;

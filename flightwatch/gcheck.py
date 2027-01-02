@@ -11,7 +11,7 @@ Google 은 GitHub Actions 같은 서버에서 온 조회를 거절해서, 구글
   python -m flightwatch.gcheck --method fast-flights --limit 200 --minutes 40   # Chrome 없이 전체 후보를 한 번에
 
 - 무엇을 확인할지: Actions 검색이 Kiwi.com 으로 추린 후보(state/candidates.json) 중 확인한 지 오래된 것부터
-- 기록: state/google.json (언제 물어봤는지), state/google_deals.json (받은 왕복 조합). 이 두 파일은 PC 만 고친다
+- 기록: state/google.json (언제 물어봤는지, 실패 포함), state/google_deals.json (받은 왕복 조합). 이 두 파일은 PC 만 고친다
 - docs/data/deals.json 은 Actions 검색도 고친다. 그쪽이 먼저 올렸으면 받아서 다시 넣고, 겹치면 Actions 쪽 목록이 남는다
   (그때 빠진 구글 가격은 다음 Actions 검색이 state/google_deals.json 에서 다시 넣는다)
 """
@@ -31,7 +31,7 @@ import yaml
 
 from . import aviaseek, google, schedule, site
 from .dates import weekend_trips
-from .match import RoundTrip, best_round_trip
+from .match import RoundTrip, best_round_trip, departed
 
 ROOT = Path(__file__).resolve().parent.parent
 KST = timezone(timedelta(hours=9))
@@ -42,17 +42,25 @@ FILES = ["state/google.json", "state/google_deals.json", "docs/data/deals.json"]
 
 
 def try_google(jobs, pax, delay, deadline, limit: int = 20, cap: int | None = None, max_dur: int | None = None,
-               workers: int = 1, report=None) -> tuple[dict, str]:
+               workers: int = 1, report=None, full: set | None = None, failed: set | None = None) -> tuple[dict, str]:
     """구글 항공권 왕복 검색. 연달아 PROBE 번 실패하면 막힌 것으로 보고 그만둔다.
 
     cap(예산)을 넘는 가는 편은 오는 편을 받아 오지 않는다 (그 조합은 빈 목록).
     workers 가 2 이상이면 fast-flights 조회를 그만큼 동시에 보낸다 (3개까지는 거절이 늘지 않았다).
     Chrome 은 한 번에 하나만 쓸 수 있어서, auto 방식이면 fast-flights 로 못 찾은 조합만 그 뒤에 차례로 다시 묻는다.
     report(글) 를 주면 10% 마다 진행 상황을 알린다.
+    full 을 주면 Chrome 으로 끝까지 확인한 조합을 담는다. fast-flights 는 일부 항공편만 보므로 거기서 못 찾은 것은
+    없다는 뜻이 아니지만, Chrome 이 답한 것은 그 조합의 전부라 이전 구글 가격을 지워도 된다.
+    failed 를 주면 거절·오류로 답을 못 받은 조합을 담는다 (접속 위치 때문에 막힌 것은 그 조합 탓이 아니라 담지 않는다).
     """
     results, lock = {}, threading.Lock()
     st = {"error": "", "streak": 0, "stop": False}
     ok_out = (lambda leg: leg.duration <= max_dur) if max_dur else None
+    ways = google._ways()
+
+    def note(box, job, on=True):
+        if box is not None:
+            box.add(job) if on else box.discard(job)
 
     def ask(job, how=None) -> bool:
         """한 건 조회해 results 에 넣는다. 조합을 찾았으면 True."""
@@ -69,17 +77,24 @@ def try_google(jobs, pax, delay, deadline, limit: int = 20, cap: int | None = No
                 results[job] = [RoundTrip(replace(a, price=0), replace(b, price=0), total, source="google", url=url)
                                 for a, b, total in combos]
                 st["streak"] = 0
+                # 방법을 정해 물었으면 그 방법이, 아니면(차례로 써 봄) 못 찾았을 때만 마지막 방법이 답한 것
+                note(full, job, (how or (ways[-1] if not combos or len(ways) == 1 else "")) == "browser")
+                note(failed, job, False)
             return bool(combos)
         except google.EmptyResult as e:
             with lock:  # 항공편(또는 3인 좌석)이 없는 날. 조회 자체는 된 것이라 막힌 것으로 세지 않는다
                 results.setdefault(job, [])
                 st["error"], st["streak"] = str(e), 0
+                note(full, job, (how or ways[-1]) == "browser")
+                note(failed, job, False)
         except google.Blocked as e:
             with lock:  # 접속 위치 때문에 막힌 것이라 더 물어도 같다
                 st["error"], st["stop"] = str(e), True
         except Exception as e:
             with lock:
                 st["error"], st["streak"] = str(e), st["streak"] + 1
+                if job not in results:  # fast-flights 로는 답을 받았는데 Chrome 만 실패한 것은 실패로 적지 않는다
+                    note(failed, job)
         return False
 
     def run(label, batch, how, pool=None) -> list[bool]:
@@ -98,7 +113,6 @@ def try_google(jobs, pax, delay, deadline, limit: int = 20, cap: int | None = No
 
     jobs = jobs[:limit]
     try:
-        ways = google._ways()
         if workers > 1 and ways[0] == "fast-flights":
             with ThreadPoolExecutor(workers) as pool:
                 found = run("구글 확인", jobs, "fast-flights", pool)
@@ -132,6 +146,11 @@ def fresh(store: dict, now: datetime, hours: float) -> dict[str, list[RoundTrip]
     return out
 
 
+def full_answers(store: dict) -> dict[str, str]:
+    """Chrome 으로 끝까지 확인한 조합의 {키: 확인한 시각}. 이보다 먼저 확인한 구글 가격은 목록에서 바꾸거나 뺀다."""
+    return {k: e["at"] for k, e in store.items() if isinstance(e, dict) and e.get("full") and e.get("at")}
+
+
 def git(*args: str) -> bool:
     r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode:
@@ -139,10 +158,11 @@ def git(*args: str) -> bool:
     return r.returncode == 0
 
 
-def apply_to_page(results: dict, cfg: dict, now: datetime, data_dir: Path = site.DATA_DIR) -> int:
-    """이번에 확인한 구글 가격을 웹페이지 목록(docs/data/deals.json)에 바로 넣고, 넣은 건수를 돌려준다.
+def apply_to_page(results: dict, cfg: dict, now: datetime, data_dir: Path = site.DATA_DIR, full: set = frozenset()) -> int:
+    """이번에 확인한 구글 가격을 웹페이지 목록(docs/data/deals.json)에 바로 넣고, 고친 건수를 돌려준다.
 
     Actions 검색과 같은 조건으로 고른 조합만, 목록에 없거나 목록의 가격보다 쌀 때 넣는다 (이전 구글 가격은 새 가격으로 바꿈).
+    Chrome 으로 끝까지 확인했는데(full) 조건에 맞는 조합이 없으면 목록의 이전 구글 가격을 뺀다. 이미 떠난 편은 넣지 않는다.
     텔레그램 알림은 보내지 않는다. 다음 Actions 검색이 이 가격을 다시 확인하면서 보낸다.
     """
     path = data_dir / "deals.json"
@@ -155,8 +175,16 @@ def apply_to_page(results: dict, cfg: dict, now: datetime, data_dir: Path = site
         best = best_round_trip(t, o, d, [replace(r, at=stamp) for r in options], int(cfg["budget_krw"]),
                                int(cfg["max_duration_minutes"]), japan=bool(airports.get(d, {}).get("japan")),
                                same_airline=bool(cfg.get("same_airline", False)), min_stay=float(cfg.get("min_stay_hours", 0)))
-        old = by_id.get(best.key) if best else None
-        if not best or (old and old.get("source") != "google" and old["total"] <= best.total):
+        if best and departed(best.out.date, best.out.dep_time, now):
+            best = None
+        k = schedule.key(o, d, t.depart, t.ret)
+        old = by_id.get(k)
+        if not best:
+            if old and old.get("source") == "google" and (o, d, t) in full:
+                del by_id[k]
+                n += 1
+            continue
+        if old and old.get("source") != "google" and old["total"] <= best.total:
             continue
         by_id[best.key] = site.deal_dict(best, cfg["origins"][o].get("name", o), airports.get(d, {}).get("city", d),
                                          best.url, bool(old and old.get("new")))
@@ -216,15 +244,16 @@ def main() -> int:
     asked = {k: v for k, v in schedule.load(state / "google.json").items() if k in jobs}
     keys = aviaseek.pick(prices, asked, args.limit or int(gc.get("max_per_run", 30)))
     t0 = time.time()
+    full, failed = set(), set()  # Chrome 으로 끝까지 확인한 조합, 답을 못 받은 조합
     results, error = try_google([jobs[k] for k in keys], pax, float(cfg.get("request_delay_sec", 1.0)),
                                 t0 + float(args.minutes or gc.get("time_budget_min", 12)) * 60, limit=len(keys),
                                 cap=budget, max_dur=int(cfg["max_duration_minutes"]),
                                 workers=args.workers or int(gc.get("workers", 3)),
-                                report=lambda text: print(text, flush=True))
+                                report=lambda text: print(text, flush=True), full=full, failed=failed)
     found = sum(1 for o in results.values() if o)
     print(f"구글 {len(results)}/{len(keys)}건 확인 ({time.time() - t0:.0f}초) | 예산 안 {found}건"
           + (f" | 마지막 오류: {error[:200]}" if error else ""), flush=True)
-    if not results:
+    if not results and not failed:
         return 1
 
     def write():  # 저장소를 새로 받은 뒤에 다시 불릴 수 있어서, 파일은 그때마다 새로 읽는다
@@ -234,16 +263,20 @@ def main() -> int:
         for (o, d, t), options in results.items():
             k = schedule.key(o, d, t.depart, t.ret)
             asked[k] = stamp
-            store[k] = {"at": stamp, "options": [to_dict(r) for r in sorted(options, key=lambda r: r.total)[:KEEP]]}
+            store[k] = {"at": stamp, "options": [to_dict(r) for r in sorted(options, key=lambda r: r.total)[:KEEP]],
+                        "full": (o, d, t) in full}
+        for o, d, t in failed:  # 답을 못 받은 조합도 물어본 것으로 적어 뒤로 보낸다 (안 그러면 매번 맨 앞에서 다른 조합을 막음)
+            asked[schedule.key(o, d, t.depart, t.ret)] = stamp
         schedule.save(state / "google.json", asked)
         schedule.save(state / "google_deals.json", store)
         if gc.get("enabled", True):
-            print(f"웹페이지 목록에 {apply_to_page(results, cfg, now)}건 반영", flush=True)
+            print(f"웹페이지 목록에 {apply_to_page(results, cfg, now, full=full)}건 반영", flush=True)
 
     if not push:
         write()
-        return 0
-    return 0 if publish(write) else 1
+    elif not publish(write):
+        return 1
+    return 0 if results else 1
 
 
 if __name__ == "__main__":

@@ -21,7 +21,7 @@ import yaml
 
 from . import aviaseek, gcheck, google, health, kiwi, notify, schedule, site, state as st
 from .dates import weekend_trips
-from .match import best_round_trip, sort_deals
+from .match import best_round_trip, departed, sort_deals
 
 ROOT = Path(__file__).resolve().parent.parent
 KST = timezone(timedelta(hours=9))
@@ -51,15 +51,14 @@ def show_list(send: bool) -> int:
         log("아직 검색 결과 없음")
         return 0
     data = json.loads(path.read_text(encoding="utf-8"))
-    today = datetime.now(KST).date().isoformat()
-    deals = sorted((d for d in data["deals"] if d["depart"] >= today),
+    now = datetime.now(KST)
+    deals = sorted((d for d in data["deals"] if not departed(d["out"]["date"], d["out"]["dep"], now)),
                    key=lambda d: (d["depart"], d["ret"], d["total"]))
     updated = datetime.fromisoformat(data["updated"])
     header = (f"📋 예산 안 항공권 전체 {len(deals)}건\n"
               f"{updated.month}/{updated.day} {updated:%H:%M} 검색 기준 · 3인 왕복 {data['budget']:,}원 이하 · 날짜순")
     if not deals:
         header += "\n\n지금은 조건에 맞는 항공권이 없어요."
-    now = datetime.now(KST)
     msgs = notify.chunk([notify.format_listed(d, old=not site.recent(d.get("checked"), now)) for d in deals], header)
     token, chat_id = os.environ.get("TELEGRAM_BOT_TOKEN", ""), os.environ.get("TELEGRAM_CHAT_ID", "")
     if send and token and chat_id:
@@ -149,7 +148,10 @@ def main() -> int:
 
         # 2) 구글 가격은 집 PC 에서 확인해 올려 둔 것을 쓴다 (GitHub Actions 에서는 Google 이 조회를 거절함 → gcheck.py)
         gc = cfg.get("google") or {}
-        g_seen = gcheck.fresh(schedule.load(state_dir / "google_deals.json"), now, float(gc.get("fresh_hours", 12))) if gc.get("enabled", True) else {}
+        g_store = schedule.load(state_dir / "google_deals.json") if gc.get("enabled", True) else {}
+        g_seen = gcheck.fresh(g_store, now, float(gc.get("fresh_hours", 12)))
+        # 같은 출처가 다시 답한 조합: 이전 목록의 그 출처 가격은 더 믿지 않는다 (site.blend)
+        reasked = {"google": gcheck.full_answers(g_store), "aviaseek": {}}
         for k, options in g_seen.items():
             offer(k, options)
         log(f"구글(PC에서 확인한 가격) {len(g_seen)}건 중 조건 충족 {len(by_key)}건")
@@ -160,13 +162,17 @@ def main() -> int:
             asked = {k: v for k, v in schedule.load(asked_path).items() if k in all_jobs}
             rate = aviaseek.usd_rate(sw.options, pax, 3000)
             keys = aviaseek.pick(prices, asked, int(ac.get("max_per_run", 9))) if rate else []
+            a_failed = []
             a_results, a_error = aviaseek.check(keys, all_jobs, pax, aviaseek.known_flights(sw.options, site.load_deals()),
-                                                rate, deadline)
+                                                rate, deadline, failed=a_failed)
             log(f"AviaSeek {len(a_results)}/{len(keys)}건 성공 (환율 {rate and round(rate)}원)"
                 + (f" | 마지막 오류: {a_error[:200]}" if a_error else ""))
+            stamp = now.isoformat(timespec="minutes")
             for k, options in a_results.items():
-                asked[k] = now.isoformat(timespec="minutes")
+                asked[k] = reasked["aviaseek"][k] = stamp
                 offer(k, options)
+            for k in a_failed:  # 실패한 조합도 물어본 것으로 적어 뒤로 보낸다 (안 그러면 매번 맨 앞에서 다른 조합을 막음)
+                asked[k] = stamp
             if not args.dry_run:
                 schedule.save(asked_path, asked)
         # 4) Kiwi.com 이 준 항공편
@@ -174,8 +180,9 @@ def main() -> int:
             offer("-".join(key_), options)
         show, drop = site.blend(site.load_deals(), {k: d.total for k, d in by_key.items()},
                                 {"-".join(m) for m in sw.missed}, now,
-                                refreshed={k for k, d in by_key.items() if d.source == "google"})
-        deals = sort_deals([by_key[k] for k in show])
+                                refreshed={k for k, d in by_key.items() if d.source == "google"}, reasked=reasked)
+        # 오늘 출발인데 이미 떠난 편은 알리지도 목록에 넣지도 않는다
+        deals = sort_deals([by_key[k] for k in show if not departed(by_key[k].out.date, by_key[k].out.dep_time, now)])
         searched = drop | show
         log(f"조건 충족 {len(by_key)}건 중 {len(show)}건을 목록에 넣음 (나머지는 이전에 확인한 더 싼 가격을 유지)")
 

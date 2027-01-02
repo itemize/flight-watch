@@ -81,6 +81,11 @@ def stay_hours(out_date: str, out_dep: str, out_arr: str, back_date: str, back_d
     return (at(back_date, back_dep) - arrive).total_seconds() / 3600
 
 
+def departed(day: str, dep_time: str, now: datetime) -> bool:
+    """가는 편이 이미 떠났는지. 출발지가 한국이라 now(한국 시각)와 바로 비교한다."""
+    return datetime.fromisoformat(f"{day}T{dep_time}").replace(tzinfo=now.tzinfo) <= now
+
+
 def best_round_trip(trip: Trip, origin: str, dest: str, options: list, budget: int, max_duration: int,
                     japan: bool, same_airline: bool = False, min_stay: float = 0) -> Deal | None:
     """왕복 조합(RoundTrip) 중 조건에 맞는 가장 싼 것 (없으면 None)."""

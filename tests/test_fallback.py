@@ -189,3 +189,88 @@ def test_pc_puts_google_prices_on_the_page_and_next_search_reemits_them(tmp_path
     k = "ICN-KIX-2027-02-19-2027-02-21"
     assert site.blend(site.load_deals(tmp_path), {k: 850}, set(), NOW, refreshed={k}) == ({k}, {k})
     assert site.blend(site.load_deals(tmp_path), {k: 950}, set(), NOW) == (set(), set())  # 구글 가격이 없어졌으면 이전 것 유지
+
+
+def test_price_is_dropped_when_its_source_answers_again_without_it():
+    gone, k1 = prev("KIX", 700, "google", ago(30))           # 그 뒤 구글(Chrome)이 다시 답했고 이번엔 가격 없음 → 뺌
+    pricier, k2 = prev("FUK", 700, "google", ago(5))         # 다시 답했고 다른 곳 가격이 더 비쌈 → 그래도 바꿈
+    same_check, k3 = prev("TAO", 700, "google", ago(5))      # 목록에 넣을 때의 그 확인 → 그대로
+    avia_gone, k4 = prev("DLC", 700, "aviaseek", ago(100))   # AviaSeek 이 이번에 다시 답했고 가격 없음 → 뺌
+    avia_unasked, k5 = prev("TPE", 700, "aviaseek", ago(100))  # 다시 묻지 못함 → 남김 (흐리게 표시)
+    other, k6 = prev("HKG", 700, "aviaseek", ago(30))        # 다른 출처(구글)가 답한 것은 상관없음 → 남김
+    reasked = {"google": {k1: ago(2), k2: ago(2), k3: ago(5), k6: ago(2)}, "aviaseek": {k4: ago(0)}}
+    show, drop = site.blend([gone, pricier, same_check, avia_gone, avia_unasked, other], {k2: 900}, set(), NOW, reasked=reasked)
+    assert (show, drop) == ({k2}, {k1, k2, k4})
+
+
+def test_only_chrome_answers_count_as_full_and_failures_are_reported(monkeypatch):
+    from datetime import date
+    from flightwatch import gcheck, google
+    from flightwatch.dates import Trip
+    trip = Trip("2박3일", date(2027, 2, 20), date(2027, 2, 22), 0)
+    jobs = [("ICN", x, trip) for x in ("KIX", "KKJ", "TPE", "HKG")]
+    leg = lambda a, b, day: google.Leg(a, b, day, "09:00", "11:00", 120, "진에어", "LJ1", 0)
+
+    def search(o, d, dep, ret, pax, how=None, **kw):
+        if (how, d) in (("fast-flights", "KIX"), ("browser", "KKJ")):
+            return [(leg(o, d, dep), leg(d, o, ret), 800000)]
+        if d == "TPE":
+            raise google.FetchError("거절")
+        raise google.EmptyResult("항공편 0건")
+    monkeypatch.setattr(google, "close", lambda: None)
+    monkeypatch.setattr(google, "search_round_trip", search)
+    monkeypatch.setattr(google, "round_trip_url", lambda *a: "u")
+    dests = lambda box: {j[1] for j in box}
+
+    monkeypatch.setattr(google, "_ways", lambda: ["fast-flights", "browser"])
+    full, failed = set(), set()
+    gcheck.try_google(jobs, {}, 0, 9e12, workers=3, full=full, failed=failed)
+    assert dests(full) == {"KKJ", "HKG"}   # fast-flights 가 찾은 KIX 는 일부만 본 것
+    assert dests(failed) == {"TPE"}        # 두 방법 모두 거절
+
+    monkeypatch.setattr(google, "_ways", lambda: ["fast-flights"])  # fast-flights 만 쓰면 못 찾아도 없다고 볼 수 없다
+    full, failed = set(), set()
+    results, _ = gcheck.try_google(jobs, {}, 0, 9e12, workers=3, full=full, failed=failed)
+    assert not full and dests(failed) == {"TPE"} and results[jobs[3]] == []
+
+    # 저장한 기록에서는 full 로 적힌 것만 '다시 답한 것'으로 읽는다
+    store = {"a": {"at": ago(1), "options": [], "full": True}, "b": {"at": ago(1), "options": [], "full": False},
+             "c": {"at": ago(1), "options": []}, "d": "깨진 기록"}
+    assert gcheck.full_answers(store) == {"a": ago(1)}
+
+
+def test_pc_removes_google_price_that_chrome_no_longer_finds(tmp_path):
+    from datetime import date
+    from flightwatch import gcheck
+    from flightwatch.dates import Trip
+    trip = Trip("2박3일(금~일)", date(2027, 2, 19), date(2027, 2, 21), 0)
+    cfg = {"budget_krw": 1000, "max_duration_minutes": 240, "origins": {"ICN": {}}, "airports": {}}
+    row = lambda dest, source: dict(prev(dest, 700, source, ago(5))[0], depart="2027-02-19", ret="2027-02-21")
+    site._write("deals.json", {"updated": "x", "deals": [row("KIX", "google"), row("FUK", "google"), row("TAO", "aviaseek")]}, tmp_path)
+    results = {("ICN", x, trip): [] for x in ("KIX", "FUK", "TAO")}
+    full = {("ICN", "KIX", trip), ("ICN", "TAO", trip)}  # FUK 는 fast-flights 로만 봄
+    assert gcheck.apply_to_page(results, cfg, NOW, tmp_path, full=full) == 1
+    assert [d["dest"] for d in site.load_deals(tmp_path)] == ["FUK", "TAO"]  # 구글 가격만, Chrome 이 확인한 것만 뺌
+
+
+def test_departed_flights_are_not_listed(tmp_path):
+    from datetime import date
+    from flightwatch import gcheck, google
+    from flightwatch.dates import Trip
+    from flightwatch.match import RoundTrip, departed
+    assert departed("2026-12-30", "19:59", NOW) and departed("2026-12-30", "20:00", NOW)  # NOW = 12/30 20:00
+    assert not departed("2026-12-30", "20:01", NOW) and not departed("2026-12-31", "00:10", NOW)
+
+    row = lambda dest, dep: dict(prev(dest, 1, "aviaseek", ago(5))[0], depart="2026-12-30", ret="2026-12-31",
+                                 out={"date": "2026-12-30", "dep": dep, "arr": "23:00"}, back={"date": "2026-12-31", "dep": "20:00", "arr": "22:00"})
+    site._write("deals.json", {"deals": [row("KIX", "07:20"), row("FUK", "21:30")]}, tmp_path)
+    site.write_deals([], set(), NOW, 10, {}, "2027-03-01", False, data_dir=tmp_path)
+    assert [d["dest"] for d in site.load_deals(tmp_path)] == ["FUK"]  # 오늘 아침에 떠난 편은 빠지고, 오늘 밤 편은 남음
+
+    # PC 의 구글 확인도 이미 떠난 편은 목록에 넣지 않는다
+    trip = Trip("1박2일", date(2026, 12, 30), date(2026, 12, 31), 0)
+    leg = lambda a, b, day, dep: google.Leg(a, b, day, dep, "23:00", 120, "진에어", "LJ1", 0)
+    rt = lambda dest, dep: RoundTrip(leg("ICN", dest, "2026-12-30", dep), leg(dest, "ICN", "2026-12-31", "20:00"), 5, source="google", url="u")
+    cfg = {"budget_krw": 10, "max_duration_minutes": 240, "origins": {"ICN": {}}, "airports": {}}
+    assert gcheck.apply_to_page({("ICN", "TAO", trip): [rt("TAO", "07:20")], ("ICN", "DLC", trip): [rt("DLC", "21:30")]}, cfg, NOW, tmp_path) == 1
+    assert [d["dest"] for d in site.load_deals(tmp_path)] == ["FUK", "DLC"]

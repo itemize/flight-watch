@@ -7,7 +7,7 @@ import json
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from .match import Deal, stay_hours
+from .match import Deal, departed, stay_hours
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "docs" / "data"
@@ -39,7 +39,15 @@ def recent(checked: str | None, now: datetime) -> bool:
     return bool(checked) and now - datetime.fromisoformat(checked) <= timedelta(hours=KEEP_HOURS)
 
 
-def blend(previous: list[dict], found: dict[str, int], missed: set[str], now: datetime, refreshed: set[str] = frozenset()) -> tuple[set, set]:
+def _later(when: str | None, than: str | None) -> bool:
+    try:
+        return bool(when) and (not than or datetime.fromisoformat(when) > datetime.fromisoformat(than))
+    except (TypeError, ValueError):
+        return False
+
+
+def blend(previous: list[dict], found: dict[str, int], missed: set[str], now: datetime, refreshed: set[str] = frozenset(),
+          reasked: dict[str, dict[str, str]] | None = None) -> tuple[set, set]:
     """이전 목록과 이번 결과(found: {키: 가격})를 어떻게 섞을지.
 
     - 이전 구글·AviaSeek 가격은 매번 다시 묻지 못하므로, 이번 가격보다 비싸지 않으면 그대로 둔다.
@@ -47,6 +55,8 @@ def blend(previous: list[dict], found: dict[str, int], missed: set[str], now: da
     - 이전 Kiwi.com 가격은 이번에 답을 못 받은 것만 남긴다 (답을 받았는데 없으면 사라진 것이므로 뺀다).
     - refreshed: 이번 결과가 구글 가격인 키. 이전 것도 구글 가격이면 이번 것으로 바꾼다
       (PC 가 목록에 바로 넣은 가격을 검색이 다시 확인하면서 알림을 보낼 수 있게).
+    - reasked: {출처: {키: 그 출처가 답한 시각}}. 이전 가격을 확인한 뒤에 같은 출처가 다시 답했으면 이전 가격은 더 믿지 않는다.
+      이번 가격이 있으면 그것으로 바꾸고, 없으면 사라진 것이므로 뺀다.
     돌려주는 값: (이번 결과 중 목록에 넣을 키, 이전 목록에서 뺄 키)
     """
     show, drop = set(found), set()
@@ -54,6 +64,8 @@ def blend(previous: list[dict], found: dict[str, int], missed: set[str], now: da
         k = deal_id(d)
         if d.get("source") == "kiwi":
             keep = k in missed and k not in found
+        elif _later((reasked or {}).get(d.get("source"), {}).get(k), d.get("checked")):
+            keep = False
         else:
             keep = k not in found or (recent(d.get("checked"), now) and found[k] >= d["total"]
                                       and not (d.get("source") == "google" and k in refreshed))
@@ -85,7 +97,8 @@ def load_deals(data_dir: Path = DATA_DIR) -> list[dict]:
 def write_deals(deals: list[dict], searched: set[str], now: datetime, budget: int, passengers: dict,
                 end_date: str, partial: bool, min_stay: float = 0, data_dir: Path = DATA_DIR) -> None:
     merged = merge_deals(load_deals(data_dir), deals, searched, now.date().isoformat(), end_date, budget, min_stay)
-    merged = [d for d in merged if (d["out"]["date"], d["back"]["date"]) == (d["depart"], d["ret"])]  # 날짜가 어긋난 것은 뺌
+    merged = [d for d in merged if (d["out"]["date"], d["back"]["date"]) == (d["depart"], d["ret"])  # 날짜가 어긋난 것은 뺌
+              and not departed(d["out"]["date"], d["out"]["dep"], now)]  # 오늘 출발인데 이미 떠난 편도 뺌
     _write("deals.json", {"updated": now.isoformat(timespec="minutes"), "budget": budget,
                           "passengers": passengers, "end_date": end_date, "partial": partial, "min_stay_hours": min_stay,
                           "deals": merged}, data_dir)

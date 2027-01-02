@@ -157,8 +157,12 @@ def pick(prices: dict, asked: dict, n: int) -> list[str]:
 
 
 def check(keys: list[str], jobs: dict, pax: dict, known: dict, rate: float, deadline: float, ask=query,
-          max_fail: int = 3) -> tuple[dict, str]:
-    """{키: [RoundTrip]} 와 마지막 오류. 한도를 넘었거나 연달아 실패하면 그만둔다."""
+          max_fail: int = 3, failed: list | None = None) -> tuple[dict, str]:
+    """{키: [RoundTrip]} 와 마지막 오류. 한도를 넘었거나 연달아 실패하면 그만둔다.
+
+    failed 를 주면 조회에 실패한 키를 담는다 (한도 초과는 그 조합 탓이 아니라 담지 않는다).
+    부르는 쪽이 이것도 물어본 것으로 적어야, 늘 실패하는 조합이 매번 맨 앞에 와서 다른 조합을 막지 않는다.
+    """
     results, error, streak = {}, "", 0
     for k in keys:
         if streak >= max_fail or time.time() > deadline:
@@ -171,4 +175,6 @@ def check(keys: list[str], jobs: dict, pax: dict, known: dict, rate: float, dead
             return results, str(e)
         except AviaError as e:
             error, streak = str(e), streak + 1
+            if failed is not None:
+                failed.append(k)
     return results, error

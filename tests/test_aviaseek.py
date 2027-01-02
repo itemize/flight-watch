@@ -95,3 +95,29 @@ def test_usd_rate():
     assert av.usd_rate(options(670000), {}, 3000, ask=ask) == 1340
     assert av.usd_rate(options(5000), {}, 3000, ask=ask) is None
     assert av.usd_rate({}, {}, 3000, ask=ask) is None
+
+
+def test_failing_keys_go_to_the_back_of_the_line():
+    t = Trip("", date(2027, 1, 23), date(2027, 1, 25), 0)
+    prices = {k: i for i, k in enumerate("abcdefgh")}  # a 가 가장 쌈
+    jobs = {k: ("ICN", k, t) for k in prices}
+
+    def ask(o, d, *a):
+        if d in "abc":  # 늘 실패하는 조합 (가장 싸서 맨 앞에 옴)
+            raise av.AviaError("검색이 끝나지 않음")
+        return {"results": []}
+
+    asked, order = {}, []
+    for hour in (1, 2, 3):  # main.py 가 하는 대로: 성공한 것도 실패한 것도 물어본 시각을 적는다
+        keys, failed = av.pick(prices, asked, 4), []
+        results, _ = av.check(keys, jobs, {}, {}, 1340, 9e12, ask=ask, failed=failed)
+        asked.update({k: f"2027-01-10T0{hour}:00" for k in [*results, *failed]})
+        order.append(("".join(keys), "".join(results), "".join(failed)))
+    # 첫 실행은 3번 연달아 실패해 멈추지만, 다음 실행부터는 다른 조합으로 넘어간다
+    assert order == [("abcd", "", "abc"), ("defg", "defg", ""), ("habc", "h", "abc")]
+
+    failed = []
+    def quota(*a):
+        raise av.QuotaError("x")
+    av.check(["a"], jobs, {}, {}, 1340, 9e12, ask=quota, failed=failed)
+    assert failed == []  # 한도 초과는 그 조합 탓이 아니라서 다음에 다시 맨 앞에서 묻는다
