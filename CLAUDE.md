@@ -11,6 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 pip install -r requirements.txt        # Actions 와 같은 환경
 pip install -r requirements-pc.txt     # + Playwright (구글을 Chrome 으로 확인할 때만)
+pip install -r requirements-naver.txt  # + baenggipyo (네이버 확인. 그다음 python -m baenggipyo install-browser)
 pip install -r requirements-dev.txt    # + pytest
 
 pytest                                 # 전체 (네트워크를 쓰지 않음)
@@ -20,6 +21,7 @@ pytest tests/test_health.py::test_parse_rpc_uses_last_complete_chunk   # 테스�
 python -m flightwatch.main --dry-run --dest KIX --limit-weekends 2   # 실제 검색, 알림·기록 저장 없음
 python -m flightwatch.sales --dry-run
 python -m flightwatch.gcheck --no-push --limit 5                     # 구글 확인 시험, 저장소에 올리지 않음
+python -m flightwatch.naver --limit 3                                # 네이버 확인 시험, 아무것도 저장하지 않음
 python -m http.server 8765 -d docs                                   # 웹페이지 로컬 확인
 ```
 
@@ -34,7 +36,7 @@ python -m http.server 8765 -d docs                                   # 웹페이
 
 Google 은 GitHub Actions 같은 서버의 조회를 거절한다. 그래서 검색이 둘로 나뉘어 있고, 서로 `state/` 파일을 저장소에 올려 주고받는다.
 
-- **GitHub Actions** (`.github/workflows/search.yml`, 매시 17분): `flightwatch.sales` → `flightwatch.main` → `state/`, `docs/` 커밋 → Pages 배포.
+- **GitHub Actions** (`.github/workflows/search.yml`, 매시 17분): `flightwatch.sales` → `flightwatch.main` → `state/`, `docs/` 커밋 → Pages 배포. `naver.yml` 은 네이버만 물어 로그에 찍는 수동 시험이다 (저장 안 함. `naver.py`·워크플로를 고친 PR 에서도 돈다).
 - **집 PC** (`flightwatch.gcheck`, 수동 또는 작업 스케줄러): Actions 가 남긴 후보를 구글 왕복 검색으로 확인해 올린다.
 
 `main.py` 의 흐름:
@@ -42,21 +44,22 @@ Google 은 GitHub Actions 같은 서버의 조회를 거절한다. 그래서 검
 1. `kiwi.sweep` 으로 전체 노선×주말을 훑는다. 여기서 받은 항공편이 목록의 바탕이고, 예산×`kiwi.price_margin` 이하 가격은 `state/candidates.json` 에 후보로 남긴다. `health.problem` 이 훑기를 못 믿겠다고 하면 이전 목록을 그대로 두고 하루 한 번 경고만 보낸다.
 2. `state/google_deals.json` 에서 `google.fresh_hours` 안에 PC 가 확인한 구글 가격을 읽는다 (Actions 는 구글에 직접 묻지 않는다).
 3. AviaSeek 에 실행마다 몇 건만 묻는다. 달러로만 받으므로 Kiwi.com 의 같은 항공편 가격으로 환율을 구하고, 편명이 없어 알려진 항공편과 맞는 것만 쓴다.
-4. 조합마다 가장 싼 출처의 가격을 고르고(`offer`), `site.blend`/`merge_deals` 로 이전 목록과 합친다. 이번에 확인하지 못한 가격은 지우지 않고 `site.KEEP_HOURS` 가 지나면 웹페이지에서 흐리게 보인다. 다만 같은 출처가 그 뒤에 다시 답했으면(`blend` 의 `reasked`: AviaSeek 은 이번 실행의 답, 구글은 Chrome 으로 끝까지 확인해 `full` 로 적힌 것) 이전 가격을 바꾸거나 뺀다. fast-flights 로만 본 구글 답은 일부만 보이므로 여기에 넣지 않는다. 가는 편이 이미 떠난 조합(`match.departed`)은 알림·목록·웹페이지 모두에서 뺀다.
-5. `state.select_new` 로 처음이거나 `renotify_drop_ratio` 이상 싸진 것만 텔레그램으로 보낸다.
+4. 네이버 항공권에 실행마다 `naver.max_per_run` 건만 묻는다 (`naver.py` 가 baenggipyo CLI 를 돌린다. 한 건에 15~20초). baenggipyo 가 없으면 건너뛴다. 판매처가 비어 있는 가격은 항공사 광고 칸의 가격이라, 최저가로 뽑히면 상세 조회로 실시간 최저가를 받아 바꾸고 확인 못 한 것은 버린다 (`naver.settle`).
+5. 조합마다 가장 싼 출처의 가격을 고르고(`offer`), `site.blend`/`merge_deals` 로 이전 목록과 합친다. 이번에 확인하지 못한 가격은 지우지 않고 `site.KEEP_HOURS` 가 지나면 웹페이지에서 흐리게 보인다. 다만 같은 출처가 그 뒤에 다시 답했으면(`blend` 의 `reasked`: AviaSeek·네이버는 이번 실행의 답, 구글은 Chrome 으로 끝까지 확인해 `full` 로 적힌 것) 이전 가격을 바꾸거나 뺀다. fast-flights 로만 본 구글 답은 일부만 보이므로 여기에 넣지 않는다. 가는 편이 이미 떠난 조합(`match.departed`)은 알림·목록·웹페이지 모두에서 뺀다.
+6. `state.select_new` 로 처음이거나 `renotify_drop_ratio` 이상 싸진 것만 텔레그램으로 보낸다.
 
 ### 공통 자료 모양
 
-- `aviaseek.json`, `google.json` 의 물어본 시각에는 실패한 조회도 적는다. 성공한 것만 적으면 늘 실패하는 조합이 매번 맨 앞에 와서 다른 조합을 막는다.
-- 조합 키는 `"출발-도착-가는날-오는날"` (`schedule.key`). `state/` 의 `candidates.json`, `google.json`, `aviaseek.json`, `google_deals.json` 이 모두 `{키: 값}` 이다.
-- `google.Leg` (편도 한 편) → `match.RoundTrip` (출처가 준 왕복 조합, `source` 는 `kiwi`/`google`/`aviaseek`) → `match.best_round_trip` 이 조건(직항 시간, 같은 항공사, 최소 체류, 예산)을 걸러 `match.Deal` 로 만든다. 출처를 더하려면 `RoundTrip` 목록을 만들어 `offer` 에 넘기면 된다.
+- `aviaseek.json`, `naver.json`, `google.json` 의 물어본 시각에는 실패한 조회도 적는다. 성공한 것만 적으면 늘 실패하는 조합이 매번 맨 앞에 와서 다른 조합을 막는다.
+- 조합 키는 `"출발-도착-가는날-오는날"` (`schedule.key`). `state/` 의 `candidates.json`, `google.json`, `aviaseek.json`, `naver.json`, `google_deals.json` 이 모두 `{키: 값}` 이다.
+- `google.Leg` (편도 한 편) → `match.RoundTrip` (출처가 준 왕복 조합, `source` 는 `kiwi`/`google`/`aviaseek`/`naver`) → `match.best_round_trip` 이 조건(직항 시간, 같은 항공사, 최소 체류, 예산)을 걸러 `match.Deal` 로 만든다. 출처를 더하려면 `RoundTrip` 목록을 만들어 `offer` 에 넘기면 된다.
 - `Leg` 는 이름과 달리 모든 출처가 함께 쓰므로 `google.py` 에서 옮기거나 바꿀 때 `kiwi.py`, `aviaseek.py`, `match.py` 를 같이 본다.
 
 ### 누가 어떤 파일을 고치는가
 
 | 파일 | 고치는 쪽 |
 |---|---|
-| `state/notified.json`, `candidates.json`, `aviaseek.json`, `alert.json`, `sales_seen.json` | Actions |
+| `state/notified.json`, `candidates.json`, `aviaseek.json`, `naver.json`, `alert.json`, `sales_seen.json` | Actions |
 | `state/google.json`, `state/google_deals.json` | PC (`gcheck`) 만 |
 | `docs/data/deals.json` | 둘 다. 겹치면 Actions 쪽이 남는다 (`git pull --rebase -X theirs`), 빠진 구글 가격은 다음 Actions 검색이 다시 넣는다 |
 

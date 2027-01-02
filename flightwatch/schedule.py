@@ -1,6 +1,6 @@
 """(노선, 일정) 조합의 키와, 조합별 기록 파일 읽고 쓰기.
 
-state/ 의 candidates.json(Kiwi.com 후보 가격), google.json·aviaseek.json(물어본 시각), google_deals.json(구글 가격)이
+state/ 의 candidates.json(Kiwi.com 후보 가격), google.json·aviaseek.json·naver.json(물어본 시각), google_deals.json(구글 가격)이
 모두 {키: 값} 모양이고 키는 "출발-도착-가는날-오는날" 이다.
 """
 

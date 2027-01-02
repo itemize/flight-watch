@@ -42,6 +42,15 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      # 네이버 확인에 쓰는 baenggipyo 와 Chromium. 설치가 안 되면 검색은 네이버만 건너뛰고 그대로 돈다
+      - name: 네이버 조회 도구 설치
+        if: ${{ !inputs.send_list || inputs.send_list == '검색 실행' }}
+        continue-on-error: true
+        run: |
+          pip install -r requirements-naver.txt
+          sudo "$(command -v python)" -m patchright install-deps chromium
+          python -m baenggipyo install-browser
+
       - name: 목록 보내기
         if: inputs.send_list && inputs.send_list != '검색 실행'
         env:

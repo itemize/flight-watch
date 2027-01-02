@@ -1,0 +1,53 @@
+name: 네이버 확인 시험
+
+# 네이버 항공권만 몇 건 물어 결과를 로그에 찍는다 (flightwatch/naver.py). 아무것도 저장하지 않고 알림도 보내지 않는다.
+# GitHub 서버에서 네이버 조회가 되는지 볼 때 쓴다. 네이버 조회 코드를 고친 PR 에서도 돈다
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "확인할 왕복 건수 (확인한 지 오래된 후보부터)"
+        default: "5"
+      keys:
+        description: "특정 조합만 (띄어쓰기로 구분, 예: ICN-KIX-2027-02-19-2027-02-21). 비우면 후보에서 고름"
+        required: false
+  pull_request:
+    paths: [flightwatch/naver.py, requirements-naver.txt, .github/workflows/naver.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: naver-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - run: pip install -r requirements.txt -r requirements-naver.txt
+
+      - name: Chromium 설치
+        run: |
+          sudo "$(command -v python)" -m patchright install-deps chromium
+          python -m baenggipyo install-browser
+
+      - name: 네이버 확인
+        env:
+          LIMIT: ${{ inputs.limit }}
+          KEYS: ${{ inputs.keys }}
+        run: |
+          args=()
+          for k in $KEYS; do args+=(--key "$k"); done
+          python -m flightwatch.naver --limit "${LIMIT:-5}" "${args[@]}"

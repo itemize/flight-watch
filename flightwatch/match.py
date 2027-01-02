@@ -13,7 +13,7 @@ class RoundTrip:
     out: Leg
     back: Leg
     total: int  # 전체 인원 왕복 총액 (원)
-    source: str = ""  # 가격을 가져온 곳: kiwi, google, aviaseek
+    source: str = ""  # 가격을 가져온 곳: kiwi, google, aviaseek, naver
     url: str = ""  # 예약 링크
     at: str = ""  # 가격을 확인한 시각 (비어 있으면 이번 실행)
 
@@ -27,7 +27,7 @@ class Deal:
     back: Leg
     japan: bool
     total: int  # 전체 인원 왕복 총액 (원)
-    source: str = ""  # 가격을 가져온 곳: kiwi, google, aviaseek
+    source: str = ""  # 가격을 가져온 곳: kiwi, google, aviaseek, naver
     url: str = ""  # 예약 링크
     at: str = ""  # 가격을 확인한 시각 (비어 있으면 이번 실행)
 
