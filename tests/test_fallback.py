@@ -105,6 +105,39 @@ def test_google_is_retried_and_stops_when_blocked(monkeypatch):
     assert "구글 가격" in text and "구글 항공권에서 보기" in text
 
 
+def test_google_parallel_asks_browser_only_for_what_fast_flights_missed(monkeypatch):
+    from datetime import date
+    from flightwatch import gcheck, google
+    from flightwatch.dates import Trip
+    trip = Trip("2박3일", date(2027, 2, 20), date(2027, 2, 22), 0)
+    jobs = [("ICN", x, trip) for x in ("KIX", "FUK", "KKJ", "TPE", "HKG", "TAO")]
+    leg = lambda a, b, day: google.Leg(a, b, day, "09:00", "11:00", 120, "진에어", "LJ1", 0)
+    calls = []
+
+    def search(o, d, dep, ret, pax, how=None, **kw):
+        calls.append((how, d))
+        if how == "fast-flights" and d in ("KIX", "FUK"):
+            return [(leg(o, d, dep), leg(d, o, ret), 800000)]
+        if how == "browser" and d == "KKJ":
+            return [(leg(o, d, dep), leg(d, o, ret), 700000)]
+        if d == "TPE":
+            raise google.FetchError("거절")
+        raise google.EmptyResult("항공편 0건")
+    monkeypatch.setattr(google, "close", lambda: None)
+    monkeypatch.setattr(google, "search_round_trip", search)
+    monkeypatch.setattr(google, "round_trip_url", lambda *a: "u")
+    monkeypatch.setattr(google, "_ways", lambda: ["fast-flights", "browser"])
+    results, _ = gcheck.try_google(jobs, {}, 0, 9e12, workers=3)
+    assert sorted(d for how, d in calls if how == "fast-flights") == sorted(j[1] for j in jobs)
+    assert [d for how, d in calls if how == "browser"] == ["KKJ", "TPE", "HKG", "TAO"]  # 못 찾은 것만, 차례로
+    assert {j[1]: [r.total for r in v] for j, v in results.items()} == {"KIX": [800000], "FUK": [800000], "KKJ": [700000], "HKG": [], "TAO": []}
+
+    monkeypatch.setattr(google, "_ways", lambda: ["fast-flights"])
+    calls.clear()
+    gcheck.try_google(jobs, {}, 0, 9e12, workers=3)
+    assert {how for how, d in calls} == {"fast-flights"} and len(calls) == 6
+
+
 def test_sweep_drops_open_jaw_and_shifted_dates():
     from datetime import date
     from flightwatch.dates import Trip

@@ -16,7 +16,9 @@ Google 은 GitHub Actions 같은 서버에서 온 조회를 거절해서, 구글
 import argparse
 import subprocess
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, replace
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -33,37 +35,63 @@ PROBE = 3  # 연달아 이만큼 실패하면 막힌 것으로 보고 그만둠
 KEEP = 3   # 조합마다 남겨 둘 왕복 조합 수 (싼 순)
 
 
-def try_google(jobs, pax, delay, deadline, limit: int = 20, cap: int | None = None, max_dur: int | None = None) -> tuple[dict, str]:
+def try_google(jobs, pax, delay, deadline, limit: int = 20, cap: int | None = None, max_dur: int | None = None,
+               workers: int = 1) -> tuple[dict, str]:
     """구글 항공권 왕복 검색. 연달아 PROBE 번 실패하면 막힌 것으로 보고 그만둔다.
 
     cap(예산)을 넘는 가는 편은 오는 편을 받아 오지 않는다 (그 조합은 빈 목록).
+    workers 가 2 이상이면 fast-flights 조회를 그만큼 동시에 보낸다 (3개까지는 거절이 늘지 않았다).
+    Chrome 은 한 번에 하나만 쓸 수 있어서, auto 방식이면 fast-flights 로 못 찾은 조합만 그 뒤에 차례로 다시 묻는다.
     """
-    results, error, streak = {}, "", 0
+    results, lock = {}, threading.Lock()
+    st = {"error": "", "streak": 0, "stop": False}
     ok_out = (lambda leg: leg.duration <= max_dur) if max_dur else None
-    try:
-        for o, d, t in jobs[:limit]:
-            if streak >= PROBE or time.time() > deadline:
-                break
-            try:
-                dep, ret = t.depart.isoformat(), t.ret.isoformat()
-                combos = google.search_round_trip(o, d, dep, ret, pax, cap=cap, ok_out=ok_out, delay=delay)
-                url = google.round_trip_url(o, d, dep, ret, pax)
+
+    def ask(job, how=None) -> bool:
+        """한 건 조회해 results 에 넣는다. 조합을 찾았으면 True."""
+        o, d, t = job
+        with lock:
+            if st["stop"] or st["streak"] >= PROBE or time.time() > deadline:
+                return False
+        try:
+            dep, ret = t.depart.isoformat(), t.ret.isoformat()
+            combos = google.search_round_trip(o, d, dep, ret, pax, cap=cap, ok_out=ok_out, delay=delay, how=how)
+            url = google.round_trip_url(o, d, dep, ret, pax)
+            with lock:
                 # 왕복 운임이라 편도별 가격은 없다 (0 이면 화면에서 숨김)
-                results[(o, d, t)] = [RoundTrip(replace(a, price=0), replace(b, price=0), total, source="google", url=url)
-                                      for a, b, total in combos]
-                streak = 0
-            except google.EmptyResult as e:
-                # 항공편(또는 3인 좌석)이 없는 날. 조회 자체는 된 것이라 막힌 것으로 세지 않는다
-                results[(o, d, t)] = []
-                error, streak = str(e), 0
-            except google.Blocked as e:
-                error = str(e)  # 접속 위치 때문에 막힌 것이라 더 물어도 같다
-                break
-            except Exception as e:
-                error, streak = str(e), streak + 1
+                results[job] = [RoundTrip(replace(a, price=0), replace(b, price=0), total, source="google", url=url)
+                                for a, b, total in combos]
+                st["streak"] = 0
+            return bool(combos)
+        except google.EmptyResult as e:
+            with lock:  # 항공편(또는 3인 좌석)이 없는 날. 조회 자체는 된 것이라 막힌 것으로 세지 않는다
+                results.setdefault(job, [])
+                st["error"], st["streak"] = str(e), 0
+        except google.Blocked as e:
+            with lock:  # 접속 위치 때문에 막힌 것이라 더 물어도 같다
+                st["error"], st["stop"] = str(e), True
+        except Exception as e:
+            with lock:
+                st["error"], st["streak"] = str(e), st["streak"] + 1
+        return False
+
+    jobs = jobs[:limit]
+    try:
+        ways = google._ways()
+        if workers > 1 and ways[0] == "fast-flights":
+            with ThreadPoolExecutor(workers) as pool:
+                found = list(pool.map(lambda job: ask(job, "fast-flights"), jobs))
+            if "browser" in ways:
+                st["streak"] = 0
+                for job, ok in zip(jobs, found):
+                    if not ok:
+                        ask(job, "browser")
+        else:
+            for job in jobs:
+                ask(job)
     finally:
         google.close()
-    return results, error
+    return results, st["error"]
 
 
 def to_dict(r: RoundTrip) -> dict:
@@ -99,6 +127,7 @@ def main() -> int:
     ap.add_argument("--state-dir", default=str(ROOT / "state"))
     ap.add_argument("--limit", type=int, help="확인할 왕복 건수 (기본: config 의 google.max_per_run)")
     ap.add_argument("--method", choices=google.METHODS, help="구글을 읽는 방법 (기본: config 의 google.method)")
+    ap.add_argument("--workers", type=int, help="fast-flights 조회를 동시에 몇 개 보낼지 (기본: config 의 google.workers)")
     ap.add_argument("--minutes", type=float, help="최대 시간(분) (기본: config 의 google.time_budget_min)")
     ap.add_argument("--no-push", action="store_true", help="저장소에 올리지 않음 (git 을 건드리지 않음)")
     args = ap.parse_args()
@@ -126,7 +155,8 @@ def main() -> int:
     t0 = time.time()
     results, error = try_google([jobs[k] for k in keys], pax, float(cfg.get("request_delay_sec", 1.0)),
                                 t0 + float(args.minutes or gc.get("time_budget_min", 12)) * 60, limit=len(keys),
-                                cap=budget, max_dur=int(cfg["max_duration_minutes"]))
+                                cap=budget, max_dur=int(cfg["max_duration_minutes"]),
+                                workers=args.workers or int(gc.get("workers", 3)))
     stamp = now.isoformat(timespec="minutes")
     for (o, d, t), options in results.items():
         k = schedule.key(o, d, t.depart, t.ret)

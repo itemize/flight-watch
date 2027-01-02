@@ -316,8 +316,8 @@ def _ask(q, retries: int, delay: float, how: str = "fast-flights") -> list[Leg]:
 
 def search_round_trip(origin: str, dest: str, depart: str, ret: str, passengers: dict,
                       cap: int | None = None, expand: int = 2, ok_out=None,
-                      retries: int = 4, delay: float = 1.0) -> list[tuple[Leg, Leg, int]]:
-    """왕복 직항 검색 → (가는 편, 오는 편, 전체 인원 왕복 총액) 목록.
+                      retries: int = 4, delay: float = 1.0, how: str | None = None) -> list[tuple[Leg, Leg, int]]:
+    """왕복 직항 검색 → (가는 편, 오는 편, 전체 인원 왕복 총액) 목록. how 를 주면 그 방법 하나만 쓴다.
 
     Google 왕복 검색은 두 단계다. 먼저 가는 편 목록이 '그 편으로 갈 때의 왕복 최저가'와 함께 나오고,
     가는 편을 하나 골라야 오는 편과 왕복 총액이 나온다. 그래서 왕복 최저가가 cap 이하이고
@@ -328,9 +328,9 @@ def search_round_trip(origin: str, dest: str, depart: str, ret: str, passengers:
     fast-flights 가 보는 페이지에는 일부 항공편만 들어 있어서, 못 찾았다고 없는 것이 아니기 때문이다.
     """
     result: list | Exception = []
-    for how in _ways():
+    for way in ([how] if how else _ways()):
         try:
-            result = _round_trip(how, origin, dest, depart, ret, passengers, cap, expand, ok_out, retries, delay)
+            result = _round_trip(way, origin, dest, depart, ret, passengers, cap, expand, ok_out, retries, delay)
         except Blocked:
             raise
         except (FetchError, EmptyResult) as e:
