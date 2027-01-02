@@ -7,12 +7,9 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "CJJ-PVG-2027-01-09-2027-01-10": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
  "CJJ-PVG-2027-01-09-2027-01-11": {
-  "at": "2027-01-02T16:14+09:00",
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": []
  },
  "CJJ-PVG-2027-01-15-2027-01-17": {
@@ -23,23 +20,16 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "CJJ-PVG-2027-01-16-2027-01-17": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
  "CJJ-PVG-2027-01-16-2027-01-18": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
  "CJJ-PVG-2027-01-22-2027-01-24": {
-  "at": "2027-01-02T15:47+09:00",
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": []
  },
  "CJJ-PVG-2027-01-22-2027-01-25": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
- "CJJ-PVG-2027-01-23-2027-01-24": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
@@ -82,10 +72,6 @@
    }
   ]
  },
- "CJJ-PVG-2027-01-30-2027-01-31": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
  "CJJ-PVG-2027-01-30-2027-02-01": {
   "at": "2027-01-02T16:14+09:00",
   "options": [
@@ -125,10 +111,6 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "CJJ-PVG-2027-02-06-2027-02-07": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
  "CJJ-PVG-2027-02-12-2027-02-14": {
   "at": "2027-01-02T16:14+09:00",
   "options": [
@@ -164,37 +146,6 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "CJJ-PVG-2027-02-13-2027-02-14": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": [
-   {
-    "back": {
-     "airline": "스프링항공",
-     "arr_time": "14:05",
-     "date": "2027-02-14",
-     "dep_time": "10:55",
-     "dest": "CJJ",
-     "duration": 130,
-     "flight_no": "9C7049",
-     "origin": "PVG",
-     "price": 0
-    },
-    "out": {
-     "airline": "스프링항공",
-     "arr_time": "13:15",
-     "date": "2027-02-13",
-     "dep_time": "12:00",
-     "dest": "PVG",
-     "duration": 135,
-     "flight_no": "9C7050",
-     "origin": "CJJ",
-     "price": 0
-    },
-    "total": 963384,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTMoAGoFEgNDSkpyBRIDUFZHGhwSCjIwMjctMDItMTQoAGoFEgNQVkdyBRIDQ0pKQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
-   }
-  ]
- },
  "CJJ-PVG-2027-02-13-2027-02-15": {
   "at": "2027-01-02T16:14+09:00",
   "options": [
@@ -227,14 +178,11 @@
   ]
  },
  "CJJ-PVG-2027-02-19-2027-02-21": {
-  "at": "2027-01-02T15:47+09:00",
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": []
  },
  "CJJ-PVG-2027-02-19-2027-02-22": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
- "CJJ-PVG-2027-02-20-2027-02-21": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
@@ -250,15 +198,7 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "CJJ-TPE-2027-01-02-2027-01-03": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
  "CJJ-TPE-2027-01-02-2027-01-04": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
- "CJJ-TPE-2027-01-09-2027-01-10": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
@@ -270,24 +210,18 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "CJJ-TPE-2027-02-13-2027-02-14": {
-  "at": "2027-01-02T16:14+09:00",
+ "CJJ-TPE-2027-02-12-2027-02-15": {
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": []
  },
  "CJJ-TPE-2027-02-13-2027-02-15": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "CJJ-TPE-2027-02-20-2027-02-21": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
  "CJJ-TPE-2027-02-20-2027-02-22": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
- "CJJ-TPE-2027-02-27-2027-02-28": {
-  "at": "2027-01-02T16:14+09:00",
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": []
  },
  "ICN-CTS-2027-01-08-2027-01-11": {
@@ -310,12 +244,9 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "ICN-DLC-2027-01-09-2027-01-10": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
  "ICN-DLC-2027-01-09-2027-01-11": {
-  "at": "2027-01-02T16:14+09:00",
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": []
  },
  "ICN-DLC-2027-01-15-2027-01-17": {
@@ -323,27 +254,23 @@
   "options": []
  },
  "ICN-DLC-2027-01-15-2027-01-18": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
- "ICN-DLC-2027-01-16-2027-01-17": {
-  "at": "2027-01-02T16:14+09:00",
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": []
  },
  "ICN-DLC-2027-01-16-2027-01-18": {
-  "at": "2027-01-02T16:14+09:00",
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": []
  },
  "ICN-DLC-2027-01-22-2027-01-24": {
-  "at": "2027-01-02T16:14+09:00",
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": []
  },
  "ICN-DLC-2027-01-22-2027-01-25": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
- "ICN-DLC-2027-01-23-2027-01-24": {
-  "at": "2027-01-02T16:14+09:00",
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": []
  },
  "ICN-DLC-2027-01-23-2027-01-25": {
@@ -358,15 +285,7 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "ICN-DLC-2027-01-30-2027-01-31": {
-  "at": "2027-01-02T15:47+09:00",
-  "options": []
- },
  "ICN-DLC-2027-01-30-2027-02-01": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
- "ICN-DLC-2027-02-06-2027-02-07": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
@@ -378,19 +297,11 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "ICN-DLC-2027-02-20-2027-02-21": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
  "ICN-DLC-2027-02-20-2027-02-22": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
  "ICN-DLC-2027-02-26-2027-02-28": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
- "ICN-DLC-2027-02-27-2027-02-28": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
@@ -418,10 +329,6 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "ICN-HIJ-2027-01-16-2027-01-17": {
-  "at": "2027-01-02T15:47+09:00",
-  "options": []
- },
  "ICN-HIJ-2027-01-22-2027-01-25": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
@@ -435,10 +342,6 @@
   "options": []
  },
  "ICN-HIJ-2027-01-29-2027-02-01": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
- "ICN-HIJ-2027-01-30-2027-01-31": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
@@ -612,10 +515,6 @@
    }
   ]
  },
- "ICN-HIJ-2027-02-13-2027-02-14": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
  "ICN-HIJ-2027-02-13-2027-02-15": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
@@ -655,20 +554,22 @@
    }
   ]
  },
- "ICN-HIJ-2027-02-20-2027-02-21": {
+ "ICN-HIJ-2027-02-20-2027-02-22": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "ICN-HIJ-2027-02-20-2027-02-22": {
-  "at": "2027-01-02T16:14+09:00",
+ "ICN-HKG-2027-01-15-2027-01-17": {
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": []
  },
  "ICN-HKG-2027-01-15-2027-01-18": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "ICN-HKG-2027-01-16-2027-01-17": {
-  "at": "2027-01-02T16:14+09:00",
+ "ICN-HKG-2027-01-16-2027-01-18": {
+  "at": "2027-01-02T20:16+09:00",
+  "full": true,
   "options": []
  },
  "ICN-HKG-2027-01-22-2027-01-24": {
@@ -679,6 +580,11 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
+ "ICN-HKG-2027-01-23-2027-01-25": {
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
+  "options": []
+ },
  "ICN-HKG-2027-01-29-2027-01-31": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
@@ -687,12 +593,18 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "ICN-HKG-2027-01-30-2027-01-31": {
+ "ICN-HKG-2027-01-30-2027-02-01": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "ICN-HKG-2027-01-30-2027-02-01": {
-  "at": "2027-01-02T16:14+09:00",
+ "ICN-HKG-2027-02-12-2027-02-14": {
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
+  "options": []
+ },
+ "ICN-HKG-2027-02-12-2027-02-15": {
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": []
  },
  "ICN-HKG-2027-02-13-2027-02-15": {
@@ -707,10 +619,6 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "ICN-HKG-2027-02-20-2027-02-21": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
  "ICN-HKG-2027-02-20-2027-02-22": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
@@ -720,10 +628,6 @@
   "options": []
  },
  "ICN-HKG-2027-02-26-2027-03-01": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
- "ICN-HKG-2027-02-27-2027-02-28": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
@@ -818,10 +722,6 @@
    }
   ]
  },
- "ICN-KIX-2027-01-09-2027-01-10": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
  "ICN-KIX-2027-01-09-2027-01-11": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
@@ -912,10 +812,6 @@
     "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDEtMTUoAGoFEgNJQ05yBRIDS0lYGhwSCjIwMjctMDEtMTgoAGoFEgNLSVhyBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
    }
   ]
- },
- "ICN-KIX-2027-01-16-2027-01-17": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
  },
  "ICN-KIX-2027-01-16-2027-01-18": {
   "at": "2027-01-02T16:14+09:00",
@@ -1016,10 +912,6 @@
    }
   ]
  },
- "ICN-KIX-2027-01-30-2027-01-31": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
  "ICN-KIX-2027-01-30-2027-02-01": {
   "at": "2027-01-02T16:14+09:00",
   "options": [
@@ -1104,10 +996,6 @@
   ]
  },
  "ICN-KIX-2027-02-05-2027-02-07": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
- "ICN-KIX-2027-02-06-2027-02-07": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
@@ -1277,89 +1165,6 @@
    }
   ]
  },
- "ICN-KIX-2027-02-13-2027-02-14": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": [
-   {
-    "back": {
-     "airline": "에어서울",
-     "arr_time": "11:55",
-     "date": "2027-02-14",
-     "dep_time": "10:00",
-     "dest": "ICN",
-     "duration": 115,
-     "flight_no": "RS302",
-     "origin": "KIX",
-     "price": 0
-    },
-    "out": {
-     "airline": "에어서울",
-     "arr_time": "17:00",
-     "date": "2027-02-13",
-     "dep_time": "15:20",
-     "dest": "KIX",
-     "duration": 100,
-     "flight_no": "RS381",
-     "origin": "ICN",
-     "price": 0
-    },
-    "total": 985800,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTMoAGoFEgNJQ05yBRIDS0lYGhwSCjIwMjctMDItMTQoAGoFEgNLSVhyBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
-   },
-   {
-    "back": {
-     "airline": "에어서울",
-     "arr_time": "17:55",
-     "date": "2027-02-14",
-     "dep_time": "16:00",
-     "dest": "ICN",
-     "duration": 115,
-     "flight_no": "RS354",
-     "origin": "KIX",
-     "price": 0
-    },
-    "out": {
-     "airline": "에어서울",
-     "arr_time": "17:00",
-     "date": "2027-02-13",
-     "dep_time": "15:20",
-     "dest": "KIX",
-     "duration": 100,
-     "flight_no": "RS381",
-     "origin": "ICN",
-     "price": 0
-    },
-    "total": 1240800,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTMoAGoFEgNJQ05yBRIDS0lYGhwSCjIwMjctMDItMTQoAGoFEgNLSVhyBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
-   },
-   {
-    "back": {
-     "airline": "에어서울",
-     "arr_time": "20:05",
-     "date": "2027-02-14",
-     "dep_time": "18:00",
-     "dest": "ICN",
-     "duration": 125,
-     "flight_no": "RS382",
-     "origin": "KIX",
-     "price": 0
-    },
-    "out": {
-     "airline": "에어서울",
-     "arr_time": "17:00",
-     "date": "2027-02-13",
-     "dep_time": "15:20",
-     "dest": "KIX",
-     "duration": 100,
-     "flight_no": "RS381",
-     "origin": "ICN",
-     "price": 0
-    },
-    "total": 1240800,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTMoAGoFEgNJQ05yBRIDS0lYGhwSCjIwMjctMDItMTQoAGoFEgNLSVhyBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
-   }
-  ]
- },
  "ICN-KIX-2027-02-13-2027-02-15": {
   "at": "2027-01-02T16:14+09:00",
   "options": [
@@ -1451,10 +1256,6 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "ICN-KIX-2027-02-20-2027-02-21": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
  "ICN-KIX-2027-02-20-2027-02-22": {
   "at": "2027-01-02T16:14+09:00",
   "options": [
@@ -1538,10 +1339,6 @@
    }
   ]
  },
- "ICN-KIX-2027-02-27-2027-02-28": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
  "ICN-KKJ-2027-01-29-2027-02-01": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
@@ -1590,10 +1387,6 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "ICN-PEK-2027-01-09-2027-01-10": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
  "ICN-PEK-2027-01-09-2027-01-11": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
@@ -1603,10 +1396,6 @@
   "options": []
  },
  "ICN-PEK-2027-01-15-2027-01-18": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
- "ICN-PEK-2027-01-16-2027-01-17": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
@@ -1634,15 +1423,7 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "ICN-PEK-2027-01-30-2027-01-31": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
  "ICN-PEK-2027-01-30-2027-02-01": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
- "ICN-PEK-2027-02-06-2027-02-07": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
@@ -1654,8 +1435,93 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "ICN-PEK-2027-02-20-2027-02-21": {
-  "at": "2027-01-02T16:14+09:00",
+ "ICN-PEK-2027-02-19-2027-02-22": {
+  "at": "2027-01-02T20:16+09:00",
+  "full": true,
+  "options": [
+   {
+    "back": {
+     "airline": "대한항공",
+     "arr_time": "20:25",
+     "date": "2027-02-22",
+     "dep_time": "17:30",
+     "dest": "ICN",
+     "duration": 115,
+     "flight_no": "KE862",
+     "origin": "PEK",
+     "price": 0
+    },
+    "out": {
+     "airline": "대한항공",
+     "arr_time": "12:40",
+     "date": "2027-02-19",
+     "dep_time": "11:10",
+     "dest": "PEK",
+     "duration": 150,
+     "flight_no": "KE855",
+     "origin": "ICN",
+     "price": 0
+    },
+    "total": 826100,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTkoAGoFEgNJQ05yBRIDUEVLGhwSCjIwMjctMDItMjIoAGoFEgNQRUtyBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
+   },
+   {
+    "back": {
+     "airline": "대한항공",
+     "arr_time": "04:20",
+     "date": "2027-02-22",
+     "dep_time": "01:30",
+     "dest": "ICN",
+     "duration": 110,
+     "flight_no": "KE864",
+     "origin": "PEK",
+     "price": 0
+    },
+    "out": {
+     "airline": "대한항공",
+     "arr_time": "12:40",
+     "date": "2027-02-19",
+     "dep_time": "11:10",
+     "dest": "PEK",
+     "duration": 150,
+     "flight_no": "KE855",
+     "origin": "ICN",
+     "price": 0
+    },
+    "total": 875600,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTkoAGoFEgNJQ05yBRIDUEVLGhwSCjIwMjctMDItMjIoAGoFEgNQRUtyBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
+   },
+   {
+    "back": {
+     "airline": "대한항공",
+     "arr_time": "13:45",
+     "date": "2027-02-22",
+     "dep_time": "10:50",
+     "dest": "ICN",
+     "duration": 115,
+     "flight_no": "KE854",
+     "origin": "PEK",
+     "price": 0
+    },
+    "out": {
+     "airline": "대한항공",
+     "arr_time": "12:40",
+     "date": "2027-02-19",
+     "dep_time": "11:10",
+     "dest": "PEK",
+     "duration": 150,
+     "flight_no": "KE855",
+     "origin": "ICN",
+     "price": 0
+    },
+    "total": 875600,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTkoAGoFEgNJQ05yBRIDUEVLGhwSCjIwMjctMDItMjIoAGoFEgNQRUtyBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
+   }
+  ]
+ },
+ "ICN-PEK-2027-02-20-2027-02-22": {
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": []
  },
  "ICN-PEK-2027-02-26-2027-02-28": {
@@ -1663,15 +1529,96 @@
   "options": []
  },
  "ICN-PEK-2027-02-26-2027-03-01": {
-  "at": "2027-01-02T15:47+09:00",
-  "options": []
- },
- "ICN-PEK-2027-02-27-2027-02-28": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
+  "options": [
+   {
+    "back": {
+     "airline": "대한항공",
+     "arr_time": "04:20",
+     "date": "2027-03-01",
+     "dep_time": "01:30",
+     "dest": "ICN",
+     "duration": 110,
+     "flight_no": "KE864",
+     "origin": "PEK",
+     "price": 0
+    },
+    "out": {
+     "airline": "대한항공",
+     "arr_time": "16:25",
+     "date": "2027-02-26",
+     "dep_time": "15:00",
+     "dest": "PEK",
+     "duration": 145,
+     "flight_no": "KE861",
+     "origin": "ICN",
+     "price": 0
+    },
+    "total": 893107,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMjYoAGoFEgNJQ05yBRIDUEVLGhwSCjIwMjctMDMtMDEoAGoFEgNQRUtyBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
+   },
+   {
+    "back": {
+     "airline": "대한항공",
+     "arr_time": "04:20",
+     "date": "2027-03-01",
+     "dep_time": "01:30",
+     "dest": "ICN",
+     "duration": 110,
+     "flight_no": "KE864",
+     "origin": "PEK",
+     "price": 0
+    },
+    "out": {
+     "airline": "대한항공",
+     "arr_time": "14:10",
+     "date": "2027-02-26",
+     "dep_time": "12:50",
+     "dest": "PEK",
+     "duration": 140,
+     "flight_no": "KE859",
+     "origin": "ICN",
+     "price": 0
+    },
+    "total": 933900,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMjYoAGoFEgNJQ05yBRIDUEVLGhwSCjIwMjctMDMtMDEoAGoFEgNQRUtyBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
+   },
+   {
+    "back": {
+     "airline": "대한항공",
+     "arr_time": "13:45",
+     "date": "2027-03-01",
+     "dep_time": "10:50",
+     "dest": "ICN",
+     "duration": 115,
+     "flight_no": "KE854",
+     "origin": "PEK",
+     "price": 0
+    },
+    "out": {
+     "airline": "대한항공",
+     "arr_time": "16:25",
+     "date": "2027-02-26",
+     "dep_time": "15:00",
+     "dest": "PEK",
+     "duration": 145,
+     "flight_no": "KE861",
+     "origin": "ICN",
+     "price": 0
+    },
+    "total": 971700,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMjYoAGoFEgNJQ05yBRIDUEVLGhwSCjIwMjctMDMtMDEoAGoFEgNQRUtyBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
+   }
+  ]
  },
  "ICN-PEK-2027-02-27-2027-03-01": {
   "at": "2027-01-02T16:14+09:00",
+  "options": []
+ },
+ "ICN-PVG-2027-01-08-2027-01-11": {
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": []
  },
  "ICN-PVG-2027-02-19-2027-02-21": {
@@ -1679,10 +1626,6 @@
   "options": []
  },
  "ICN-PVG-2027-02-19-2027-02-22": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
- "ICN-PVG-2027-02-20-2027-02-21": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
@@ -1694,24 +1637,45 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "ICN-TAO-2027-01-02-2027-01-03": {
-  "at": "2027-01-02T15:47+09:00",
-  "options": []
- },
  "ICN-TAO-2027-01-08-2027-01-10": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
  "ICN-TAO-2027-01-08-2027-01-11": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
- "ICN-TAO-2027-01-09-2027-01-10": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
+  "options": [
+   {
+    "back": {
+     "airline": "제주항공",
+     "arr_time": "12:20",
+     "date": "2027-01-11",
+     "dep_time": "09:50",
+     "dest": "ICN",
+     "duration": 90,
+     "flight_no": "7C8402",
+     "origin": "TAO",
+     "price": 0
+    },
+    "out": {
+     "airline": "제주항공",
+     "arr_time": "08:50",
+     "date": "2027-01-08",
+     "dep_time": "08:10",
+     "dest": "TAO",
+     "duration": 100,
+     "flight_no": "7C8401",
+     "origin": "ICN",
+     "price": 0
+    },
+    "total": 924000,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDEtMDgoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDEtMTEoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
+   }
+  ]
  },
  "ICN-TAO-2027-01-09-2027-01-11": {
-  "at": "2027-01-02T16:14+09:00",
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": [
    {
     "back": {
@@ -1746,15 +1710,13 @@
   "options": []
  },
  "ICN-TAO-2027-01-15-2027-01-18": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
- "ICN-TAO-2027-01-16-2027-01-17": {
-  "at": "2027-01-02T16:14+09:00",
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": []
  },
  "ICN-TAO-2027-01-16-2027-01-18": {
-  "at": "2027-01-02T16:14+09:00",
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": [
    {
     "back": {
@@ -1818,91 +1780,9 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "ICN-TAO-2027-01-23-2027-01-24": {
-  "at": "2027-01-02T15:47+09:00",
-  "options": [
-   {
-    "back": {
-     "airline": "제주항공",
-     "arr_time": "00:20",
-     "date": "2027-01-24",
-     "dep_time": "21:50",
-     "dest": "ICN",
-     "duration": 90,
-     "flight_no": "7C8404",
-     "origin": "TAO",
-     "price": 0
-    },
-    "out": {
-     "airline": "제주항공",
-     "arr_time": "20:50",
-     "date": "2027-01-23",
-     "dep_time": "20:00",
-     "dest": "TAO",
-     "duration": 110,
-     "flight_no": "7C8403",
-     "origin": "ICN",
-     "price": 0
-    },
-    "total": 912000,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDEtMjMoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDEtMjQoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
-   },
-   {
-    "back": {
-     "airline": "제주항공",
-     "arr_time": "00:20",
-     "date": "2027-01-24",
-     "dep_time": "21:50",
-     "dest": "ICN",
-     "duration": 90,
-     "flight_no": "7C8404",
-     "origin": "TAO",
-     "price": 0
-    },
-    "out": {
-     "airline": "제주항공",
-     "arr_time": "08:50",
-     "date": "2027-01-23",
-     "dep_time": "08:10",
-     "dest": "TAO",
-     "duration": 100,
-     "flight_no": "7C8401",
-     "origin": "ICN",
-     "price": 0
-    },
-    "total": 942000,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDEtMjMoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDEtMjQoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
-   },
-   {
-    "back": {
-     "airline": "제주항공",
-     "arr_time": "12:20",
-     "date": "2027-01-24",
-     "dep_time": "09:50",
-     "dest": "ICN",
-     "duration": 90,
-     "flight_no": "7C8402",
-     "origin": "TAO",
-     "price": 0
-    },
-    "out": {
-     "airline": "제주항공",
-     "arr_time": "20:50",
-     "date": "2027-01-23",
-     "dep_time": "20:00",
-     "dest": "TAO",
-     "duration": 110,
-     "flight_no": "7C8403",
-     "origin": "ICN",
-     "price": 0
-    },
-    "total": 1047000,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDEtMjMoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDEtMjQoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
-   }
-  ]
- },
  "ICN-TAO-2027-01-23-2027-01-25": {
-  "at": "2027-01-02T16:14+09:00",
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": [
    {
     "back": {
@@ -1966,12 +1846,9 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "ICN-TAO-2027-01-30-2027-01-31": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
  "ICN-TAO-2027-01-30-2027-02-01": {
-  "at": "2027-01-02T16:14+09:00",
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": []
  },
  "ICN-TAO-2027-02-05-2027-02-07": {
@@ -1982,73 +1859,98 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "ICN-TAO-2027-02-06-2027-02-07": {
-  "at": "2027-01-02T16:14+09:00",
+ "ICN-TAO-2027-02-06-2027-02-08": {
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
+  "options": []
+ },
+ "ICN-TAO-2027-02-12-2027-02-14": {
+  "at": "2027-01-02T20:16+09:00",
+  "full": true,
   "options": [
    {
     "back": {
-     "airline": "제주항공",
-     "arr_time": "00:20",
-     "date": "2027-02-07",
-     "dep_time": "21:50",
+     "airline": "산둥항공",
+     "arr_time": "21:10",
+     "date": "2027-02-14",
+     "dep_time": "18:30",
      "dest": "ICN",
-     "duration": 90,
-     "flight_no": "7C8404",
+     "duration": 100,
+     "flight_no": "SC4619",
      "origin": "TAO",
      "price": 0
     },
     "out": {
-     "airline": "제주항공",
-     "arr_time": "20:50",
-     "date": "2027-02-06",
-     "dep_time": "20:00",
+     "airline": "산둥항공",
+     "arr_time": "07:25",
+     "date": "2027-02-12",
+     "dep_time": "06:55",
      "dest": "TAO",
-     "duration": 110,
-     "flight_no": "7C8403",
+     "duration": 90,
+     "flight_no": "SC4624",
      "origin": "ICN",
      "price": 0
     },
-    "total": 981000,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMDYoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDItMDcoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
+    "total": 800900,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTIoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDItMTQoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
    },
    {
     "back": {
-     "airline": "제주항공",
-     "arr_time": "12:20",
-     "date": "2027-02-07",
-     "dep_time": "09:50",
+     "airline": "산둥항공",
+     "arr_time": "11:20",
+     "date": "2027-02-14",
+     "dep_time": "08:55",
      "dest": "ICN",
-     "duration": 90,
-     "flight_no": "7C8402",
+     "duration": 85,
+     "flight_no": "SC4609",
      "origin": "TAO",
      "price": 0
     },
     "out": {
-     "airline": "제주항공",
-     "arr_time": "20:50",
-     "date": "2027-02-06",
-     "dep_time": "20:00",
+     "airline": "산둥항공",
+     "arr_time": "07:25",
+     "date": "2027-02-12",
+     "dep_time": "06:55",
      "dest": "TAO",
-     "duration": 110,
-     "flight_no": "7C8403",
+     "duration": 90,
+     "flight_no": "SC4624",
      "origin": "ICN",
      "price": 0
     },
-    "total": 1161000,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMDYoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDItMDcoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
+    "total": 800900,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTIoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDItMTQoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
+   },
+   {
+    "back": {
+     "airline": "산둥항공",
+     "arr_time": "21:10",
+     "date": "2027-02-14",
+     "dep_time": "18:30",
+     "dest": "ICN",
+     "duration": 100,
+     "flight_no": "SC4619",
+     "origin": "TAO",
+     "price": 0
+    },
+    "out": {
+     "airline": "산둥항공",
+     "arr_time": "22:45",
+     "date": "2027-02-12",
+     "dep_time": "22:10",
+     "dest": "TAO",
+     "duration": 95,
+     "flight_no": "SC4620",
+     "origin": "ICN",
+     "price": 0
+    },
+    "total": 869600,
+    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTIoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDItMTQoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
    }
   ]
  },
- "ICN-TAO-2027-02-06-2027-02-08": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
  "ICN-TAO-2027-02-12-2027-02-15": {
-  "at": "2027-01-02T15:47+09:00",
-  "options": []
- },
- "ICN-TAO-2027-02-13-2027-02-14": {
-  "at": "2027-01-02T16:14+09:00",
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": []
  },
  "ICN-TAO-2027-02-13-2027-02-15": {
@@ -2060,7 +1962,8 @@
   "options": []
  },
  "ICN-TAO-2027-02-19-2027-02-22": {
-  "at": "2027-01-02T16:14+09:00",
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": [
    {
     "back": {
@@ -2090,91 +1993,9 @@
    }
   ]
  },
- "ICN-TAO-2027-02-20-2027-02-21": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": [
-   {
-    "back": {
-     "airline": "제주항공",
-     "arr_time": "00:20",
-     "date": "2027-02-21",
-     "dep_time": "21:50",
-     "dest": "ICN",
-     "duration": 90,
-     "flight_no": "7C8404",
-     "origin": "TAO",
-     "price": 0
-    },
-    "out": {
-     "airline": "제주항공",
-     "arr_time": "20:50",
-     "date": "2027-02-20",
-     "dep_time": "20:00",
-     "dest": "TAO",
-     "duration": 110,
-     "flight_no": "7C8403",
-     "origin": "ICN",
-     "price": 0
-    },
-    "total": 897000,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMjAoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDItMjEoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
-   },
-   {
-    "back": {
-     "airline": "제주항공",
-     "arr_time": "00:20",
-     "date": "2027-02-21",
-     "dep_time": "21:50",
-     "dest": "ICN",
-     "duration": 90,
-     "flight_no": "7C8404",
-     "origin": "TAO",
-     "price": 0
-    },
-    "out": {
-     "airline": "제주항공",
-     "arr_time": "08:50",
-     "date": "2027-02-20",
-     "dep_time": "08:10",
-     "dest": "TAO",
-     "duration": 100,
-     "flight_no": "7C8401",
-     "origin": "ICN",
-     "price": 0
-    },
-    "total": 987000,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMjAoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDItMjEoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
-   },
-   {
-    "back": {
-     "airline": "제주항공",
-     "arr_time": "12:20",
-     "date": "2027-02-21",
-     "dep_time": "09:50",
-     "dest": "ICN",
-     "duration": 90,
-     "flight_no": "7C8402",
-     "origin": "TAO",
-     "price": 0
-    },
-    "out": {
-     "airline": "제주항공",
-     "arr_time": "20:50",
-     "date": "2027-02-20",
-     "dep_time": "20:00",
-     "dest": "TAO",
-     "duration": 110,
-     "flight_no": "7C8403",
-     "origin": "ICN",
-     "price": 0
-    },
-    "total": 1077000,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMjAoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDItMjEoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
-   }
-  ]
- },
  "ICN-TAO-2027-02-20-2027-02-22": {
-  "at": "2027-01-02T16:14+09:00",
+  "at": "2027-01-02T20:16+09:00",
+  "full": false,
   "options": [
    {
     "back": {
@@ -2238,63 +2059,6 @@
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },
- "ICN-TAO-2027-02-27-2027-02-28": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": [
-   {
-    "back": {
-     "airline": "제주항공",
-     "arr_time": "00:20",
-     "date": "2027-02-28",
-     "dep_time": "21:50",
-     "dest": "ICN",
-     "duration": 90,
-     "flight_no": "7C8404",
-     "origin": "TAO",
-     "price": 0
-    },
-    "out": {
-     "airline": "제주항공",
-     "arr_time": "20:50",
-     "date": "2027-02-27",
-     "dep_time": "20:00",
-     "dest": "TAO",
-     "duration": 110,
-     "flight_no": "7C8403",
-     "origin": "ICN",
-     "price": 0
-    },
-    "total": 951000,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMjcoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDItMjgoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
-   },
-   {
-    "back": {
-     "airline": "제주항공",
-     "arr_time": "12:20",
-     "date": "2027-02-28",
-     "dep_time": "09:50",
-     "dest": "ICN",
-     "duration": 90,
-     "flight_no": "7C8402",
-     "origin": "TAO",
-     "price": 0
-    },
-    "out": {
-     "airline": "제주항공",
-     "arr_time": "20:50",
-     "date": "2027-02-27",
-     "dep_time": "20:00",
-     "dest": "TAO",
-     "duration": 110,
-     "flight_no": "7C8403",
-     "origin": "ICN",
-     "price": 0
-    },
-    "total": 1311000,
-    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMjcoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDItMjgoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW"
-   }
-  ]
- },
  "ICN-TAO-2027-02-27-2027-03-01": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
@@ -2316,10 +2080,6 @@
   "options": []
  },
  "ICN-TPE-2027-02-13-2027-02-15": {
-  "at": "2027-01-02T16:14+09:00",
-  "options": []
- },
- "ICN-TPE-2027-02-20-2027-02-21": {
   "at": "2027-01-02T16:14+09:00",
   "options": []
  },

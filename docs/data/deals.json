@@ -2555,28 +2555,26 @@
    "trip": "2박3일(금~일)",
    "depart": "2027-02-12",
    "ret": "2027-02-14",
-   "total": 920200,
-   "url": "https://aviaseek.com/en/results?flightSearch=ICN0212TAO0214y210&currency=USD",
+   "total": 800900,
+   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTIoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDItMTQoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
    "new": false,
-   "source": "aviaseek",
-   "checked": "2026-12-31T20:05+09:00",
+   "source": "google",
+   "checked": "2027-01-02T20:16+09:00",
    "out": {
     "date": "2027-02-12",
-    "dep": "07:20",
-    "arr": "08:15",
-    "duration": 115,
-    "airline": "진에어",
-    "flight_no": "LJ841",
-    "price": 0
+    "dep": "06:55",
+    "arr": "07:25",
+    "duration": 90,
+    "airline": "산둥항공",
+    "flight_no": "SC4624"
    },
    "back": {
     "date": "2027-02-14",
-    "dep": "09:20",
-    "arr": "11:50",
-    "duration": 90,
-    "airline": "진에어",
-    "flight_no": "LJ842",
-    "price": 0
+    "dep": "18:30",
+    "arr": "21:10",
+    "duration": 100,
+    "airline": "산둥항공",
+    "flight_no": "SC4619"
    }
   }
  ]
