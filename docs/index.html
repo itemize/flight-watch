@@ -288,7 +288,7 @@ function ticket(d) {
       <div class="legs">${leg("가는 편", d.out, d.depart)}${leg("오는 편", d.back, d.ret)}</div>
     </div>
     <div class="cut">
-      <div><small>3인 왕복 · ${esc(d.out.airline)}${from(d) ? ` · ${from(d)} 가격` : ""} · ${ageLabel(d)}</small><strong>${won(d.total)}</strong></div>
+      <div><small>3인 왕복 · ${esc(d.out.airline)}${from(d) ? ` · ${from(d)}` : ""} · ${ageLabel(d)}</small><strong>${won(d.total)}</strong></div>
       <a class="go" href="${esc(d.url)}" target="_blank" rel="noopener">${from(d) ? from(d) + "에서 보기" : "보기"}</a>
     </div>
   </article>`;
