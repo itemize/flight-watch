@@ -6,7 +6,7 @@ import pytest
 from flightwatch import aviaseek as av
 from flightwatch.dates import Trip
 from flightwatch.google import Leg
-from flightwatch.naver import RoundTrip
+from flightwatch.match import RoundTrip
 
 NOW = datetime(2026, 12, 31, 9, 0)
 OUT = Leg("ICN", "DLC", "2027-01-16", "17:30", "17:50", 80, "중국남방항공", "CZ696", 0)
@@ -66,11 +66,11 @@ def test_query_waits_and_reads_more_pages(monkeypatch):
     assert [(a.get("search_id"), a.get("offset")) for a in sent] == [(None, None), ("s", None), ("s", 100)]
 
 
-def test_pick_rotates_and_skips_fresh_naver():
+def test_pick_asks_oldest_first_then_cheapest():
     at = lambda h: (NOW - timedelta(hours=h)).isoformat(timespec="minutes")
     prices = {"a": 900, "b": 800, "c": 700, "d": 1100}
-    assert av.pick(prices, {"b": at(5)}, {"c": {"at": at(3)}, "a": {"at": at(60)}}, NOW, 2, 48) == ["a", "d"]
-    assert av.pick(prices, {"b": at(5)}, {"c": {"at": at(3)}}, NOW, 9, 48) == ["a", "d", "b"]
+    assert av.pick(prices, {"b": at(5), "c": at(9)}, 3) == ["a", "d", "c"]  # 안 물어본 것(싼 순) → 물어본 지 오래된 것
+    assert av.pick(prices, {}, 9) == ["c", "b", "a", "d"]
 
 
 def test_check_stops_on_quota_and_repeated_failure():

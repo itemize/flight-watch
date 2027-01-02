@@ -1,9 +1,8 @@
 """Kiwi.com 공개 MCP 서버로 전체 노선×주말을 빠르게 훑어 후보를 고르기.
 
-일정마다 목적지 몇 개를 한 번에 물어 최저가를 받는다 (기간을 넓게 물으면 결과가 많이 빠진다). 네이버보다 비싸게 나오는 편이라
-(확인한 후보에서 2~20%) 예산보다 여유를 두고 후보를 고르고, 최종 가격은 네이버로 확인한다.
-응답은 15건까지라, 꽉 차면 목적지를 반으로 나눠 다시 묻는다.
-네이버 조회가 안 될 때는 여기서 받은 항공편(options)으로 목록을 대신 만든다.
+일정마다 목적지 몇 개를 한 번에 물어 최저가를 받는다 (기간을 넓게 물으면 결과가 많이 빠진다). 응답은 15건까지라, 꽉 차면 목적지를 반으로 나눠 다시 묻는다.
+여기서 받은 항공편(options)으로 목록을 만들고, 구글·AviaSeek 에서 더 싼 가격을 찾으면 그쪽을 쓴다.
+다른 곳보다 조금 비싸게 나오는 편이라 예산보다 여유를 두고 후보(prices)를 고른다.
 """
 
 import json
@@ -16,12 +15,12 @@ from dataclasses import dataclass, field
 import requests
 
 from .google import Leg
-from .naver import RoundTrip
+from .match import RoundTrip
 
 URL = "https://mcp.kiwi.com"
 HEADERS = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
 PAGE = 15  # 응답 최대 건수
-AIRLINES = {  # Kiwi.com 은 영어 이름을 줘서 네이버와 같은 이름으로 바꿈
+AIRLINES = {  # Kiwi.com 은 영어 이름을 줘서 한글 이름으로 바꿈
     "KE": "대한항공", "OZ": "아시아나항공", "7C": "제주항공", "LJ": "진에어", "TW": "티웨이항공", "ZE": "이스타항공",
     "RS": "에어서울", "BX": "에어부산", "RF": "에어로케이", "WE": "파라타항공", "YP": "에어프레미아",
     "MM": "피치항공", "ZG": "집에어", "JL": "일본항공", "NH": "전일본공수", "IT": "타이거에어 타이완", "TR": "스쿠트항공",
@@ -84,7 +83,7 @@ def _leg(seg: dict) -> Leg:
 
 
 def to_round_trip(it: dict) -> RoundTrip | None:
-    """검색 결과 하나를 네이버 결과와 같은 모양으로. 직항 왕복이 아니거나 정보가 모자라면 None."""
+    """검색 결과 하나를 RoundTrip 으로. 직항 왕복이 아니거나 정보가 모자라면 None."""
     try:
         (out,), (back,) = it["outbound"]["segments"], it["inbound"]["segments"]
         return RoundTrip(_leg(out), _leg(back), round(it["price"]), source="kiwi", url=it["bookingUrl"])

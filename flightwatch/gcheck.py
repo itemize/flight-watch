@@ -22,9 +22,9 @@ from pathlib import Path
 
 import yaml
 
-from . import aviaseek, google, schedule, site
+from . import aviaseek, google, schedule
 from .dates import weekend_trips
-from .naver import RoundTrip
+from .match import RoundTrip
 
 ROOT = Path(__file__).resolve().parent.parent
 KST = timezone(timedelta(hours=9))
@@ -69,8 +69,8 @@ def to_dict(r: RoundTrip) -> dict:
     return {"total": r.total, "url": r.url, "out": asdict(r.out), "back": asdict(r.back)}
 
 
-def from_dict(d: dict) -> RoundTrip:
-    return RoundTrip(google.Leg(**d["out"]), google.Leg(**d["back"]), d["total"], source="google", url=d["url"])
+def from_dict(d: dict, at: str = "") -> RoundTrip:
+    return RoundTrip(google.Leg(**d["out"]), google.Leg(**d["back"]), d["total"], source="google", url=d["url"], at=at)
 
 
 def fresh(store: dict, now: datetime, hours: float) -> dict[str, list[RoundTrip]]:
@@ -79,7 +79,7 @@ def fresh(store: dict, now: datetime, hours: float) -> dict[str, list[RoundTrip]
     for k, e in store.items():
         try:
             if now - datetime.fromisoformat(e["at"]) <= timedelta(hours=hours):
-                out[k] = [from_dict(d) for d in e["options"]]
+                out[k] = [from_dict(d, e["at"]) for d in e["options"]]
         except (KeyError, TypeError, ValueError):
             continue
     return out
@@ -119,9 +119,7 @@ def main() -> int:
         return 0
     asked = {k: v for k, v in schedule.load(state / "google.json").items() if k in jobs}
     store = {k: v for k, v in schedule.load(state / "google_deals.json").items() if k in jobs}
-    # 네이버가 다시 되면 그쪽에서 최근에 확인한 조합은 건너뛴다
-    keys = aviaseek.pick(prices, asked, schedule.load(state / "searched.json"), now,
-                         args.limit or int(gc.get("max_per_run", 30)), site.KEEP_HOURS)
+    keys = aviaseek.pick(prices, asked, args.limit or int(gc.get("max_per_run", 30)))
     t0 = time.time()
     results, error = try_google([jobs[k] for k in keys], pax, float(cfg.get("request_delay_sec", 1.0)),
                                 t0 + float(gc.get("time_budget_min", 12)) * 60, limit=len(keys),

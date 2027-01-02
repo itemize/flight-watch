@@ -1,7 +1,7 @@
-"""네이버가 안 될 때 Kiwi.com 가격으로 대신하기."""
+"""Kiwi.com·구글·AviaSeek 가격으로 목록 만들기."""
 from datetime import datetime, timedelta, timezone
 
-from flightwatch import health, kiwi, site
+from flightwatch import kiwi, site
 
 NOW = datetime(2026, 12, 30, 20, 0, tzinfo=timezone(timedelta(hours=9)))
 ago = lambda h: (NOW - timedelta(hours=h)).isoformat(timespec="minutes")
@@ -26,41 +26,32 @@ def test_to_round_trip():
     assert kiwi.to_round_trip({"price": 1}) is None
 
 
-def prev(dest, total, source="naver", checked=None):
+def prev(dest, total, source="aviaseek", checked=None):
     d = {"origin": "ICN", "dest": dest, "depart": "2027-02-19", "ret": "2027-02-22", "total": total, "source": source, "checked": checked}
     return d, site.deal_id(d)
 
 
 def test_blend():
-    fresh, k1 = prev("KKJ", 700, checked=ago(10))            # 최근 네이버, Kiwi 가 더 비쌈 → 네이버 유지
-    beaten, k2 = prev("KIX", 900, checked=ago(10))           # Kiwi 가 더 쌈 → Kiwi
-    stale, k3 = prev("TAO", 600, checked=ago(60))            # 오래된 네이버 → Kiwi
-    gone, k4 = prev("DLC", 600)                              # 기록에서도 오래됨, Kiwi 에도 없음 → 뺌
-    old_format, k5 = prev("TPE", 800)                        # checked 가 없는 이전 형식은 조회 기록의 시각으로 판단
+    fresh, k1 = prev("KKJ", 700, checked=ago(10))            # 최근에 확인한 AviaSeek, 이번 가격이 더 비쌈 → 그대로
+    beaten, k2 = prev("KIX", 900, "google", ago(10))         # 이번 가격이 더 쌈 → 바꿈
+    stale, k3 = prev("TAO", 600, checked=ago(60))            # 확인한 지 오래됨, 이번 가격 있음 → 바꿈
+    gone, k4 = prev("DLC", 600, checked=ago(60))             # 오래됐고 이번에 가격 없음 → 지우지 않고 남김 (흐리게 표시)
+    no_time, k5 = prev("TPE", 800, "")                       # 언제 확인했는지 모르는 옛 기록도 남김
     kiwi_missed, k6 = prev("HKG", 800, "kiwi", ago(5))       # 이번에 답을 못 받은 Kiwi → 유지
     kiwi_gone, k7 = prev("PVG", 800, "kiwi", ago(5))         # 이번에 사라진 Kiwi → 뺌
     found = {k1: 830, k2: 850, k3: 750, "ICN-NRT-2027-02-19-2027-02-22": 990}
-    show, drop = site.blend([fresh, beaten, stale, gone, old_format, kiwi_missed, kiwi_gone], found, {k6},
-                            {k4: {"at": ago(90)}, k5: {"at": ago(3)}}, NOW)
+    show, drop = site.blend([fresh, beaten, stale, gone, no_time, kiwi_missed, kiwi_gone], found, {k6}, NOW)
     assert show == {k2, k3, "ICN-NRT-2027-02-19-2027-02-22"}
-    assert drop == {k2, k3, k4, k7}
+    assert drop == {k2, k3, k7}
 
 
-def test_old_kiwi_prices_expire(tmp_path):
+def test_old_prices_are_kept_with_their_check_time(tmp_path):
     leg = {"date": "2027-02-19", "dep": "10:00", "arr": "12:00"}
     old = [dict(prev(dest, 1, "kiwi", ago(h))[0], out=leg, back=dict(leg, date="2027-02-22")) for dest, h in (("KIX", 60), ("KKJ", 5))]
     site._write("deals.json", {"deals": old}, tmp_path)
     site.write_deals([], set(), NOW, 10, {}, "2027-03-01", False, data_dir=tmp_path)
-    assert [d["dest"] for d in site.load_deals(tmp_path)] == ["KKJ"]
-
-
-def test_fallback_mode_is_remembered(tmp_path):
-    p = tmp_path / "alert.json"
-    assert not health.in_fallback(p)
-    health.mark_alerted(p, NOW, mode="kiwi")
-    assert health.in_fallback(p) and health.should_alert(p, NOW)  # Kiwi.com 까지 고장 나면 바로 경고
-    health.mark_alerted(p, NOW)
-    assert not health.in_fallback(p) and not health.should_alert(p, NOW)
+    kept = site.load_deals(tmp_path)  # 오래된 가격도 지우지 않는다 (웹페이지가 확인 시각을 보고 흐리게 표시)
+    assert [(d["dest"], d["checked"]) for d in kept] == [("KIX", ago(60)), ("KKJ", ago(5))]
 
 
 def test_google_is_retried_and_stops_when_blocked(monkeypatch):
@@ -129,10 +120,11 @@ def test_sweep_drops_open_jaw_and_shifted_dates():
 
 def test_google_prices_from_pc_are_used_while_fresh():
     from flightwatch import gcheck, google
-    from flightwatch.naver import RoundTrip
+    from flightwatch.match import RoundTrip
     leg = lambda a, b, day: google.Leg(a, b, day, "09:00", "11:00", 120, "진에어", "LJ1", 0)
     r = RoundTrip(leg("ICN", "KIX", "2027-02-19"), leg("KIX", "ICN", "2027-02-22"), 900000, source="google", url="https://www.google.com/x")
     store = {"new": {"at": ago(3), "options": [gcheck.to_dict(r)]}, "old": {"at": ago(20), "options": [gcheck.to_dict(r)]},
              "none": {"at": ago(1), "options": []}, "broken": {"at": ago(1)}}
     seen = gcheck.fresh(store, NOW, 12)
-    assert seen == {"new": [r], "none": []}
+    from dataclasses import replace
+    assert seen == {"new": [replace(r, at=ago(3))], "none": []}  # 확인한 시각이 따라온다

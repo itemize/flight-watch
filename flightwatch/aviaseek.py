@@ -1,10 +1,10 @@
 """AviaSeek 공개 MCP 서버 (https://aviaseek.com/mcp, 키 없음) 로 왕복 직항 가격 확인.
 
-네이버가 안 될 때만 쓴다. Kiwi.com 보다 네이버에 가까운 가격이 나오지만
+Kiwi.com 보다 싼 가격이 나올 때가 많지만
 - 하루 50건(IP 기준)까지라 실행마다 몇 건만 묻는다.
 - 원화를 지원하지 않아 달러로 받고, Kiwi.com 의 같은 항공편 원화/달러 가격으로 환율을 구한다.
 - 시각이 UTC 이고, 도착 공항과 오는 편의 항공사·편명을 알려주지 않는다. 그래서 같은 노선에서 실제로 다니는 편
-  (Kiwi.com·네이버 결과)과 맞춰 보고, 확실히 맞는 것만 쓴다.
+  (Kiwi.com 결과와 이전 목록)과 맞춰 보고, 확실히 맞는 것만 쓴다.
 """
 
 import json
@@ -19,7 +19,7 @@ from . import kiwi
 from .dates import Trip
 from .google import Leg
 from .match import airline_code
-from .naver import RoundTrip
+from .match import RoundTrip
 
 URL = "https://aviaseek.com/mcp"
 HEADERS = {"accept": "application/json, text/event-stream"}
@@ -151,10 +151,9 @@ def usd_rate(options: dict, pax: dict, cap: int, ask=kiwi.query, tries: int = 6,
     return None
 
 
-def pick(prices: dict, asked: dict, history: dict, now: datetime, n: int, fresh_hours: float) -> list[str]:
-    """물어볼 조합: 최근에 네이버로 확인한 것은 빼고, 물어본 지 오래된 순, 같으면 Kiwi.com 가격이 싼 순."""
-    fresh = lambda k: k in history and now - datetime.fromisoformat(history[k]["at"]) <= timedelta(hours=fresh_hours)
-    return sorted((k for k in prices if not fresh(k)), key=lambda k: (asked.get(k, ""), prices[k], k))[:n]
+def pick(prices: dict, asked: dict, n: int) -> list[str]:
+    """물어볼 조합: 물어본 지 오래된 순, 같으면 Kiwi.com 가격이 싼 순."""
+    return sorted(prices, key=lambda k: (asked.get(k, ""), prices[k], k))[:n]
 
 
 def check(keys: list[str], jobs: dict, pax: dict, known: dict, rate: float, deadline: float, ask=query,

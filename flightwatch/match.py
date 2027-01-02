@@ -8,6 +8,17 @@ from .google import Leg
 
 
 @dataclass(frozen=True)
+class RoundTrip:
+    """검색에서 받은 왕복 조합 하나."""
+    out: Leg
+    back: Leg
+    total: int  # 전체 인원 왕복 총액 (원)
+    source: str = ""  # 가격을 가져온 곳: kiwi, google, aviaseek
+    url: str = ""  # 예약 링크
+    at: str = ""  # 가격을 확인한 시각 (비어 있으면 이번 실행)
+
+
+@dataclass(frozen=True)
 class Deal:
     trip: Trip
     origin: str
@@ -16,8 +27,9 @@ class Deal:
     back: Leg
     japan: bool
     fare: int = 0  # 왕복 운임 총액 (편도 가격을 따로 알 수 없을 때)
-    source: str = "naver"  # 가격을 가져온 곳: naver, kiwi, google, aviaseek
-    url: str = ""  # 네이버가 아닐 때 예약 링크
+    source: str = ""  # 가격을 가져온 곳: kiwi, google, aviaseek
+    url: str = ""  # 예약 링크
+    at: str = ""  # 가격을 확인한 시각 (비어 있으면 이번 실행)
 
     @property
     def total(self) -> int:
@@ -71,7 +83,7 @@ def stay_hours(out_date: str, out_dep: str, out_arr: str, back_date: str, back_d
 
 def best_round_trip(trip: Trip, origin: str, dest: str, options: list, budget: int, max_duration: int,
                     japan: bool, same_airline: bool = False, min_stay: float = 0) -> Deal | None:
-    """왕복 조합(naver.RoundTrip) 중 조건에 맞는 가장 싼 것 (없으면 None)."""
+    """왕복 조합(RoundTrip) 중 조건에 맞는 가장 싼 것 (없으면 None)."""
     ok = [r for r in options
           if ok_leg(r.out, max_duration, trip.min_depart_hour) and ok_leg(r.back, max_duration)
           and (not same_airline or airline_code(r.out) == airline_code(r.back))
@@ -81,7 +93,7 @@ def best_round_trip(trip: Trip, origin: str, dest: str, options: list, budget: i
     if best is None or best.total > budget:
         return None
     return Deal(trip, origin, dest, best.out, best.back, japan, fare=best.total,
-                source=getattr(best, "source", "naver"), url=getattr(best, "url", ""))
+                source=best.source, url=best.url, at=best.at)
 
 
 def sort_deals(deals: list[Deal]) -> list[Deal]:

@@ -11,7 +11,7 @@ from .match import Deal, stay_hours
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "docs" / "data"
-KEEP_HOURS = 48  # 네이버가 안 될 때 이전 네이버 가격을 남겨 두는 시간, 네이버가 될 때 다른 곳 가격을 남겨 두는 시간
+KEEP_HOURS = 48  # 확인한 지 이 시간이 지난 가격은 오래된 가격으로 본다 (지우지 않고 웹페이지에서 흐리게 표시)
 
 
 def _leg(l) -> dict:
@@ -23,7 +23,7 @@ def deal_dict(d: Deal, origin_name: str, city: str, url: str, new: bool, now: da
     return {"origin": d.origin, "origin_name": origin_name, "dest": d.dest, "city": city, "japan": d.japan,
             "trip": d.trip.name, "depart": d.trip.depart.isoformat(), "ret": d.trip.ret.isoformat(),
             "total": d.total, "url": url, "new": new, "source": d.source,
-            "checked": now.isoformat(timespec="minutes") if now else None, "out": _leg(d.out), "back": _leg(d.back)}
+            "checked": d.at or (now.isoformat(timespec="minutes") if now else None), "out": _leg(d.out), "back": _leg(d.back)}
 
 
 def _write(name: str, data: dict, data_dir: Path) -> None:
@@ -39,21 +39,21 @@ def recent(checked: str | None, now: datetime) -> bool:
     return bool(checked) and now - datetime.fromisoformat(checked) <= timedelta(hours=KEEP_HOURS)
 
 
-def blend(previous: list[dict], found: dict[str, int], missed: set[str], history: dict, now: datetime) -> tuple[set, set]:
-    """네이버가 안 될 때, 이전 목록과 이번 Kiwi.com 결과(found: {키: 가격})를 어떻게 섞을지.
+def blend(previous: list[dict], found: dict[str, int], missed: set[str], now: datetime) -> tuple[set, set]:
+    """이전 목록과 이번 결과(found: {키: 가격})를 어떻게 섞을지.
 
-    - 최근에 확인한 네이버 가격은 그대로 둔다 (Kiwi.com 이 더 싸면 바꿈). 오래된 것은 못 믿으므로 뺀다.
-    - 이전 Kiwi.com 가격은 이번에 답을 못 받은 것만 남긴다.
-    돌려주는 값: (목록에 넣을 Kiwi.com 키, 이전 목록에서 뺄 키)
+    - 이전 구글·AviaSeek 가격은 매번 다시 묻지 못하므로, 이번 가격보다 비싸지 않으면 그대로 둔다.
+      확인한 지 오래됐으면(KEEP_HOURS) 이번 가격으로 바꾸되, 이번에 가격이 없으면 지우지 않고 남긴다 (웹페이지가 흐리게 표시).
+    - 이전 Kiwi.com 가격은 이번에 답을 못 받은 것만 남긴다 (답을 받았는데 없으면 사라진 것이므로 뺀다).
+    돌려주는 값: (이번 결과 중 목록에 넣을 키, 이전 목록에서 뺄 키)
     """
     show, drop = set(found), set()
     for d in previous:
         k = deal_id(d)
         if d.get("source") == "kiwi":
-            keep = k in missed and k not in found and recent(d.get("checked"), now)
+            keep = k in missed and k not in found
         else:
-            keep = (recent(d.get("checked") or history.get(k, {}).get("at"), now)
-                    and found.get(k, float("inf")) >= d["total"])
+            keep = k not in found or (recent(d.get("checked"), now) and found[k] >= d["total"])
         if keep:
             show.discard(k)
         else:
@@ -80,12 +80,11 @@ def load_deals(data_dir: Path = DATA_DIR) -> list[dict]:
 
 
 def write_deals(deals: list[dict], searched: set[str], now: datetime, budget: int, passengers: dict,
-                end_date: str, partial: bool, min_stay: float = 0, fallback: bool = False, data_dir: Path = DATA_DIR) -> None:
+                end_date: str, partial: bool, min_stay: float = 0, data_dir: Path = DATA_DIR) -> None:
     merged = merge_deals(load_deals(data_dir), deals, searched, now.date().isoformat(), end_date, budget, min_stay)
     merged = [d for d in merged if (d["out"]["date"], d["back"]["date"]) == (d["depart"], d["ret"])]  # 날짜가 어긋난 것은 뺌
-    merged = [d for d in merged if d.get("source", "naver") == "naver" or recent(d.get("checked"), now)]
     _write("deals.json", {"updated": now.isoformat(timespec="minutes"), "budget": budget,
-                          "passengers": passengers, "end_date": end_date, "partial": partial, "min_stay_hours": min_stay, "fallback": fallback,
+                          "passengers": passengers, "end_date": end_date, "partial": partial, "min_stay_hours": min_stay,
                           "deals": merged}, data_dir)
 
 

@@ -1,10 +1,9 @@
 """현지 체류 시간이 너무 짧은 항공권 제외."""
 from datetime import date
-from types import SimpleNamespace
 
 from flightwatch.dates import Trip
 from flightwatch.google import Leg
-from flightwatch.match import best_round_trip, stay_hours
+from flightwatch.match import RoundTrip, best_round_trip, stay_hours
 from flightwatch.site import merge_deals
 
 
@@ -18,8 +17,7 @@ def test_stay_hours():
 
 def rt(total, dep, arr, back_dep):
     leg = lambda a, b, day, d, r: Leg(a, b, day, d, r, 150, "이스타항공", "ZE1", 0)
-    return SimpleNamespace(out=leg("CJJ", "PVG", "2027-02-20", dep, arr),
-                           back=leg("PVG", "CJJ", "2027-02-21", back_dep, "06:00"), total=total)
+    return RoundTrip(leg("CJJ", "PVG", "2027-02-20", dep, arr), leg("PVG", "CJJ", "2027-02-21", back_dep, "06:00"), total)
 
 
 def test_best_round_trip_skips_short_stay():
