@@ -10,6 +10,7 @@ Google 은 GitHub Actions 같은 서버에서 온 조회를 거절해서, 구글
   python -m flightwatch.gcheck --limit 5 --no-push
   python -m flightwatch.gcheck --method fast-flights --limit 200 --minutes 40   # Chrome 없이 전체 후보를 한 번에
   python -m flightwatch.gcheck --all --method fast-flights --minutes 40         # 후보가 아닌 조합까지 전부 (전수조사)
+  python -m flightwatch.gcheck --all --origin CJJ --method fast-flights         # 청주 출발만 전부
 
 - 무엇을 확인할지: Actions 검색이 Kiwi.com 으로 추린 후보(state/candidates.json) 중 확인한 지 오래된 것부터
 - 기록: state/google.json (언제 물어봤는지, 실패 포함), state/google_deals.json (받은 왕복 조합). 이 두 파일은 PC 만 고친다
@@ -240,6 +241,7 @@ def main() -> int:
     ap.add_argument("--method", choices=google.METHODS, help="구글을 읽는 방법 (기본: config 의 google.method)")
     ap.add_argument("--workers", type=int, help="fast-flights 조회를 동시에 몇 개 보낼지 (기본: config 의 google.workers)")
     ap.add_argument("--minutes", type=float, help="최대 시간(분) (기본: config 의 google.time_budget_min)")
+    ap.add_argument("--origin", action="append", help="특정 출발지만 (반복 가능, 예: --origin CJJ)")
     ap.add_argument("--all", action="store_true",
                     help="후보만이 아니라 모든 노선×일정을 확인 (후보 먼저, 그다음 나머지. --limit 이 없으면 전부)")
     ap.add_argument("--no-push", action="store_true", help="저장소에 올리지 않고 이 폴더의 파일만 고침 (git 을 건드리지 않음)")
@@ -262,6 +264,9 @@ def main() -> int:
     jobs = {schedule.key(o, d, t.depart, t.ret): (o, d, t)
             for t in weekend_trips(now.date(), end, cfg["trips"])
             for o, oc in cfg["origins"].items() for d in oc["destinations"]}
+    known = jobs  # 기록 파일에서는 지금 검색하는 모든 조합을 남긴다 (--origin 으로 좁혀도 다른 출발지 기록을 지우지 않게)
+    if args.origin:
+        jobs = {k: j for k, j in jobs.items() if j[0] in args.origin}
     prices = {k: v for k, v in schedule.load(state / "candidates.json").items() if k in jobs}
     if args.all:  # 후보가 아닌 조합은 가격을 모르므로 후보 뒤에 둔다
         prices = {k: prices.get(k, float("inf")) for k in jobs}
@@ -285,8 +290,8 @@ def main() -> int:
 
     def write():  # main 사본을 새로 맞춘 뒤에 다시 불릴 수 있어서, 파일은 그때마다 새로 읽는다
         stamp = now.isoformat(timespec="minutes")
-        asked = {k: v for k, v in schedule.load(state / "google.json").items() if k in jobs}
-        store = {k: v for k, v in schedule.load(state / "google_deals.json").items() if k in jobs}
+        asked = {k: v for k, v in schedule.load(state / "google.json").items() if k in known}
+        store = {k: v for k, v in schedule.load(state / "google_deals.json").items() if k in known}
         for (o, d, t), options in results.items():
             k = schedule.key(o, d, t.depart, t.ret)
             asked[k] = stamp
