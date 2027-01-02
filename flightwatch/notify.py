@@ -9,7 +9,7 @@ import requests
 from .match import Deal
 
 SOURCES = {"kiwi": ("Kiwi", "Kiwi.com"), "google": ("Google", "Google"),
-           "aviaseek": ("AviaSeek", "AviaSeek"), "naver": ("Naver", "네이버 항공권")}  # 가격을 가져온 곳: (표시, 링크 이름)
+           "aviaseek": ("AviaSeek", "AviaSeek"), "naver": ("Naver", "Naver")}  # 가격을 가져온 곳: (표시, 링크 이름)
 WEEKDAY_KO = "월화수목금토일"
 MAX_LEN = 3800  # 텔레그램 한도 4096자
 SITE_URL = "https://itemize.github.io/flight-watch/"
