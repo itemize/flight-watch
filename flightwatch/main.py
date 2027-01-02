@@ -18,7 +18,7 @@ from pathlib import Path
 import requests
 import yaml
 
-from . import aviaseek, gcheck, google, health, kiwi, notify, schedule, site, state as st
+from . import aviaseek, gcheck, google, health, kiwi, naver, notify, schedule, site, state as st
 from .dates import weekend_trips
 from .match import best_round_trip, departed, sort_deals
 
@@ -119,7 +119,7 @@ def main() -> int:
         return best_round_trip(t, o, d, options, budget, max_dur, japan=bool(airports.get(d, {}).get("japan")),
                                same_airline=bool(cfg.get("same_airline", False)), min_stay=min_stay)
 
-    # 1) Kiwi.com 으로 전체 노선×주말을 훑는다. 여기서 받은 항공편이 목록의 바탕이고, 후보 가격은 구글·AviaSeek 확인 순서에 쓴다
+    # 1) Kiwi.com 으로 전체 노선×주말을 훑는다. 여기서 받은 항공편이 목록의 바탕이고, 후보 가격은 구글·AviaSeek·네이버 확인 순서에 쓴다
     kc = cfg.get("kiwi") or {}
     sw = kiwi.sweep(routes, trips, pax, cap=int(budget * float(kc.get("price_margin", 1.2))),
                     deadline=t0 + float(kc.get("time_budget_min", 8)) * 60)
@@ -143,7 +143,7 @@ def main() -> int:
         g_store = schedule.load(state_dir / "google_deals.json") if gc.get("enabled", True) else {}
         g_seen = gcheck.fresh(g_store, now, float(gc.get("fresh_hours", 12)))
         # 같은 출처가 다시 답한 조합: 이전 목록의 그 출처 가격은 더 믿지 않는다 (site.blend)
-        reasked = {"google": gcheck.full_answers(g_store), "aviaseek": {}}
+        reasked = {"google": gcheck.full_answers(g_store), "aviaseek": {}, "naver": {}}
         for k, options in g_seen.items():
             offer(k, options)
         log(f"구글(PC에서 확인한 가격) {len(g_seen)}건 중 조건 충족 {len(by_key)}건")
@@ -167,7 +167,28 @@ def main() -> int:
                 asked[k] = stamp
             if not args.dry_run:
                 schedule.save(asked_path, asked)
-        # 4) Kiwi.com 이 준 항공편
+        # 4) 네이버 항공권도 실행마다 몇 건만 확인 (조회 한 번에 15~20초. baenggipyo 가 깔려 있을 때만)
+        nc = cfg.get("naver") or {}
+        if nc.get("enabled") and not naver.available():
+            log("네이버 확인 건너뜀: baenggipyo 가 없음 (pip install -r requirements-naver.txt)")
+        elif nc.get("enabled"):
+            asked_path = state_dir / "naver.json"
+            asked = {k: v for k, v in schedule.load(asked_path).items() if k in all_jobs}
+            keys = aviaseek.pick(prices, asked, int(nc.get("max_per_run", 20)))
+            n_failed, n0 = [], time.time()
+            n_results, n_error = naver.check(keys, all_jobs, pax, min(deadline, n0 + float(nc.get("time_budget_min", 8)) * 60),
+                                             lambda job, options: pick_best(*job, options), failed=n_failed)
+            log(f"네이버 {len(n_results)}/{len(keys)}건 성공 ({time.time() - n0:.0f}초)"
+                + (f" | 마지막 오류: {n_error[:200]}" if n_error else ""))
+            stamp = now.isoformat(timespec="minutes")
+            for k, options in n_results.items():
+                asked[k] = reasked["naver"][k] = stamp
+                offer(k, options)
+            for k in n_failed:
+                asked[k] = stamp
+            if not args.dry_run:
+                schedule.save(asked_path, asked)
+        # 5) Kiwi.com 이 준 항공편
         for key_, options in sw.options.items():
             offer("-".join(key_), options)
         show, drop = site.blend(site.load_deals(), {k: d.total for k, d in by_key.items()},

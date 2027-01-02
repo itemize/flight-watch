@@ -21,7 +21,7 @@
   --yellow: #FFE14A; --on-yellow: #101A33;
   --cal-1: #8FB5FF; --cal-2: #C2D7FF; --cal-3: #DFE9FF; --place: #CFDFFF; --none: #7C859B;
   --jp: #FFE3E6; --on-jp: #A3123A;
-  --src-kiwi: #D3F3E3; --on-src-kiwi: #0A5638; --src-google: #DFE9FF; --on-src-google: #0B3C9E; --src-aviaseek: #ECE0FF; --on-src-aviaseek: #56279A;
+  --src-kiwi: #D3F3E3; --on-src-kiwi: #0A5638; --src-google: #DFE9FF; --on-src-google: #0B3C9E; --src-aviaseek: #ECE0FF; --on-src-aviaseek: #56279A; --src-naver: #FFE3CF; --on-src-naver: #8A3A08;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -30,7 +30,7 @@
     --ticket: #1A2B52; --ink: #F2F5FC; --soft: #AEBBD6; --dash: #48618F; --blue: #8FB5FF;
     --cal-1: #3B6FD8; --cal-2: #2D4F94; --cal-3: #27417A; --place: #30529B; --none: #7F8DAD;
     --jp: #57223A; --on-jp: #FFC3CF;
-    --src-kiwi: #14483A; --on-src-kiwi: #A9EBCF; --src-google: #27417A; --on-src-google: #CFE0FF; --src-aviaseek: #43306F; --on-src-aviaseek: #DCCBFF;
+    --src-kiwi: #14483A; --on-src-kiwi: #A9EBCF; --src-google: #27417A; --on-src-google: #CFE0FF; --src-aviaseek: #43306F; --on-src-aviaseek: #DCCBFF; --src-naver: #5C3317; --on-src-naver: #FFD3B3;
   }
 }
 * { box-sizing: border-box; }
@@ -118,6 +118,7 @@ main { display: flex; flex-direction: column; gap: 10px; padding: 0 16px; }
 .tag.kiwi { background: var(--src-kiwi); color: var(--on-src-kiwi); }
 .tag.google { background: var(--src-google); color: var(--on-src-google); }
 .tag.aviaseek { background: var(--src-aviaseek); color: var(--on-src-aviaseek); }
+.tag.naver { background: var(--src-naver); color: var(--on-src-naver); }
 .tag.new { background: var(--yellow); color: var(--on-yellow); }
 
 .places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
@@ -190,7 +191,7 @@ main { display: flex; flex-direction: column; gap: 10px; padding: 0 16px; }
   </div>
   <div id="notices"></div>
   <main id="main"></main>
-  <p class="foot"><span id="cond"></span>가격은 Kiwi.com·AviaSeek·구글 항공권에서 찾은 3인 왕복 직항 합계 중 가장 싼 값이에요. 수하물이 빠진 가격일 수 있고 실제 예약가와 다를 수 있어요. 하루에 서너 번 Kiwi.com에서 전체 노선·주말을 훑어요.</p>
+  <p class="foot"><span id="cond"></span>가격은 Kiwi.com·AviaSeek·구글 항공권·네이버 항공권에서 찾은 3인 왕복 직항 합계 중 가장 싼 값이에요. 수하물이 빠진 가격일 수 있고 실제 예약가와 다를 수 있어요. 하루에 서너 번 Kiwi.com에서 전체 노선·주말을 훑어요.</p>
 </div>
 
 <script>
@@ -260,7 +261,7 @@ const load = name => fetch(`data/${name}.json?t=${Date.now()}`)
 // ── 조각 ──
 const PLANE = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>';
 const head = (a, b) => `<div class="h"><h2>${a}</h2><span>${b}</span></div>`;
-const from = d => ({kiwi: "Kiwi", google: "Google", aviaseek: "AviaSeek"})[d.source]; // 가격을 가져온 곳
+const from = d => ({kiwi: "Kiwi", google: "Google", aviaseek: "AviaSeek", naver: "Naver"})[d.source]; // 가격을 가져온 곳
 const tags = d => (d.new ? '<span class="tag new">NEW</span>' : "") + (d.japan ? '<span class="tag">일본</span>' : "") + (from(d) ? `<span class="tag ${d.source}">${from(d)}</span>` : "");
 
 function defaultArt(code) {
