@@ -43,6 +43,13 @@ class FetchError(Exception):
     pass
 
 
+class Blocked(FetchError):
+    """Google 의 브라우저 확인(Verifying your request / 비정상 트래픽)을 통과하지 못함.
+
+    접속한 곳(IP)을 보고 막는 것이라 다시 물어도 같다. GitHub Actions 같은 서버에서는 늘 이렇게 된다.
+    """
+
+
 class EmptyResult(Exception):
     """조회는 됐는데 항공편 0건 (노선이 없거나, 그날 인원수만큼 좌석이 없음)."""
 
@@ -176,6 +183,8 @@ class Browser:
                 legs = []
             if legs:
                 return legs
+            if "/sgsync" in page.url or "/sorry" in page.url or page.title().startswith("Verifying"):
+                raise Blocked("Google 브라우저 확인을 통과하지 못함 (이 컴퓨터의 접속 위치에서는 조회 불가)")
             raise FetchError(f"결과를 받지 못함: {type(e).__name__} (페이지 제목: {page.title()[:40]})")
 
     def close(self):
@@ -232,6 +241,8 @@ def _ask(q, retries: int, delay: float) -> list[Leg]:
         try:
             time.sleep(delay * random.uniform(0.5, 1.5))
             return fetch_legs(q)
+        except Blocked:
+            raise
         except Exception as e:  # 거절, 네트워크 오류, 파싱 오류
             last = e
             if attempt < retries - 1:
@@ -253,6 +264,8 @@ def search_round_trip(origin: str, dest: str, depart: str, ret: str, passengers:
     where = f"{origin}->{dest} {depart}~{ret}"
     try:
         outs = _ask(build_query(legs, passengers, trip="round-trip"), retries, delay)
+    except Blocked:
+        raise
     except FetchError as e:
         raise FetchError(f"{where}: {e}")
     if not outs:
@@ -262,6 +275,8 @@ def search_round_trip(origin: str, dest: str, depart: str, ret: str, passengers:
     for out in picked:
         try:
             backs = _ask(with_outbound(build_query(legs, passengers, trip="round-trip"), out), retries, delay)
+        except Blocked:
+            raise
         except FetchError as e:
             last = e
             continue

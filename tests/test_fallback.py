@@ -79,6 +79,13 @@ def test_google_is_retried_and_stops_when_blocked(monkeypatch):
     monkeypatch.setattr(google, "search_round_trip", blocked)
     assert main.try_google(jobs, {}, 0, 9e12) == ({}, "거절") and len(calls) == main.PROBE
 
+    def walled(o, d, dep, ret, pax, **kw):
+        calls.append(d)
+        raise google.Blocked("확인 통과 못함")
+    calls.clear()
+    monkeypatch.setattr(google, "search_round_trip", walled)  # 접속 위치 때문에 막히면 한 번만 묻고 그만둠
+    assert main.try_google(jobs, {}, 0, 9e12) == ({}, "확인 통과 못함") and len(calls) == 1
+
     def empty(o, d, dep, ret, pax, **kw):
         raise google.EmptyResult("항공편 0건")
     monkeypatch.setattr(google, "search_round_trip", empty)  # 항공편이 없는 날은 막힌 것으로 세지 않고 끝까지 조회

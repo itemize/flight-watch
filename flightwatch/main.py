@@ -98,6 +98,9 @@ def try_google(jobs, pax, delay, deadline, limit: int = 20, cap: int | None = No
                 # 항공편(또는 3인 좌석)이 없는 날. 조회 자체는 된 것이라 막힌 것으로 세지 않는다
                 results[(o, d, t)] = []
                 error, streak = str(e), 0
+            except google.Blocked as e:
+                error = str(e)  # 접속 위치 때문에 막힌 것이라 더 물어도 같다
+                break
             except Exception as e:
                 error, streak = str(e), streak + 1
     finally:
