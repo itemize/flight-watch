@@ -152,3 +152,23 @@ def test_auto_asks_browser_only_when_fast_flights_finds_nothing(monkeypatch):
     with pytest.raises(google.EmptyResult):
         run()
     assert set(asked) == {"fast-flights"}
+
+
+def test_page_is_asked_for_cheapest_fares(monkeypatch):
+    from base64 import b64decode
+    from flightwatch import google
+
+    sent = {}
+
+    class FakeClient:
+        def __init__(self, **kw):
+            pass
+
+        def get(self, url, params):
+            sent.update(params)
+            return type("R", (), {"text": "<html></html>"})()
+    monkeypatch.setattr(google, "Client", FakeClient)
+    google.fetch_html(google.build_query([("ICN", "KIX", "2027-01-30")], {"adults": 2, "children": 1}))
+    raw = b64decode(sent["tfu"])
+    assert raw[3] == 2 and raw[9] == 2  # 가격순 정렬, 최저가 기준
+    assert {"tfs", "hl", "curr"} <= set(sent)

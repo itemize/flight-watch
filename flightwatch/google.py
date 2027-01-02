@@ -27,7 +27,11 @@ from primp import Client
 from selectolax.lexbor import LexborHTMLParser
 
 URL = "https://www.google.com/travel/flights"
-TFU = "EgQIABABIgA"  # 모든 항공편·가격 표시 (fast-flights 원본이 3.1.0 뒤에 추가한 값)
+# 페이지에 어떤 순서·기준으로 담아 달라고 할지 (tfu). 아래 값은 "가격순 정렬 + 최저가 기준"으로,
+# jamexhuang/flights 포크(ShoppingOptions.tfu)가 쓰는 것과 같다: 12 0A {08 정렬(2=가격) 10 00 18 00 20 기준(2=최저가) 28 0F}
+# 최저가 기준이면 노선에 따라 더 많은 항공편과 더 싼 요금이 들어온다 (인천-오사카: 19편 946,200원 → 41편 909,369원).
+# fast-flights 원본의 "EgQIABABIgA" 는 값을 안 넣은 것과 결과가 같았다.
+TFU = "EgoIAhAAGAAgAigP"
 RPC = "FlightsFrontendService/GetShoppingResults"  # 페이지가 결과를 받아 오는 요청
 TIMEOUT_SEC = 30
 METHODS = ("auto", "fast-flights", "browser")
@@ -108,7 +112,7 @@ def parse_html(html: str) -> list[Leg]:
 
 
 def fetch_html(q) -> str:
-    """fast_flights.fetch_flights_html 과 같은 요청에 시간 제한과 tfu 만 더함."""
+    """fast_flights.fetch_flights_html 과 같은 요청에 시간 제한과 tfu(최저가 기준) 만 더함."""
     client = Client(impersonate="chrome_145", impersonate_os="macos", referer=True,
                     cookie_store=True, timeout=TIMEOUT_SEC)
     return client.get(URL, params={**q.params(), "tfu": TFU}).text
