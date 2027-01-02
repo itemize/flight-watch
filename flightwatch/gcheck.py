@@ -42,12 +42,13 @@ FILES = ["state/google.json", "state/google_deals.json", "docs/data/deals.json"]
 
 
 def try_google(jobs, pax, delay, deadline, limit: int = 20, cap: int | None = None, max_dur: int | None = None,
-               workers: int = 1) -> tuple[dict, str]:
+               workers: int = 1, report=None) -> tuple[dict, str]:
     """구글 항공권 왕복 검색. 연달아 PROBE 번 실패하면 막힌 것으로 보고 그만둔다.
 
     cap(예산)을 넘는 가는 편은 오는 편을 받아 오지 않는다 (그 조합은 빈 목록).
     workers 가 2 이상이면 fast-flights 조회를 그만큼 동시에 보낸다 (3개까지는 거절이 늘지 않았다).
     Chrome 은 한 번에 하나만 쓸 수 있어서, auto 방식이면 fast-flights 로 못 찾은 조합만 그 뒤에 차례로 다시 묻는다.
+    report(글) 를 주면 10% 마다 진행 상황을 알린다.
     """
     results, lock = {}, threading.Lock()
     st = {"error": "", "streak": 0, "stop": False}
@@ -81,20 +82,31 @@ def try_google(jobs, pax, delay, deadline, limit: int = 20, cap: int | None = No
                 st["error"], st["streak"] = str(e), st["streak"] + 1
         return False
 
+    def run(label, batch, how, pool=None) -> list[bool]:
+        """batch 를 모두 묻고, 10% 마다 몇 건째인지 알린다."""
+        t0, done, step = time.time(), [0], max(1, len(batch) // 10)
+
+        def one(job):
+            ok = ask(job, how)
+            with lock:
+                done[0] += 1
+                n, hits = done[0], sum(1 for v in results.values() if v)
+            if report and (n % step == 0 or n == len(batch)):
+                report(f"{label} {n}/{len(batch)}건 ({100 * n // len(batch)}%) | 예산 안 {hits}건 | {time.time() - t0:.0f}초")
+            return ok
+        return list(pool.map(one, batch)) if pool else [one(job) for job in batch]
+
     jobs = jobs[:limit]
     try:
         ways = google._ways()
         if workers > 1 and ways[0] == "fast-flights":
             with ThreadPoolExecutor(workers) as pool:
-                found = list(pool.map(lambda job: ask(job, "fast-flights"), jobs))
+                found = run("구글 확인", jobs, "fast-flights", pool)
             if "browser" in ways:
                 st["streak"] = 0
-                for job, ok in zip(jobs, found):
-                    if not ok:
-                        ask(job, "browser")
+                run("Chrome 으로 다시 확인", [job for job, ok in zip(jobs, found) if not ok], "browser")
         else:
-            for job in jobs:
-                ask(job)
+            run("구글 확인", jobs, None)
     finally:
         google.close()
     return results, st["error"]
@@ -207,7 +219,8 @@ def main() -> int:
     results, error = try_google([jobs[k] for k in keys], pax, float(cfg.get("request_delay_sec", 1.0)),
                                 t0 + float(args.minutes or gc.get("time_budget_min", 12)) * 60, limit=len(keys),
                                 cap=budget, max_dur=int(cfg["max_duration_minutes"]),
-                                workers=args.workers or int(gc.get("workers", 3)))
+                                workers=args.workers or int(gc.get("workers", 3)),
+                                report=lambda text: print(text, flush=True))
     found = sum(1 for o in results.values() if o)
     print(f"구글 {len(results)}/{len(keys)}건 확인 ({time.time() - t0:.0f}초) | 예산 안 {found}건"
           + (f" | 마지막 오류: {error[:200]}" if error else ""), flush=True)
