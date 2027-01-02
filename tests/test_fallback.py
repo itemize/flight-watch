@@ -102,7 +102,7 @@ def test_google_is_retried_and_stops_when_blocked(monkeypatch):
     deal = best_round_trip(trip, "ICN", "KIX", results[jobs[0]], 1000000, 240, japan=True, same_airline=True, min_stay=12)
     assert (deal.total, deal.source) == (800000, "google")
     text = notify.format_deal(deal, "오사카", "인천", deal.url, None)
-    assert "구글 가격" in text and "구글 항공권에서 보기" in text
+    assert "· Google)" in text and "Google에서 보기" in text
 
 
 def test_google_parallel_asks_browser_only_for_what_fast_flights_missed(monkeypatch):
