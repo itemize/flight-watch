@@ -23,9 +23,6 @@ min_stay_hours: 12
 # 일정 종류
 # (min_depart_hour: N 을 넣으면 출발편을 N시 이후로 제한)
 trips:
-  - name: "1박2일(토~일)"
-    depart_weekday: sat
-    nights: 1
   - name: "2박3일(금~일)"
     depart_weekday: fri
     nights: 2
