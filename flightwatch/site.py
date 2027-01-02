@@ -12,6 +12,8 @@ from .match import Deal, departed, stay_hours
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "docs" / "data"
 KEEP_HOURS = 48  # 확인한 지 이 시간이 지난 가격은 오래된 가격으로 본다 (지우지 않고 웹페이지에서 흐리게 표시)
+REFRESH_HOURS = 36  # 확인한 지 이 시간이 지난 가격은 오래된 가격이 되기 전에 먼저 다시 묻는다 (검색이 5~9시간에 한 번 돌아서 여유를 둠)
+RETRY_HOURS = 12    # 다시 물었는데 답을 못 받은 가격은 이 시간 동안 먼저 묻지 않는다 (늘 실패하는 조합이 앞자리를 차지하지 않게)
 
 
 def _leg(l) -> dict:
@@ -37,6 +39,29 @@ def deal_id(d: dict) -> str:
 
 def recent(checked: str | None, now: datetime) -> bool:
     return bool(checked) and now - datetime.fromisoformat(checked) <= timedelta(hours=KEEP_HOURS)
+
+
+def stale(deals: list[dict], source: str, asked: dict, now: datetime, jobs=None) -> list[str]:
+    """목록에 있는 source 의 가격 중 다시 물을 때가 된 조합의 키, 확인한 지 오래된 순.
+
+    물어볼 조합을 차례대로만 돌면 한 바퀴가 KEEP_HOURS 보다 길어서, 찾아 둔 가격이 다시 확인되기 전에 오래된 가격이 된다.
+    asked: {키: 마지막으로 물어본 시각}. 확인한 뒤에 물어본 기록이 있으면 그때 답을 못 받은 것이다.
+    jobs 를 주면 그 안에 있는 키만 (이미 지난 일정 등은 뺀다).
+    """
+    def age(stamp):
+        try:
+            return now - datetime.fromisoformat(stamp)
+        except (TypeError, ValueError):
+            return timedelta(days=999)
+    out = []
+    for d in deals:
+        k = deal_id(d)
+        if d.get("source") != source or (jobs is not None and k not in jobs) or age(d.get("checked")) < timedelta(hours=REFRESH_HOURS):
+            continue
+        if _later(asked.get(k), d.get("checked")) and age(asked[k]) < timedelta(hours=RETRY_HOURS):
+            continue
+        out.append((age(d.get("checked")), k))
+    return [k for _, k in sorted(out, key=lambda x: (-x[0], x[1]))]
 
 
 def _later(when: str | None, than: str | None) -> bool:

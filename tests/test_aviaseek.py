@@ -121,3 +121,22 @@ def test_failing_keys_go_to_the_back_of_the_line():
         raise av.QuotaError("x")
     av.check(["a"], jobs, {}, {}, 1340, 9e12, ask=quota, failed=failed)
     assert failed == []  # 한도 초과는 그 조합 탓이 아니라서 다음에 다시 맨 앞에서 묻는다
+
+
+def test_listed_prices_are_asked_again_before_they_get_old():
+    from flightwatch import site
+    at = lambda h: (NOW - timedelta(hours=h)).isoformat(timespec="minutes")
+    deal = lambda dest, source, h: {"origin": "ICN", "dest": dest, "depart": "2027-01-23", "ret": "2027-01-25", "source": source, "checked": at(h)}
+    key = lambda dest: f"ICN-{dest}-2027-01-23-2027-01-25"
+    deals = [deal("KIX", "aviaseek", 40), deal("FUK", "aviaseek", 47), deal("NRT", "aviaseek", 20),  # NRT 는 아직 여유가 있음
+             deal("TPE", "google", 47), deal("OKA", "aviaseek", 45), deal("CTS", "aviaseek", 44), deal("HKG", "aviaseek", 60)]
+    asked = {key("OKA"): at(3),    # 확인한 뒤에 다시 물었는데 답을 못 받음 → 한동안 앞에 두지 않는다
+             key("CTS"): at(13),   # 그게 오래됐으면 다시 앞에 둔다
+             key("KIX"): at(40)}
+    jobs = {key(d) for d in ("KIX", "FUK", "NRT", "TPE", "OKA", "CTS")}  # HKG 는 이제 찾는 일정이 아님
+    due = site.stale(deals, "aviaseek", asked, NOW, jobs)
+    assert due == [key("FUK"), key("CTS"), key("KIX")]  # 확인한 지 오래된 순
+
+    prices = {"a": 900, "b": 800, key("KIX"): 700}  # FUK, CTS 는 후보에서 빠졌어도 목록에 있으니 다시 묻는다
+    assert av.pick(prices, {key("KIX"): at(40)}, 6, due) == [*due, "b", "a"]
+    assert av.pick(prices, {key("KIX"): at(40)}, 3, due) == [key("FUK"), key("CTS"), "b"]  # 2/3 까지만 앞에 두고 나머지는 새 후보

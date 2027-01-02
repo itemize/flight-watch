@@ -147,17 +147,19 @@ def main() -> int:
         for k, options in g_seen.items():
             offer(k, options)
         log(f"구글(PC에서 확인한 가격) {len(g_seen)}건 중 조건 충족 {len(by_key)}건")
-        # 3) AviaSeek 은 하루 50건까지라 실행마다 몇 건만 확인
+        # 3) AviaSeek 은 하루 50건까지라 실행마다 몇 건만 확인. 목록에 있는 AviaSeek 가격 중 오래돼 가는 것부터 다시 묻는다
         ac = cfg.get("aviaseek") or {}
         if ac.get("enabled"):
             asked_path = state_dir / "aviaseek.json"
             asked = {k: v for k, v in schedule.load(asked_path).items() if k in all_jobs}
             rate = aviaseek.usd_rate(sw.options, pax, 3000)
-            keys = aviaseek.pick(prices, asked, int(ac.get("max_per_run", 9))) if rate else []
-            a_failed = []
+            a_due = site.stale(site.load_deals(), "aviaseek", asked, now, all_jobs)
+            keys = aviaseek.pick(prices, asked, int(ac.get("max_per_run", 9)), a_due) if rate else []
+            a_failed, a0 = [], time.time()
             a_results, a_error = aviaseek.check(keys, all_jobs, pax, aviaseek.known_flights(sw.options, site.load_deals()),
-                                                rate, deadline, failed=a_failed)
-            log(f"AviaSeek {len(a_results)}/{len(keys)}건 성공 (환율 {rate and round(rate)}원)"
+                                                rate, min(deadline, a0 + float(ac.get("time_budget_min", 8)) * 60), failed=a_failed)
+            log(f"AviaSeek {len(a_results)}/{len(keys)}건 성공 ({time.time() - a0:.0f}초, 환율 {rate and round(rate)}원, "
+                f"다시 확인할 가격 {len(a_due)}건 중 {len(set(a_due) & set(keys))}건)"
                 + (f" | 마지막 오류: {a_error[:200]}" if a_error else ""))
             stamp = now.isoformat(timespec="minutes")
             for k, options in a_results.items():

@@ -150,9 +150,15 @@ def usd_rate(options: dict, pax: dict, cap: int, ask=kiwi.query, tries: int = 6,
     return None
 
 
-def pick(prices: dict, asked: dict, n: int) -> list[str]:
-    """물어볼 조합: 물어본 지 오래된 순, 같으면 Kiwi.com 가격이 싼 순."""
-    return sorted(prices, key=lambda k: (asked.get(k, ""), prices[k], k))[:n]
+def pick(prices: dict, asked: dict, n: int, due: list[str] = ()) -> list[str]:
+    """물어볼 조합: 물어본 지 오래된 순, 같으면 Kiwi.com 가격이 싼 순.
+
+    due 는 먼저 물을 조합(site.stale: 목록에 있는 이 출처의 가격 중 곧 오래된 가격이 될 것)이다.
+    그것만 묻다가 새 후보를 못 보는 일이 없게 n 의 2/3 까지만 앞에 두고, 나머지는 차례대로 묻는다.
+    """
+    first = list(due)[:n - n // 3]
+    rest = sorted((k for k in prices if k not in first), key=lambda k: (asked.get(k, ""), prices[k], k))
+    return (first + rest)[:n]
 
 
 def check(keys: list[str], jobs: dict, pax: dict, known: dict, rate: float, deadline: float, ask=query,
