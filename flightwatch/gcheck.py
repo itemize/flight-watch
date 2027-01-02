@@ -105,6 +105,7 @@ def main() -> int:
 
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
     gc = cfg.get("google") or {}
+    google.configure(gc.get("method", "auto"))
     now = datetime.now(KST)
     end = cfg["end_date"] if isinstance(cfg["end_date"], date) else date.fromisoformat(str(cfg["end_date"]))
     budget, pax = int(cfg["budget_krw"]), cfg["passengers"]

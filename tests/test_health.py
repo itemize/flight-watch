@@ -29,19 +29,20 @@ def test_refused_query_is_retried_but_empty_is_final(monkeypatch):
     leg = google.Leg("ICN", "KIX", "2027-01-09", "09:00", "11:00", 120, "제주항공", "7C1", 300000)
     answers = [google.FetchError("거절"), google.FetchError("거절"), [leg]]
 
-    def fetch(q):
+    def fetch(q, how):
         calls.append(1)
         a = answers[len(calls) - 1]
         if isinstance(a, Exception):
             raise a
         return a
     monkeypatch.setattr(google, "fetch_legs", fetch)
+    monkeypatch.setattr(google, "method", "fast-flights")
     monkeypatch.setattr(google.time, "sleep", lambda s: None)
     assert google.search_one_way("ICN", "KIX", "2027-01-09", {"adults": 2, "children": 1}) == [leg]
     assert len(calls) == 3
 
     calls.clear()
-    monkeypatch.setattr(google, "fetch_legs", lambda q: calls.append(1) or [])
+    monkeypatch.setattr(google, "fetch_legs", lambda q, how: calls.append(1) or [])
     with pytest.raises(google.EmptyResult):
         google.search_one_way("ICN", "KIX", "2027-01-09", {"adults": 2, "children": 1})
     assert len(calls) == 1  # 0건은 답을 받은 것이라 다시 묻지 않음
@@ -72,7 +73,7 @@ def test_round_trip_asks_returns_only_for_cheap_outbounds(monkeypatch):
     leg = lambda a, b, day, fno, price, dur=120: google.Leg(a, b, day, "09:00", "11:00", dur, "진에어", fno, price)
     asked = []
 
-    def fetch(q):
+    def fetch(q, how):
         asked.append(q.url())
         if len(asked) == 1:  # 가는 편 목록 (가격 = 그 편으로 갈 때 왕복 최저가)
             return [leg("ICN", "KIX", "2027-01-30", "LJ383", 900000), leg("ICN", "KIX", "2027-01-30", "XX1", 950000, dur=300),
@@ -89,3 +90,65 @@ def test_round_trip_asks_returns_only_for_cheap_outbounds(monkeypatch):
     import base64
     raw = base64.b64decode(asked[1].split("tfs=")[1].split("&")[0])
     assert b"LJ" in raw and b"383" in raw and b"LJ" not in base64.b64decode(asked[0].split("tfs=")[1].split("&")[0])
+
+
+def test_fast_flights_page_without_results_is_not_an_empty_day(monkeypatch):
+    import json
+    import pytest
+    from flightwatch import google
+
+    page = lambda payload: f'<script class="ds:1">AF_initDataCallback({{key: "ds:1", data:{json.dumps(payload)}, sideChannel: {{}}}});</script>'
+    assert google.parse_html(page([None, None, None, None])) == []  # 항공편이 없는 날
+    for html in (page([[None, None, 0, "x"], [[8]]]), "<html><head><title>Verifying...</title></head></html>", "<html></html>"):
+        with pytest.raises(google.NotEmbedded):  # 껍데기 페이지·확인 페이지는 0건이 아니라 조회 실패
+            google.parse_html(html)
+
+    # 기본은 fast-flights 로 읽고, 확인 페이지가 나오면 다시 묻는다
+    pages = ["<html><head><title>Verifying...</title></head></html>", page([None, None, None, None])]
+    monkeypatch.setattr(google, "fetch_html", lambda q: pages.pop(0))
+    monkeypatch.setattr(google.time, "sleep", lambda s: None)
+    monkeypatch.setattr(google, "method", "fast-flights")
+    with pytest.raises(google.EmptyResult):
+        google.search_one_way("ICN", "KIX", "2027-01-09", {"adults": 2, "children": 1})
+    assert pages == []
+    with pytest.raises(ValueError):
+        google.configure("curl")
+
+
+def test_auto_asks_browser_only_when_fast_flights_finds_nothing(monkeypatch):
+    import pytest
+    from flightwatch import google
+
+    leg = lambda a, b, day, fno, price: google.Leg(a, b, day, "09:00", "11:00", 120, "진에어", fno, price)
+    asked = []
+
+    def fetch(q, how):
+        asked.append(how)
+        if how == "fast-flights":
+            if mode == "empty":
+                return []
+            if mode == "shell":
+                raise google.NotEmbedded("껍데기")
+            price = 900000 if mode == "cheap" else 1500000
+        else:
+            price = 800000
+        first = len([h for h in asked if h == how]) == 1
+        return [leg("ICN", "KIX", "2027-01-30", "LJ383", price)] if first else [leg("KIX", "ICN", "2027-02-01", "LJ314", price)]
+    monkeypatch.setattr(google, "fetch_legs", fetch)
+    monkeypatch.setattr(google, "_has_playwright", lambda: True)
+    monkeypatch.setattr(google.time, "sleep", lambda s: None)
+    monkeypatch.setattr(google, "method", "auto")
+    run = lambda: google.search_round_trip("ICN", "KIX", "2027-01-30", "2027-02-01", {"adults": 2}, cap=1000000, retries=1)
+
+    mode = "cheap"  # fast-flights 가 예산 안 조합을 찾으면 브라우저는 열지 않는다
+    assert [t for _, _, t in run()] == [900000] and "browser" not in asked
+    for mode in ("empty", "shell", "expensive"):  # 못 찾으면 브라우저로 다시
+        asked.clear()
+        assert [t for _, _, t in run()] == [800000] and asked[-1] == "browser"
+
+    monkeypatch.setattr(google, "_has_playwright", lambda: False)  # Playwright 가 없으면 fast-flights 만
+    asked.clear()
+    mode = "empty"
+    with pytest.raises(google.EmptyResult):
+        run()
+    assert set(asked) == {"fast-flights"}

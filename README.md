@@ -75,6 +75,7 @@ python -m flightwatch.gcheck           # git pull → 확인 → commit → push
 python -m flightwatch.gcheck --no-push --limit 5   # 시험: 저장소에 올리지 않음
 ```
 - 실행하면 Chrome 창이 떴다 닫힙니다. 조회의 절반쯤은 Google 이 거절해서 다시 묻기 때문에 왕복 한 건에 10~60초가 걸리고, 한 번에 30건·12분(`config.yaml`의 `google:`)까지만 확인합니다. 3건 연달아 실패하면 그만둡니다.
+- 읽는 방법은 `config.yaml`의 `google.method`로 고릅니다. 기본 `auto`는 [fast-flights](https://github.com/AWeirdDev/flights) 방식(검색 페이지를 내려받아 페이지 안의 결과를 읽음, 왕복 한 건에 2~10초)으로 먼저 찾고, 예산 안 조합을 못 찾았을 때만 Chrome 으로 다시 확인합니다. fast-flights 가 받는 페이지에는 첫 화면용 일부 항공편만 들어 있어서(항공사가 빠지거나, 항공편이 있는데 비어 오거나, 최종 가격보다 높게 나옴) 찾은 가격은 진짜지만 더 싼 조합이 있을 수 있습니다. 전부 Chrome 으로 확인하려면 `browser`, Chrome 없이 쓰려면 `fast-flights`(이때는 `pip install -r requirements.txt`만으로 됨).
 - 자주·많이 돌릴수록 거절이 늘어납니다. 하루 몇 번 정도가 적당합니다.
 - 정해진 시각에 자동으로 돌리려면 Windows 작업 스케줄러에 등록합니다 (예: 매일 8시·14시·20시). 저장소 폴더에서 PowerShell 로:
   ```powershell

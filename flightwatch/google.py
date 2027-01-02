@@ -1,12 +1,19 @@
-"""Google Flights 편도 직항 검색.
+"""Google Flights 직항 검색 (편도, 왕복).
 
-검색 주소는 fast-flights 로 만들고, 실제 Chrome(Playwright)으로 그 페이지를 열어
-페이지가 받아 오는 결과 데이터(GetShoppingResults)를 읽는다.
+검색 주소는 fast-flights 로 만들고, 결과는 세 가지 방법으로 읽는다 (config.yaml 의 google.method).
 
-2026년 12월부터 Google 은 결과를 페이지에 넣어 보내지 않고, 페이지의 스크립트가
-브라우저 확인(BotGuard)을 거친 뒤 따로 받아 온다. 그래서 페이지만 내려받는 방식
-(fast-flights, primp)은 결과가 비거나 "Verifying your request..." 확인 페이지만 받는다.
-창 없는(headless) Chrome 도 거절되어, 창이 있는 Chrome 을 쓴다 (서버에서는 xvfb-run).
+- fast-flights: fast-flights 와 같은 요청(primp)으로 검색 페이지를 내려받아 페이지 안에 든 결과를 읽는다.
+  조회 하나에 1~2초. 다만 페이지에는 첫 화면용 일부만 들어 있다. 항공사가 몇 곳 빠지거나,
+  항공편이 있는데도 목록이 비어 오거나, 브라우저의 최종 가격보다 높게 나올 때가 있다.
+  그래서 "찾은 것은 진짜지만, 못 찾았다고 없는 것은 아니다".
+- browser: 실제 Chrome(Playwright)으로 페이지를 열어 페이지가 받아 오는 결과(GetShoppingResults)를 읽는다.
+  전체 항공편과 최종 가격이 나오지만 조회 하나에 5~20초가 걸리고 절반쯤은 거절되어 다시 물어야 한다.
+- auto (기본): fast-flights 로 먼저 묻고, 예산(cap) 안 조합을 못 찾았을 때만 browser 로 다시 묻는다.
+  Playwright 가 없으면 fast-flights 만 쓴다.
+
+2026년 12월부터 Google 은 접속한 곳에 따라 결과를 페이지에 넣지 않고(결과 없는 껍데기 페이지),
+가끔은 "Verifying your request..." 확인 페이지를 준다. 집 인터넷 회선에서는 대부분 결과가 들어 있지만
+GitHub Actions 같은 서버에서는 거의 항상 껍데기 페이지이고 browser 도 거절되어, 집 PC 에서만 쓸 수 있다.
 """
 
 import atexit
@@ -16,10 +23,15 @@ import time
 from dataclasses import dataclass
 
 from fast_flights import FlightQuery, Passengers, create_query
+from primp import Client
 from selectolax.lexbor import LexborHTMLParser
 
+URL = "https://www.google.com/travel/flights"
+TFU = "EgQIABABIgA"  # 모든 항공편·가격 표시 (fast-flights 원본이 3.1.0 뒤에 추가한 값)
 RPC = "FlightsFrontendService/GetShoppingResults"  # 페이지가 결과를 받아 오는 요청
 TIMEOUT_SEC = 30
+METHODS = ("auto", "fast-flights", "browser")
+method = "auto"
 
 
 @dataclass(frozen=True)
@@ -75,15 +87,31 @@ def build_query(legs: list[tuple[str, str, str]], passengers: dict, trip: str = 
     )
 
 
+class NotEmbedded(FetchError):
+    """페이지는 받았는데 결과가 들어 있지 않음 (브라우저에서 따로 받아 오게 만든 껍데기 페이지, 또는 확인 페이지)."""
+
+
 def parse_html(html: str) -> list[Leg]:
+    if "Verifying" in html[:400]:
+        raise NotEmbedded("확인 페이지(Verifying your request)를 받음")
     script = LexborHTMLParser(html).css_first(r"script.ds\:1")
     if script is None:
-        raise FetchError("결과 데이터가 없음 (차단 또는 페이지 구조 변경)")
+        raise NotEmbedded("결과 데이터가 없음 (차단 또는 페이지 구조 변경)")
     js = script.text()
     data = js.split("data:", 1)[1].rsplit(",", 1)[0]
     if data.endswith("errorHasStatus: true"):
         return []
-    return parse_payload(json.loads(data))
+    payload = json.loads(data)
+    if len(payload) < 4:  # 항공편이 없는 날도 목록 자리(2, 3번)는 있다. 자리 자체가 없으면 껍데기 페이지
+        raise NotEmbedded("페이지에 결과가 들어 있지 않음 (서버 접속이면 늘 이렇게 됨)")
+    return parse_payload(payload)
+
+
+def fetch_html(q) -> str:
+    """fast_flights.fetch_flights_html 과 같은 요청에 시간 제한과 tfu 만 더함."""
+    client = Client(impersonate="chrome_145", impersonate_os="macos", referer=True,
+                    cookie_store=True, timeout=TIMEOUT_SEC)
+    return client.get(URL, params={**q.params(), "tfu": TFU}).text
 
 
 def parse_rpc(text: str) -> list[Leg]:
@@ -199,8 +227,22 @@ class Browser:
 _browser = Browser()
 
 
-def fetch_legs(q) -> list[Leg]:
-    return _browser.fetch_legs(q.url())
+def configure(name: str) -> None:
+    global method
+    if name not in METHODS:
+        raise ValueError(f"google.method 는 {METHODS} 중 하나여야 함: {name!r}")
+    method = name
+
+
+def _has_playwright() -> bool:
+    import importlib.util
+    return importlib.util.find_spec("playwright") is not None
+
+
+def fetch_legs(q, how: str = "fast-flights") -> list[Leg]:
+    if how == "browser":
+        return _browser.fetch_legs(q.url())
+    return parse_html(fetch_html(q))
 
 
 def close() -> None:
@@ -210,15 +252,33 @@ def close() -> None:
 def search_one_way(origin: str, dest: str, date: str, passengers: dict,
                    min_depart_hour: int | None = None, retries: int = 4,
                    delay: float = 1.0) -> list[Leg]:
-    """편도 직항 목록. 항공편(또는 인원수만큼의 좌석)이 없으면 EmptyResult."""
+    """편도 직항 목록. 항공편(또는 인원수만큼의 좌석)이 없으면 EmptyResult.
+
+    auto 에서는 fast-flights 로 항공편을 못 받았을 때 browser 로 다시 묻는다.
+    """
     q = build_query([(origin, dest, date)], passengers, min_depart_hour=min_depart_hour or None)
-    try:
-        legs = _ask(q, retries, delay)
-    except FetchError as e:
-        raise FetchError(f"{origin}->{dest} {date}: {e}")
-    if not legs:
-        raise EmptyResult(f"{origin}->{dest} {date}: 항공편 0건")
-    return legs
+    legs, last = [], None
+    for how in _ways():
+        try:
+            legs = _ask(q, retries, delay, how)
+        except Blocked:
+            raise
+        except FetchError as e:
+            last = e
+            continue
+        last = None
+        if legs:
+            return legs
+    if last:
+        raise FetchError(f"{origin}->{dest} {date}: {last}")
+    raise EmptyResult(f"{origin}->{dest} {date}: 항공편 0건")
+
+
+def _ways() -> list[str]:
+    """이번 설정에서 차례로 써 볼 방법."""
+    if method != "auto":
+        return [method]
+    return ["fast-flights", "browser"] if _has_playwright() else ["fast-flights"]
 
 
 def _pb_str(field: int, value: str) -> bytes:
@@ -234,13 +294,13 @@ def with_outbound(q, leg: Leg):
     return q
 
 
-def _ask(q, retries: int, delay: float) -> list[Leg]:
-    """거절되면 다시 묻는다. Google 은 같은 브라우저의 조회도 절반쯤은 거절했다가 다시 물으면 답한다."""
+def _ask(q, retries: int, delay: float, how: str = "fast-flights") -> list[Leg]:
+    """거절되면 다시 묻는다. Google 은 같은 조회도 가끔 거절(확인 페이지 등)했다가 다시 물으면 답한다."""
     last: Exception | None = None
     for attempt in range(retries):
         try:
             time.sleep(delay * random.uniform(0.5, 1.5))
-            return fetch_legs(q)
+            return fetch_legs(q, how)
         except Blocked:
             raise
         except Exception as e:  # 거절, 네트워크 오류, 파싱 오류
@@ -259,11 +319,32 @@ def search_round_trip(origin: str, dest: str, depart: str, ret: str, passengers:
     가는 편을 하나 골라야 오는 편과 왕복 총액이 나온다. 그래서 왕복 최저가가 cap 이하이고
     ok_out(가는 편) 조건에 맞는 가는 편을 싼 순서로 expand 개만 골라 오는 편을 받아 온다.
     가는 편이 하나도 없으면 EmptyResult, 있는데 cap 을 넘으면 빈 목록.
+
+    auto 에서는 fast-flights 로 조합을 하나도 못 찾았을 때(0건·예산 초과·조회 실패) browser 로 다시 묻는다.
+    fast-flights 가 보는 페이지에는 일부 항공편만 들어 있어서, 못 찾았다고 없는 것이 아니기 때문이다.
     """
+    result: list | Exception = []
+    for how in _ways():
+        try:
+            result = _round_trip(how, origin, dest, depart, ret, passengers, cap, expand, ok_out, retries, delay)
+        except Blocked:
+            raise
+        except (FetchError, EmptyResult) as e:
+            result = e
+            continue
+        if result:
+            return result
+    if isinstance(result, Exception):
+        raise result
+    return result
+
+
+def _round_trip(how: str, origin: str, dest: str, depart: str, ret: str, passengers: dict,
+                cap: int | None, expand: int, ok_out, retries: int, delay: float) -> list[tuple[Leg, Leg, int]]:
     legs = [(origin, dest, depart), (dest, origin, ret)]
     where = f"{origin}->{dest} {depart}~{ret}"
     try:
-        outs = _ask(build_query(legs, passengers, trip="round-trip"), retries, delay)
+        outs = _ask(build_query(legs, passengers, trip="round-trip"), retries, delay, how)
     except Blocked:
         raise
     except FetchError as e:
@@ -274,7 +355,7 @@ def search_round_trip(origin: str, dest: str, depart: str, ret: str, passengers:
     combos, last = [], None
     for out in picked:
         try:
-            backs = _ask(with_outbound(build_query(legs, passengers, trip="round-trip"), out), retries, delay)
+            backs = _ask(with_outbound(build_query(legs, passengers, trip="round-trip"), out), retries, delay, how)
         except Blocked:
             raise
         except FetchError as e:
