@@ -84,7 +84,8 @@ def try_google(jobs, pax, delay, deadline, limit: int = 20, cap: int | None = No
     ok_out = (lambda leg: leg.duration <= max_dur) if max_dur else None
     try:
         for o, d, t in jobs[:limit]:
-            if streak >= PROBE or time.time() > deadline:
+            # 한 번도 답을 못 받았으면 첫 조합만 물어보고 그만둔다 (GitHub Actions 에서는 Google 이 늘 거절해서)
+            if streak >= (PROBE if results else 1) or time.time() > deadline:
                 break
             try:
                 dep, ret = t.depart.isoformat(), t.ret.isoformat()

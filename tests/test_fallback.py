@@ -77,7 +77,18 @@ def test_google_is_retried_and_stops_when_blocked(monkeypatch):
         raise google.FetchError("거절")
     monkeypatch.setattr(google, "close", lambda: None)
     monkeypatch.setattr(google, "search_round_trip", blocked)
-    assert main.try_google(jobs, {}, 0, 9e12) == ({}, "거절") and len(calls) == main.PROBE
+    assert main.try_google(jobs, {}, 0, 9e12) == ({}, "거절") and len(calls) == 1  # 처음부터 안 되면 바로 그만둠
+
+    calls.clear()
+    ok_leg = lambda a, b, day: google.Leg(a, b, day, "09:00", "11:00", 120, "진에어", "LJ1", 400000)
+    def later_blocked(o, d, dep, ret, pax, **kw):
+        calls.append(d)
+        if len(calls) == 1:
+            return [(ok_leg(o, d, dep), ok_leg(d, o, ret), 800000)]
+        raise google.FetchError("거절")
+    monkeypatch.setattr(google, "search_round_trip", later_blocked)  # 되다가 안 되면 PROBE 번 연달아 실패할 때까지
+    results, error = main.try_google(jobs, {}, 0, 9e12)
+    assert len(results) == 1 and error == "거절" and len(calls) == 1 + main.PROBE
 
     def walled(o, d, dep, ret, pax, **kw):
         calls.append(d)
