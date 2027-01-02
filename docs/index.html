@@ -225,6 +225,91 @@ const ART = {
   DLC: ['#A9DDF0', '<path d="M-100 76Q-30 50 40 72T170 62 272 74V90H-100z" fill="#5FA9C4"/><path d="M-100 84h372v36h-372z" fill="#0F5E86"/><path d="M-100 80h372" stroke="#FFFFFF" stroke-width="5"/><path d="M48 24v70M124 24v70" stroke="#FFFFFF" stroke-width="7"/><path d="M-100 78Q-10 78 48 28Q86 92 124 28Q182 78 272 78" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>'],
 };
 ART.HND = ART.NRT;
+// 도시마다 따로 그리지 않은 곳은 비슷한 풍경의 그림을 바탕색만 바꿔 쓴다
+const SCENE = {
+  city: '<g fill="#6E86C9"><path d="M-70 52h22v52h-22zM-40 66h18v38h-18zM4 44h20v60H4zM30 62h18v42H30zM120 50h20v54h-20zM146 68h18v36h-18zM176 40h22v64h-22zM206 60h24v44h-24z"/></g><g fill="#3E4E9A"><path d="M58 30h22v74H58zM86 16h8l4 14v74H82V30zM104 46h14v58h-14z"/></g><g fill="#FFE9A8"><path d="M63 38h4v6h-4zM71 38h4v6h-4zM63 52h4v6h-4zM71 52h4v6h-4zM63 66h4v6h-4zM71 66h4v6h-4zM87 40h4v6h-4zM87 56h4v6h-4zM87 72h4v6h-4z"/></g><path d="M-100 102h372v18h-372z" fill="#2B3570"/>',
+  pagoda: '<path d="M-100 96h372v24h-372z" fill="#6FA35B"/><g fill="#F3E2BF"><path d="M74 96V84h24v12zM76 80V70h20v10zM78 66V57h16v9zM80 53V45h12v8zM82 41V34h8v7z"/></g><g fill="#B3262B"><path d="M62 86l12-8h24l12 8zM66 72l10-7h20l10 7zM70 59l8-6h16l8 6zM73 47l7-6h12l7 6zM76 36l10-12 10 12z"/></g><path d="M85 14h2v12h-2z" fill="#E5A51F"/><g fill="#4C8A4A"><circle cx="-60" cy="88" r="20"/><circle cx="14" cy="86" r="16"/><circle cx="36" cy="94" r="11"/><circle cx="150" cy="86" r="18"/><circle cx="220" cy="90" r="17"/></g>',
+  wat: '<path d="M-100 98h372v22h-372z" fill="#C98A3A"/><g fill="#F2B01E"><path d="M86 8l3 18 8 14 6 22 14 12 6 24H49l6-24 14-12 6-22 8-14z"/><path d="M34 98l4-22 6-10 6 10 4 22zM118 98l4-22 6-10 6 10 4 22z"/></g><path d="M69 62h34M61 74h50" stroke="#FFF1C2" stroke-width="3"/><path d="M85 0h2v10h-2z" fill="#FFF1C2"/><g fill="#2E8B57"><circle cx="-56" cy="90" r="20"/><circle cx="4" cy="92" r="14"/><circle cx="168" cy="92" r="14"/><circle cx="226" cy="90" r="20"/></g>',
+  ger: '<path d="M-100 84Q-30 52 40 76T170 66 272 80V120H-100z" fill="#8DBF6A"/><path d="M-100 98h372v22h-372z" fill="#6FA35B"/><path d="M46 100V80h80v20z" fill="#FFFFFF"/><path d="M40 82Q86 46 132 82z" fill="#F6F1E4"/><path d="M46 88h80" stroke="#D9532C" stroke-width="4"/><path d="M78 100V86h16v14z" fill="#C0432F"/><path d="M82 56h8v8h-8z" fill="#9A6A41"/><g fill="#FFFFFF"><ellipse cx="-30" cy="26" rx="22" ry="8"/><ellipse cx="170" cy="20" rx="26" ry="9"/></g>',
+  karst: '<path d="M-100 96h372v24h-372z" fill="#4E8A5E"/><g fill="#7C8F86"><path d="M-70 100V40q8-14 16 0v60zM-30 100V56q7-12 14 0v44zM18 100V30q9-16 18 0v70zM60 100V50q8-14 16 0v50zM100 100V22q10-18 20 0v78zM146 100V48q8-14 16 0v52zM190 100V34q9-16 18 0v66zM232 100V54q8-12 16 0v46z"/></g><g fill="#3F7F5A"><ellipse cx="-62" cy="36" rx="10" ry="6"/><ellipse cx="-23" cy="52" rx="9" ry="5"/><ellipse cx="27" cy="24" rx="11" ry="6"/><ellipse cx="68" cy="45" rx="10" ry="5"/><ellipse cx="110" cy="16" rx="12" ry="6"/><ellipse cx="154" cy="43" rx="10" ry="5"/><ellipse cx="199" cy="28" rx="11" ry="6"/><ellipse cx="240" cy="50" rx="10" ry="5"/></g><path d="M-100 78h372" stroke="#FFFFFF" stroke-width="10" opacity=".45"/>',
+  beach: ART.OKA[1],
+  snow: ART.CTS[1],
+  castle: ART.KKJ[1],
+  peak: ART.KMQ[1],
+  sea: ART.DLC[1],
+  tower: ART.TPE[1],
+};
+ART.UKB = ['#A9DDF0', SCENE.sea];
+ART.YNT = ['#C9EBD8', SCENE.sea];
+ART.WEH = ['#FFE0C2', SCENE.sea];
+ART.XMN = ['#BFD9F7', SCENE.sea];
+ART.YNZ = ['#A9DDF0', SCENE.sea];
+ART.HPH = ['#C9EBD8', SCENE.sea];
+ART.FSZ = ['#B7D9F0', SCENE.peak];
+ART.YGJ = ['#FFD9C9', SCENE.peak];
+ART.HSG = ['#F9D5DF', SCENE.castle];
+ART.KMI = ['#8EDDF2', SCENE.beach];
+ART.ISG = ['#A5E6D8', SCENE.beach];
+ART.SHI = ['#FFD9A8', SCENE.beach];
+ART.HAK = ['#B5E3FA', SCENE.beach];
+ART.DAD = ['#FFE8A3', SCENE.beach];
+ART.CXR = ['#9FD8F0', SCENE.beach];
+ART.PQC = ['#C2F0E0', SCENE.beach];
+ART.HKT = ['#FFCFC2', SCENE.beach];
+ART.CEB = ['#8EDDF2', SCENE.beach];
+ART.TAG = ['#A5E6D8', SCENE.beach];
+ART.KLO = ['#FFD9A8', SCENE.beach];
+ART.BKI = ['#B5E3FA', SCENE.beach];
+ART.DPS = ['#FFE8A3', SCENE.beach];
+ART.GUM = ['#9FD8F0', SCENE.beach];
+ART.SPN = ['#C2F0E0', SCENE.beach];
+ART.MDC = ['#FFCFC2', SCENE.beach];
+ART.BTH = ['#8EDDF2', SCENE.beach];
+ART.KIJ = ['#A9C8E8', SCENE.snow];
+ART.AOJ = ['#C6D8F2', SCENE.snow];
+ART.HKD = ['#B8D4E0', SCENE.snow];
+ART.OBO = ['#D5DDF5', SCENE.snow];
+ART.HRB = ['#A9C8E8', SCENE.snow];
+ART.CGQ = ['#C6D8F2', SCENE.snow];
+ART.SHE = ['#B8D4E0', SCENE.snow];
+ART.YNJ = ['#D5DDF5', SCENE.snow];
+ART.RMQ = ['#D5F0C9', SCENE.tower];
+ART.UBN = ['#9AD0F5', SCENE.ger];
+ART.DYG = ['#CFE8E0', SCENE.karst];
+ART.KMG = ['#E3EDC9', SCENE.karst];
+ART.CAN = ['#CFE0FF', SCENE.city];
+ART.SZX = ['#FFD9C2', SCENE.city];
+ART.TSN = ['#D9D2F5', SCENE.city];
+ART.WUH = ['#C8ECE4', SCENE.city];
+ART.CSX = ['#FFE6A8', SCENE.city];
+ART.CGO = ['#F5CFE0', SCENE.city];
+ART.HFE = ['#CFE0FF', SCENE.city];
+ART.NGB = ['#FFD9C2', SCENE.city];
+ART.WNZ = ['#D9D2F5', SCENE.city];
+ART.SJW = ['#C8ECE4', SCENE.city];
+ART.WUX = ['#FFE6A8', SCENE.city];
+ART.CKG = ['#F5CFE0', SCENE.city];
+ART.TFU = ['#CFE0FF', SCENE.city];
+ART.SGN = ['#FFD9C2', SCENE.city];
+ART.MNL = ['#D9D2F5', SCENE.city];
+ART.CRK = ['#C8ECE4', SCENE.city];
+ART.KUL = ['#FFE6A8', SCENE.city];
+ART.SIN = ['#F5CFE0', SCENE.city];
+ART.CGK = ['#CFE0FF', SCENE.city];
+ART.BWN = ['#FFD9C2', SCENE.city];
+ART.HGH = ['#FFE9B8', SCENE.pagoda];
+ART.NKG = ['#CFE8F5', SCENE.pagoda];
+ART.TNA = ['#F9D5DF', SCENE.pagoda];
+ART.XIY = ['#DDEFC8', SCENE.pagoda];
+ART.FOC = ['#FFD8B5', SCENE.pagoda];
+ART.YTY = ['#FFE9B8', SCENE.pagoda];
+ART.BKK = ['#FFD0A1', SCENE.wat];
+ART.CNX = ['#BFE3F5', SCENE.wat];
+ART.VTE = ['#FFE3B0', SCENE.wat];
+ART.KTI = ['#F7C6CF', SCENE.wat];
+ART.RGN = ['#FFD0A1', SCENE.wat];
+ART.HAN = ['#BFE3F5', SCENE.wat];
+ART.PKX = ART.PEK;
 const DAY = "일월화수목금토";
 const won = n => n.toLocaleString("ko-KR") + "원";
 const man = n => (n / 1e4).toFixed(1) + "만";

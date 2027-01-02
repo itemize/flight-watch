@@ -9,6 +9,7 @@ Google 은 GitHub Actions 같은 서버에서 온 조회를 거절해서, 구글
   python -m flightwatch.gcheck --no-push    # 확인만 하고 이 폴더의 파일만 고침
   python -m flightwatch.gcheck --limit 5 --no-push
   python -m flightwatch.gcheck --method fast-flights --limit 200 --minutes 40   # Chrome 없이 전체 후보를 한 번에
+  python -m flightwatch.gcheck --all --method fast-flights --minutes 40         # 후보가 아닌 조합까지 전부 (전수조사)
 
 - 무엇을 확인할지: Actions 검색이 Kiwi.com 으로 추린 후보(state/candidates.json) 중 확인한 지 오래된 것부터
 - 기록: state/google.json (언제 물어봤는지, 실패 포함), state/google_deals.json (받은 왕복 조합). 이 두 파일은 PC 만 고친다
@@ -239,6 +240,8 @@ def main() -> int:
     ap.add_argument("--method", choices=google.METHODS, help="구글을 읽는 방법 (기본: config 의 google.method)")
     ap.add_argument("--workers", type=int, help="fast-flights 조회를 동시에 몇 개 보낼지 (기본: config 의 google.workers)")
     ap.add_argument("--minutes", type=float, help="최대 시간(분) (기본: config 의 google.time_budget_min)")
+    ap.add_argument("--all", action="store_true",
+                    help="후보만이 아니라 모든 노선×일정을 확인 (후보 먼저, 그다음 나머지. --limit 이 없으면 전부)")
     ap.add_argument("--no-push", action="store_true", help="저장소에 올리지 않고 이 폴더의 파일만 고침 (git 을 건드리지 않음)")
     args = ap.parse_args()
     push = not args.no_push
@@ -260,11 +263,13 @@ def main() -> int:
             for t in weekend_trips(now.date(), end, cfg["trips"])
             for o, oc in cfg["origins"].items() for d in oc["destinations"]}
     prices = {k: v for k, v in schedule.load(state / "candidates.json").items() if k in jobs}
+    if args.all:  # 후보가 아닌 조합은 가격을 모르므로 후보 뒤에 둔다
+        prices = {k: prices.get(k, float("inf")) for k in jobs}
     if not prices:
         print("후보 없음 (state/candidates.json 은 Actions 검색이 만든다)", flush=True)
         return 0
     asked = {k: v for k, v in schedule.load(state / "google.json").items() if k in jobs}
-    keys = aviaseek.pick(prices, asked, args.limit or int(gc.get("max_per_run", 30)))
+    keys = aviaseek.pick(prices, asked, args.limit or (len(prices) if args.all else int(gc.get("max_per_run", 30))))
     t0 = time.time()
     full, failed = set(), set()  # Chrome 으로 끝까지 확인한 조합, 답을 못 받은 조합
     results, error = try_google([jobs[k] for k in keys], pax, float(cfg.get("request_delay_sec", 1.0)),

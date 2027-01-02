@@ -67,18 +67,30 @@ naver:
 # Kiwi.com 으로 실행마다 전체 노선×주말을 훑어 목록을 만든다
 kiwi:
   price_margin: 1.2     # 예산의 몇 배까지를 구글·AviaSeek·네이버로 확인할 후보로 볼지 (Kiwi.com 이 조금 비싸게 나오는 편)
-  time_budget_min: 32   # 훑기 최대 시간(분)
+  group: 8              # 한 번에 묶어 묻는 목적지 수 (답이 15건으로 꽉 차면 반으로 나눠 다시 물음)
+  time_budget_min: 50   # 훑기 최대 시간(분). 넘으면 못 본 묶음은 이전 가격·후보를 그대로 두고 다음 실행에서 다시 본다
 
-time_budget_min: 42   # 검색 최대 시간(분), 넘으면 남은 조회는 건너뛰고 결과 저장
+time_budget_min: 72   # 검색 최대 시간(분), 넘으면 남은 조회는 건너뛰고 결과 저장
 
 origins:
   ICN:
     name: 인천
-    destinations: [NRT, HND, KIX, NGO, FUK, CTS, OKA, KOJ, KMJ, OIT, NGS, KKJ, HIJ, TAK, MYJ, OKJ, SDJ, KMQ,
-                   TPE, KHH, HKG, MFM, PVG, TAO, PEK, DLC]
+    destinations: [
+      # 일본
+      NRT, HND, KIX, NGO, FUK, CTS, OKA, KOJ, KMJ, OIT, NGS, KKJ, HIJ, TAK, MYJ, OKJ, SDJ, KMQ,
+      UKB, FSZ, HSG, YGJ, KMI, KIJ, AOJ, HKD, ISG, SHI,
+      # 대만·홍콩·마카오·몽골
+      TPE, KHH, RMQ, HKG, MFM, UBN,
+      # 중국
+      PVG, TAO, PEK, DLC, PKX, CAN, SZX, HGH, NKG, TSN, TNA, YNT, WEH, SHE, CGQ, HRB, YNJ, XIY, TFU, CKG, KMG,
+      XMN, FOC, CSX, WUH, CGO, WUX, HAK, DYG, HFE, NGB, WNZ, SJW, YTY, YNZ,
+      # 동남아·괌·사이판
+      DAD, HAN, SGN, CXR, PQC, HPH, BKK, CNX, HKT, MNL, CEB, CRK, TAG, KLO, BKI, KUL, SIN, VTE, KTI, RGN, BWN,
+      MDC, BTH, CGK, DPS, GUM, SPN]
   CJJ:
     name: 청주
-    destinations: [NRT, KIX, NGO, FUK, CTS, OKA, KMJ, TPE, HKG, PVG, DLC]
+    destinations: [NRT, KIX, NGO, FUK, CTS, OKA, KMJ, KKJ, HIJ, MYJ, UKB, OBO, TPE, PVG, TAO, XMN, KMG, YNJ,
+                   DAD, CXR, CRK]
 
 # 공항 정보: 도시명, 일본 여부 (일본이 알림 상단에 표시됨)
 airports:
@@ -108,6 +120,77 @@ airports:
   TAO: {city: 칭다오, japan: false}
   PEK: {city: 베이징, japan: false}
   DLC: {city: 다롄, japan: false}
+  UKB: {city: 고베, japan: true}
+  FSZ: {city: 시즈오카, japan: true}
+  HSG: {city: 사가, japan: true}
+  YGJ: {city: 요나고, japan: true}
+  KMI: {city: 미야자키, japan: true}
+  KIJ: {city: 니가타, japan: true}
+  AOJ: {city: 아오모리, japan: true}
+  HKD: {city: 하코다테, japan: true}
+  ISG: {city: 이시가키, japan: true}
+  SHI: {city: 미야코지마(시모지시마), japan: true}
+  OBO: {city: 오비히로, japan: true}
+  RMQ: {city: 타이중, japan: false}
+  UBN: {city: 울란바토르, japan: false}
+  PKX: {city: 베이징(다싱), japan: false}
+  CAN: {city: 광저우, japan: false}
+  SZX: {city: 선전, japan: false}
+  HGH: {city: 항저우, japan: false}
+  NKG: {city: 난징, japan: false}
+  TSN: {city: 톈진, japan: false}
+  TNA: {city: 지난, japan: false}
+  YNT: {city: 옌타이, japan: false}
+  WEH: {city: 웨이하이, japan: false}
+  SHE: {city: 선양, japan: false}
+  CGQ: {city: 창춘, japan: false}
+  HRB: {city: 하얼빈, japan: false}
+  YNJ: {city: 옌지, japan: false}
+  XIY: {city: 시안, japan: false}
+  TFU: {city: 청두, japan: false}
+  CKG: {city: 충칭, japan: false}
+  KMG: {city: 쿤밍, japan: false}
+  XMN: {city: 샤먼, japan: false}
+  FOC: {city: 푸저우, japan: false}
+  CSX: {city: 창사, japan: false}
+  WUH: {city: 우한, japan: false}
+  CGO: {city: 정저우, japan: false}
+  WUX: {city: 우시, japan: false}
+  HAK: {city: 하이커우, japan: false}
+  DYG: {city: 장자제, japan: false}
+  HFE: {city: 허페이, japan: false}
+  NGB: {city: 닝보, japan: false}
+  WNZ: {city: 원저우, japan: false}
+  SJW: {city: 스자좡, japan: false}
+  YTY: {city: 양저우, japan: false}
+  YNZ: {city: 옌청, japan: false}
+  DAD: {city: 다낭, japan: false}
+  HAN: {city: 하노이, japan: false}
+  SGN: {city: 호찌민, japan: false}
+  CXR: {city: 나트랑, japan: false}
+  PQC: {city: 푸꾸옥, japan: false}
+  HPH: {city: 하이퐁, japan: false}
+  BKK: {city: 방콕, japan: false}
+  CNX: {city: 치앙마이, japan: false}
+  HKT: {city: 푸켓, japan: false}
+  MNL: {city: 마닐라, japan: false}
+  CEB: {city: 세부, japan: false}
+  CRK: {city: 클라크, japan: false}
+  TAG: {city: 보홀, japan: false}
+  KLO: {city: 보라카이(칼리보), japan: false}
+  BKI: {city: 코타키나발루, japan: false}
+  KUL: {city: 쿠알라룸푸르, japan: false}
+  SIN: {city: 싱가포르, japan: false}
+  VTE: {city: 비엔티안, japan: false}
+  KTI: {city: 프놈펜, japan: false}
+  RGN: {city: 양곤, japan: false}
+  BWN: {city: 브루나이, japan: false}
+  MDC: {city: 마나도, japan: false}
+  BTH: {city: 바탐, japan: false}
+  CGK: {city: 자카르타, japan: false}
+  DPS: {city: 발리, japan: false}
+  GUM: {city: 괌, japan: false}
+  SPN: {city: 사이판, japan: false}
 
 # 항공사 특가 소식 알림 (Google 뉴스 기사 검색)
 sales_news:
