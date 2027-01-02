@@ -72,13 +72,21 @@ def test_google_is_retried_and_stops_when_blocked(monkeypatch):
     jobs = [("ICN", x, trip) for x in ("KIX", "FUK", "KKJ", "TPE", "HKG", "TAO")]
     calls = []
 
-    def blocked(o, d, day, pax, **kw):
+    def blocked(o, d, dep, ret, pax, **kw):
         calls.append(d)
-        raise google.EmptyResult("항공편 0건")
-    monkeypatch.setattr(google, "search_one_way", blocked)
-    assert main.try_google(jobs, {}, 0, 9e12) == ({}, "항공편 0건") and len(calls) == main.PROBE
+        raise google.FetchError("거절")
+    monkeypatch.setattr(google, "close", lambda: None)
+    monkeypatch.setattr(google, "search_round_trip", blocked)
+    assert main.try_google(jobs, {}, 0, 9e12) == ({}, "거절") and len(calls) == main.PROBE
 
-    monkeypatch.setattr(google, "search_one_way", lambda o, d, day, pax, **kw: [google.Leg(o, d, day, "09:00", "11:00", 120, "진에어", "LJ1", 400000)])
+    def empty(o, d, dep, ret, pax, **kw):
+        raise google.EmptyResult("항공편 0건")
+    monkeypatch.setattr(google, "search_round_trip", empty)  # 항공편이 없는 날은 막힌 것으로 세지 않고 끝까지 조회
+    results, error = main.try_google(jobs, {}, 0, 9e12)
+    assert error == "항공편 0건" and list(results.values()) == [[]] * 6
+
+    leg = lambda a, b, day, fno: google.Leg(a, b, day, "09:00", "11:00", 120, "진에어", fno, 400000)
+    monkeypatch.setattr(google, "search_round_trip", lambda o, d, dep, ret, pax, **kw: [(leg(o, d, dep, "LJ1"), leg(d, o, ret, "LJ2"), 800000)])
     monkeypatch.setattr(google, "round_trip_url", lambda *a: "https://www.google.com/x")
     results, _ = main.try_google(jobs, {}, 0, 9e12)
     assert len(results) == 6

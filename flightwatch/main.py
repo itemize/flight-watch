@@ -14,6 +14,7 @@ import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -74,21 +75,33 @@ def show_list(send: bool) -> int:
     return 0
 
 
-def try_google(jobs, pax, delay, deadline, limit: int = 20) -> tuple[dict, str]:
-    """구글 항공권으로 왕복(편도 두 장의 합)을 조회. 연달아 PROBE 번 실패하면 막힌 것으로 보고 그만둔다."""
+def try_google(jobs, pax, delay, deadline, limit: int = 20, cap: int | None = None, max_dur: int | None = None) -> tuple[dict, str]:
+    """구글 항공권 왕복 검색. 연달아 PROBE 번 실패하면 막힌 것으로 보고 그만둔다.
+
+    cap(예산)을 넘는 가는 편은 오는 편을 받아 오지 않는다 (그 조합은 빈 목록).
+    """
     results, error, streak = {}, "", 0
-    for o, d, t in jobs[:limit]:
-        if streak >= PROBE or time.time() > deadline:
-            break
-        try:
-            dep, ret = t.depart.isoformat(), t.ret.isoformat()
-            outs = google.search_one_way(o, d, dep, pax, retries=1, delay=delay)
-            backs = google.search_one_way(d, o, ret, pax, retries=1, delay=delay)
-            url = google.round_trip_url(o, d, dep, ret, pax)
-            results[(o, d, t)] = [RoundTrip(a, b, a.price + b.price, source="google", url=url) for a in outs for b in backs]
-            streak = 0
-        except Exception as e:
-            error, streak = str(e), streak + 1
+    ok_out = (lambda leg: leg.duration <= max_dur) if max_dur else None
+    try:
+        for o, d, t in jobs[:limit]:
+            if streak >= PROBE or time.time() > deadline:
+                break
+            try:
+                dep, ret = t.depart.isoformat(), t.ret.isoformat()
+                combos = google.search_round_trip(o, d, dep, ret, pax, cap=cap, ok_out=ok_out, delay=delay)
+                url = google.round_trip_url(o, d, dep, ret, pax)
+                # 왕복 운임이라 편도별 가격은 없다 (0 이면 화면에서 숨김)
+                results[(o, d, t)] = [RoundTrip(replace(a, price=0), replace(b, price=0), total, source="google", url=url)
+                                      for a, b, total in combos]
+                streak = 0
+            except google.EmptyResult as e:
+                # 항공편(또는 3인 좌석)이 없는 날. 조회 자체는 된 것이라 막힌 것으로 세지 않는다
+                results[(o, d, t)] = []
+                error, streak = str(e), 0
+            except Exception as e:
+                error, streak = str(e), streak + 1
+    finally:
+        google.close()
     return results, error
 
 
@@ -223,12 +236,23 @@ def main() -> int:
             searched = set()  # 전부 0건이면 믿을 수 없는 답이므로 조회하지 않은 것으로 봄
         by_key = {}
         # 구글도 매번 다시 시도한다. 되면 Kiwi.com 과 비교해 싼 쪽을 씀
-        g_results, g_error = try_google(jobs, pax, delay, deadline)
-        log(f"구글 {len(g_results)}건 성공" + (f" | 마지막 오류: {g_error[:200]}" if g_error else ""))
+        # 실행마다 확인한 지 오래된 후보부터 (기록: state/google.json)
+        gc = cfg.get("google") or {}
+        g_path = Path(args.state).parent / "google.json"
+        g_asked = {k: v for k, v in schedule.load(g_path).items() if k in all_jobs}
+        g_keys = aviaseek.pick(prices, g_asked, history, now, int(gc.get("max_per_run", 30)), site.KEEP_HOURS) if gc.get("enabled", True) else []
+        t1 = time.time()
+        g_results, g_error = try_google([all_jobs[k] for k in g_keys], pax, delay,
+                                        min(deadline, t1 + float(gc.get("time_budget_min", 12)) * 60), limit=len(g_keys),
+                                        cap=budget, max_dur=max_dur)
+        log(f"구글 {len(g_results)}/{len(g_keys)}건 성공 ({time.time() - t1:.0f}초)" + (f" | 마지막 오류: {g_error[:200]}" if g_error else ""))
         for job, options in g_results.items():
+            g_asked[schedule.key(job[0], job[1], job[2].depart, job[2].ret)] = now.isoformat(timespec="minutes")
             best = pick_best(*job, options, budget)
             if best:
                 by_key[best.key] = best
+        if not args.dry_run:
+            schedule.save(g_path, g_asked)
         ac = cfg.get("aviaseek") or {}
         if ac.get("enabled"):
             asked_path = Path(args.state).parent / "aviaseek.json"

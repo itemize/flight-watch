@@ -1,20 +1,25 @@
 """Google Flights 편도 직항 검색.
 
-fast-flights의 쿼리 생성/요청만 쓰고, 파싱은 직접 한다.
-(라이브러리 파서는 '최적 항공편' 섹션을 빠뜨리고, 가격이 없는 항공편에서 오류가 남)
+검색 주소는 fast-flights 로 만들고, 실제 Chrome(Playwright)으로 그 페이지를 열어
+페이지가 받아 오는 결과 데이터(GetShoppingResults)를 읽는다.
+
+2026년 12월부터 Google 은 결과를 페이지에 넣어 보내지 않고, 페이지의 스크립트가
+브라우저 확인(BotGuard)을 거친 뒤 따로 받아 온다. 그래서 페이지만 내려받는 방식
+(fast-flights, primp)은 결과가 비거나 "Verifying your request..." 확인 페이지만 받는다.
+창 없는(headless) Chrome 도 거절되어, 창이 있는 Chrome 을 쓴다 (서버에서는 xvfb-run).
 """
 
+import atexit
 import json
 import random
 import time
 from dataclasses import dataclass
 
 from fast_flights import FlightQuery, Passengers, create_query
-from primp import Client
 from selectolax.lexbor import LexborHTMLParser
 
-URL = "https://www.google.com/travel/flights"
-TIMEOUT_SEC = 30  # 라이브러리 기본값은 무제한이라 응답이 없으면 실행 전체가 멈춤
+RPC = "FlightsFrontendService/GetShoppingResults"  # 페이지가 결과를 받아 오는 요청
+TIMEOUT_SEC = 30
 
 
 @dataclass(frozen=True)
@@ -39,7 +44,7 @@ class FetchError(Exception):
 
 
 class EmptyResult(Exception):
-    """여러 번 다시 조회해도 항공편 0건. (Google이 가끔 빈 결과를 줘서 진짜 0건인지 알 수 없음)"""
+    """조회는 됐는데 항공편 0건 (노선이 없거나, 그날 인원수만큼 좌석이 없음)."""
 
 
 def _hhmm(value) -> str:
@@ -71,8 +76,32 @@ def parse_html(html: str) -> list[Leg]:
     data = js.split("data:", 1)[1].rsplit(",", 1)[0]
     if data.endswith("errorHasStatus: true"):
         return []
-    payload = json.loads(data)
+    return parse_payload(json.loads(data))
 
+
+def parse_rpc(text: str) -> list[Leg]:
+    """GetShoppingResults 응답 → 항공편. 결과가 여러 조각으로 나뉘어 오고, 뒤 조각일수록 완성된 목록이다."""
+    legs: list[Leg] = []
+    for line in text.split("\n"):
+        if not line.startswith('[["wrb.fr"'):
+            continue
+        try:
+            rows = json.loads(line)
+        except ValueError:
+            continue
+        for row in rows:
+            if len(row) > 2 and isinstance(row[2], str):
+                try:
+                    found = parse_payload(json.loads(row[2]))
+                except ValueError:
+                    continue
+                legs = found or legs
+    if not legs and "ErrorResponse" in text:
+        raise FetchError("Google 이 조회를 거절함 (브라우저 확인 실패)")
+    return legs
+
+
+def parse_payload(payload: list) -> list[Leg]:
     legs = []
     for section in (2, 3):  # 2: 최적 항공편, 3: 기타 항공편
         block = payload[section] if len(payload) > section else None
@@ -112,32 +141,134 @@ def parse_html(html: str) -> list[Leg]:
     return sorted(best.values(), key=lambda l: l.price)
 
 
-def fetch_html(q) -> str:
-    """fast_flights.fetch_flights_html과 같은 요청, 시간 제한만 추가."""
-    client = Client(impersonate="chrome_145", impersonate_os="macos", referer=True,
-                    cookie_store=True, timeout=TIMEOUT_SEC)
-    return client.get(URL, params=q.params()).text
+class Browser:
+    """Chrome 창 하나를 띄워 두고 검색 페이지를 차례로 연다. 만든 스레드에서만 써야 한다."""
+
+    def __init__(self):
+        self._pw = self._browser = self._page = None
+
+    def _open(self):
+        from playwright.sync_api import sync_playwright  # 구글을 쓸 때만 필요
+        self._pw = sync_playwright().start()
+        try:
+            self._browser = self._pw.chromium.launch(channel="chrome", headless=False)
+        except Exception as e:
+            self.close()
+            raise FetchError(f"Chrome 을 띄우지 못함 (Chrome 설치, 서버에서는 xvfb-run 필요): {str(e)[:200]}")
+        self._page = self._browser.new_context(locale="ko-KR", timezone_id="Asia/Seoul").new_page()
+        atexit.register(self.close)
+
+    def fetch_legs(self, url: str) -> list[Leg]:
+        if self._page is None:
+            self._open()
+        page = self._page
+        try:
+            with page.expect_response(lambda r: RPC in r.url, timeout=TIMEOUT_SEC * 1000) as info:
+                page.goto(url, wait_until="commit", timeout=TIMEOUT_SEC * 1000)
+            return parse_rpc(info.value.text())  # text() 는 조각이 다 올 때까지 기다림
+        except FetchError:
+            raise
+        except Exception as e:
+            # 결과 요청이 없었으면 예전처럼 페이지 안에 결과가 들어 있는지 본다
+            try:
+                legs = parse_html(page.content())
+            except Exception:
+                legs = []
+            if legs:
+                return legs
+            raise FetchError(f"결과를 받지 못함: {type(e).__name__} (페이지 제목: {page.title()[:40]})")
+
+    def close(self):
+        for obj, method in ((self._browser, "close"), (self._pw, "stop")):
+            try:
+                obj and getattr(obj, method)()
+            except Exception:
+                pass
+        self._pw = self._browser = self._page = None
+
+
+_browser = Browser()
+
+
+def fetch_legs(q) -> list[Leg]:
+    return _browser.fetch_legs(q.url())
+
+
+def close() -> None:
+    _browser.close()
 
 
 def search_one_way(origin: str, dest: str, date: str, passengers: dict,
-                   min_depart_hour: int | None = None, retries: int = 3,
+                   min_depart_hour: int | None = None, retries: int = 4,
                    delay: float = 1.0) -> list[Leg]:
+    """편도 직항 목록. 항공편(또는 인원수만큼의 좌석)이 없으면 EmptyResult."""
     q = build_query([(origin, dest, date)], passengers, min_depart_hour=min_depart_hour or None)
+    try:
+        legs = _ask(q, retries, delay)
+    except FetchError as e:
+        raise FetchError(f"{origin}->{dest} {date}: {e}")
+    if not legs:
+        raise EmptyResult(f"{origin}->{dest} {date}: 항공편 0건")
+    return legs
+
+
+def _pb_str(field: int, value: str) -> bytes:
+    data = value.encode()
+    return bytes([field << 3 | 2, len(data)]) + data
+
+
+def with_outbound(q, leg: Leg):
+    """왕복 검색에서 가는 편을 고른 상태로 만든다 (페이지에서 가는 편을 눌렀을 때 주소에 붙는 것과 같은 정보)."""
+    picked = (_pb_str(1, leg.origin) + _pb_str(2, leg.date) + _pb_str(3, leg.dest)
+              + _pb_str(5, leg.flight_no[:2]) + _pb_str(6, leg.flight_no[2:]))
+    q.flight_data[0].MergeFromString(bytes([4 << 3 | 2, len(picked)]) + picked)
+    return q
+
+
+def _ask(q, retries: int, delay: float) -> list[Leg]:
+    """거절되면 다시 묻는다. Google 은 같은 브라우저의 조회도 절반쯤은 거절했다가 다시 물으면 답한다."""
     last: Exception | None = None
     for attempt in range(retries):
         try:
             time.sleep(delay * random.uniform(0.5, 1.5))
-            legs = parse_html(fetch_html(q))
-            if legs:
-                return legs
-            last = EmptyResult(f"{origin}->{dest} {date}: 항공편 0건")
-        except Exception as e:  # 네트워크 오류, 차단, 파싱 오류
+            return fetch_legs(q)
+        except Exception as e:  # 거절, 네트워크 오류, 파싱 오류
             last = e
-        if attempt < retries - 1:
-            time.sleep(2 ** attempt * 2)
-    if isinstance(last, EmptyResult):
-        raise last
-    raise FetchError(f"{origin}->{dest} {date}: {last}")
+            if attempt < retries - 1:
+                time.sleep(2 + attempt * 2)
+    raise FetchError(str(last))
+
+
+def search_round_trip(origin: str, dest: str, depart: str, ret: str, passengers: dict,
+                      cap: int | None = None, expand: int = 2, ok_out=None,
+                      retries: int = 4, delay: float = 1.0) -> list[tuple[Leg, Leg, int]]:
+    """왕복 직항 검색 → (가는 편, 오는 편, 전체 인원 왕복 총액) 목록.
+
+    Google 왕복 검색은 두 단계다. 먼저 가는 편 목록이 '그 편으로 갈 때의 왕복 최저가'와 함께 나오고,
+    가는 편을 하나 골라야 오는 편과 왕복 총액이 나온다. 그래서 왕복 최저가가 cap 이하이고
+    ok_out(가는 편) 조건에 맞는 가는 편을 싼 순서로 expand 개만 골라 오는 편을 받아 온다.
+    가는 편이 하나도 없으면 EmptyResult, 있는데 cap 을 넘으면 빈 목록.
+    """
+    legs = [(origin, dest, depart), (dest, origin, ret)]
+    where = f"{origin}->{dest} {depart}~{ret}"
+    try:
+        outs = _ask(build_query(legs, passengers, trip="round-trip"), retries, delay)
+    except FetchError as e:
+        raise FetchError(f"{where}: {e}")
+    if not outs:
+        raise EmptyResult(f"{where}: 항공편 0건")
+    picked = [o for o in outs if o.flight_no and (cap is None or o.price <= cap) and (ok_out is None or ok_out(o))][:expand]
+    combos, last = [], None
+    for out in picked:
+        try:
+            backs = _ask(with_outbound(build_query(legs, passengers, trip="round-trip"), out), retries, delay)
+        except FetchError as e:
+            last = e
+            continue
+        combos += [(out, back, back.price) for back in backs if (back.origin, back.dest, back.date) == (dest, origin, ret)]
+    if picked and not combos and last:
+        raise FetchError(f"{where}: {last}")
+    return combos
 
 
 def round_trip_url(origin: str, dest: str, depart: str, ret: str, passengers: dict) -> str:
