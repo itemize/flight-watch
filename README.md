@@ -100,7 +100,7 @@ python -m flightwatch.gcheck --no-push --limit 5   # 시험: 저장소에 올리
 
 ## 로컬 실행
 ```bash
-pip install -r requirements.txt pytest
+pip install -r requirements-dev.txt     # requirements.txt + pytest
 python -m flightwatch.main --dry-run --dest KIX --limit-weekends 2   # 실제로 검색하고, 알림·기록 저장은 안 함
 python -m flightwatch.sales --dry-run
 pytest                                                                # 네트워크를 쓰지 않음

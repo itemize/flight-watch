@@ -7,16 +7,20 @@ from pathlib import Path
 ALERT_INTERVAL = timedelta(hours=24)
 
 
-def problem(ok: int, fail: int, legs_found: int, min_queries: int = 20) -> str | None:
+def problem(ok: int, fail: int, legs_found: int, min_queries: int = 20, skipped: int = 0) -> str | None:
     """검색 결과를 믿을 수 없으면 이유를, 괜찮으면 None.
 
     - 조회 절반 넘게 실패: 차단이나 네트워크 문제
+    - 절반 넘게 답을 못 받았는데 대부분 시간이 모자라서(skipped)였으면: 고장이 아니라 느린 것이라 그렇게 알린다.
+      어느 쪽이든 절반도 못 본 결과로 목록과 후보를 바꾸지는 않는다
     - 성공한 조회가 충분히 많은데 항공편이 하나도 없음: 응답 형식 변경 등
       (노선이 수십 개라 진짜로 전부 0건일 수는 없다)
     """
-    total = ok + fail
-    if total and fail / total > 0.5:
-        return f"조회 {total}건 중 {fail}건 실패"
+    total = ok + fail + skipped
+    if total and (fail + skipped) / total > 0.5:
+        if skipped > fail:
+            return f"조회 {total}건 중 {skipped}건을 시간이 모자라 못 함" + (f" (실패 {fail}건)" if fail else "")
+        return f"조회 {total}건 중 {fail}건 실패" + (f" (시간이 모자라 못 한 것 {skipped}건)" if skipped else "")
     if ok >= min_queries and legs_found == 0:
         return f"조회 {ok}건이 모두 항공편 0건 (응답 형식이 바뀐 듯)"
     return None

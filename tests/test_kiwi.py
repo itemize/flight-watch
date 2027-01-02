@@ -52,3 +52,20 @@ def test_sweep_retries_then_counts_failure():
     sw = kiwi.sweep([("ICN", "KIX"), ("CJJ", "KIX")], trips(1), {}, 1000, tries=3, wait=0, workers=1, ask=ask)
     assert sw.prices == {("ICN", "KIX", "2027-01-02", "2027-01-03"): 5}
     assert (sw.total, sw.failed, sw.calls) == (2, 1, 5)
+
+
+def test_running_out_of_time_is_not_counted_as_failure():
+    from flightwatch import health
+    trips = [Trip("t", date(2027, 1, 2) + timedelta(days=7 * i), date(2027, 1, 3) + timedelta(days=7 * i), 0) for i in range(10)]
+    sw = kiwi.sweep([("ICN", "KIX")], trips, {}, 10**6, deadline=1, ask=lambda *a: [])  # 시작하기도 전에 시간이 다 됨
+    assert (sw.total, sw.failed, sw.skipped, sw.calls, len(sw.missed)) == (10, 0, 10, 0, 10)  # 이전 Kiwi 가격을 지우지 않게 missed 에는 넣는다
+
+    def broken(*a):
+        raise kiwi.KiwiError("x")
+    sw = kiwi.sweep([("ICN", "KIX")], trips, {}, 10**6, tries=1, ask=broken)
+    assert (sw.failed, sw.skipped) == (10, 0)
+
+    # 절반 넘게 못 봤으면 어느 쪽이든 결과를 믿지 않되, 이유는 구분해서 알린다
+    assert "시간이 모자라" in health.problem(ok=100, fail=10, legs_found=300, skipped=200)
+    assert health.problem(ok=100, fail=200, legs_found=300, skipped=10).startswith("조회 310건 중 200건 실패")
+    assert health.problem(ok=200, fail=10, legs_found=300, skipped=80) is None  # 절반 넘게 봤으면 쓴다

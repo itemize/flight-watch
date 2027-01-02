@@ -31,11 +31,11 @@ jobs:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}  # 앞 검색을 기다렸다 시작해도 그때의 최신 기록을 받게 (기본값은 신청한 시점의 커밋이라 저장할 때 충돌)
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -87,7 +87,7 @@ jobs:
           git diff --cached --quiet || (git commit -m "알림 기록 갱신" && git pull --rebase -X theirs -q && git push)
 
       # 웹페이지 (Settings → Pages → Source: GitHub Actions 설정 필요)
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: always()
         with:
           path: docs
@@ -95,4 +95,4 @@ jobs:
       - id: pages
         if: always()
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
