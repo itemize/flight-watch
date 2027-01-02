@@ -89,7 +89,7 @@ def main() -> int:
     today = datetime.now(KST).date()
     end = cfg["end_date"] if isinstance(cfg["end_date"], date) else date.fromisoformat(str(cfg["end_date"]))
     budget = args.budget or int(cfg["budget_krw"])
-    max_dur = int(cfg["max_duration_minutes"])
+    max_dur = int(cfg.get("max_duration_minutes", 0))
     min_stay = float(cfg.get("min_stay_hours", 0))
     pax = cfg["passengers"]
     airports = cfg["airports"]

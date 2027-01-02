@@ -208,7 +208,7 @@ def main() -> int:
 
     def choose(job, options):
         o, d, t = job
-        return best_round_trip(t, o, d, options, int(cfg["budget_krw"]), int(cfg["max_duration_minutes"]),
+        return best_round_trip(t, o, d, options, int(cfg["budget_krw"]), int(cfg.get("max_duration_minutes", 0)),
                                japan=bool(airports.get(d, {}).get("japan")),
                                same_airline=bool(cfg.get("same_airline", False)),
                                min_stay=float(cfg.get("min_stay_hours", 0)))

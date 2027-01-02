@@ -11,8 +11,8 @@ passengers:
 # 3명 왕복 총액 상한 (원)
 budget_krw: 1000000
 
-# 편도 최대 비행시간 (분), 직항만
-max_duration_minutes: 240
+# 직항만 검색. 편도 최대 비행시간 (분, 0이면 제한 없음)
+max_duration_minutes: 0
 
 # 가는 편과 오는 편을 같은 항공사로만 조합
 same_airline: true

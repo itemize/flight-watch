@@ -129,3 +129,10 @@ def test_chunk_ends_with_site_link():
     msgs = notify.chunk(["x" * 3000, "y" * 3000], "헤더")
     assert len(msgs) == 2
     assert notify.SITE_URL in msgs[-1] and notify.SITE_URL not in msgs[0]
+
+
+def test_zero_max_duration_means_no_limit():
+    t = Trip("2박3일", date(2026, 11, 20), date(2026, 11, 22), 0)
+    long = [rt(800_000, dur=245)]
+    assert best_round_trip(t, "ICN", "KIX", long, 10**7, 240, True) is None
+    assert best_round_trip(t, "ICN", "KIX", long, 10**7, 0, True).total == 800_000

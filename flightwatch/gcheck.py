@@ -192,7 +192,7 @@ def apply_to_page(results: dict, cfg: dict, now: datetime, data_dir: Path = site
     airports, stamp, n = cfg["airports"], now.isoformat(timespec="minutes"), 0
     for (o, d, t), options in results.items():
         best = best_round_trip(t, o, d, [replace(r, at=stamp) for r in options], int(cfg["budget_krw"]),
-                               int(cfg["max_duration_minutes"]), japan=bool(airports.get(d, {}).get("japan")),
+                               int(cfg.get("max_duration_minutes", 0)), japan=bool(airports.get(d, {}).get("japan")),
                                same_airline=bool(cfg.get("same_airline", False)), min_stay=float(cfg.get("min_stay_hours", 0)))
         if best and departed(best.out.date, best.out.dep_time, now):
             best = None
@@ -269,7 +269,7 @@ def main() -> int:
     full, failed = set(), set()  # Chrome 으로 끝까지 확인한 조합, 답을 못 받은 조합
     results, error = try_google([jobs[k] for k in keys], pax, float(cfg.get("request_delay_sec", 1.0)),
                                 t0 + float(args.minutes or gc.get("time_budget_min", 12)) * 60, limit=len(keys),
-                                cap=budget, max_dur=int(cfg["max_duration_minutes"]),
+                                cap=budget, max_dur=int(cfg.get("max_duration_minutes", 0)),
                                 workers=args.workers or int(gc.get("workers", 3)),
                                 report=lambda text: print(text, flush=True), full=full, failed=failed)
     found = sum(1 for o in results.values() if o)

@@ -37,7 +37,8 @@ class Deal:
 
 
 def ok_leg(leg: Leg, max_duration: int, min_depart_hour: int = 0) -> bool:
-    return leg.duration <= max_duration and leg.dep_hour >= min_depart_hour
+    """max_duration(분)이 0 이면 비행시간은 보지 않는다."""
+    return (not max_duration or leg.duration <= max_duration) and leg.dep_hour >= min_depart_hour
 
 
 def airline_code(leg: Leg) -> str:
