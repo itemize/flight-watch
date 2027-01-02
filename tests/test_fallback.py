@@ -56,7 +56,7 @@ def test_old_prices_are_kept_with_their_check_time(tmp_path):
 
 def test_google_is_retried_and_stops_when_blocked(monkeypatch):
     from datetime import date
-    from flightwatch import google, main, notify
+    from flightwatch import gcheck, google, notify
     from flightwatch.dates import Trip
     from flightwatch.match import best_round_trip
     trip = Trip("2박3일", date(2027, 2, 20), date(2027, 2, 22), 0)
@@ -68,7 +68,7 @@ def test_google_is_retried_and_stops_when_blocked(monkeypatch):
         raise google.FetchError("거절")
     monkeypatch.setattr(google, "close", lambda: None)
     monkeypatch.setattr(google, "search_round_trip", blocked)
-    assert main.try_google(jobs, {}, 0, 9e12) == ({}, "거절") and len(calls) == main.PROBE
+    assert gcheck.try_google(jobs, {}, 0, 9e12) == ({}, "거절") and len(calls) == gcheck.PROBE
 
     calls.clear()
     ok_leg = lambda a, b, day: google.Leg(a, b, day, "09:00", "11:00", 120, "진에어", "LJ1", 400000)
@@ -78,26 +78,26 @@ def test_google_is_retried_and_stops_when_blocked(monkeypatch):
             return [(ok_leg(o, d, dep), ok_leg(d, o, ret), 800000)]
         raise google.FetchError("거절")
     monkeypatch.setattr(google, "search_round_trip", later_blocked)  # 되다가 안 되면 PROBE 번 연달아 실패할 때까지
-    results, error = main.try_google(jobs, {}, 0, 9e12)
-    assert len(results) == 1 and error == "거절" and len(calls) == 1 + main.PROBE
+    results, error = gcheck.try_google(jobs, {}, 0, 9e12)
+    assert len(results) == 1 and error == "거절" and len(calls) == 1 + gcheck.PROBE
 
     def walled(o, d, dep, ret, pax, **kw):
         calls.append(d)
         raise google.Blocked("확인 통과 못함")
     calls.clear()
     monkeypatch.setattr(google, "search_round_trip", walled)  # 접속 위치 때문에 막히면 한 번만 묻고 그만둠
-    assert main.try_google(jobs, {}, 0, 9e12) == ({}, "확인 통과 못함") and len(calls) == 1
+    assert gcheck.try_google(jobs, {}, 0, 9e12) == ({}, "확인 통과 못함") and len(calls) == 1
 
     def empty(o, d, dep, ret, pax, **kw):
         raise google.EmptyResult("항공편 0건")
     monkeypatch.setattr(google, "search_round_trip", empty)  # 항공편이 없는 날은 막힌 것으로 세지 않고 끝까지 조회
-    results, error = main.try_google(jobs, {}, 0, 9e12)
+    results, error = gcheck.try_google(jobs, {}, 0, 9e12)
     assert error == "항공편 0건" and list(results.values()) == [[]] * 6
 
     leg = lambda a, b, day, fno: google.Leg(a, b, day, "09:00", "11:00", 120, "진에어", fno, 400000)
     monkeypatch.setattr(google, "search_round_trip", lambda o, d, dep, ret, pax, **kw: [(leg(o, d, dep, "LJ1"), leg(d, o, ret, "LJ2"), 800000)])
     monkeypatch.setattr(google, "round_trip_url", lambda *a: "https://www.google.com/x")
-    results, _ = main.try_google(jobs, {}, 0, 9e12)
+    results, _ = gcheck.try_google(jobs, {}, 0, 9e12)
     assert len(results) == 6
     deal = best_round_trip(trip, "ICN", "KIX", results[jobs[0]], 1000000, 240, japan=True, same_airline=True, min_stay=12)
     assert (deal.total, deal.source) == (800000, "google")

@@ -41,7 +41,6 @@ renotify_drop_ratio: 0.05
 
 # 요청 설정
 request_delay_sec: 1.0   # 구글 조회 사이 간격 (초)
-shards: 1             # 2 이상이면 노선을 나눠 실행마다 순환 검색
 
 # 구글 항공권 왕복 검색
 # GitHub Actions 에서는 Google 이 조회를 거절해서, 집 PC 가 확인해 올려 둔 가격을 쓴다 (python -m flightwatch.gcheck, README 참고)

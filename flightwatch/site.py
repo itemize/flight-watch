@@ -16,7 +16,7 @@ KEEP_HOURS = 48  # 확인한 지 이 시간이 지난 가격은 오래된 가격
 
 def _leg(l) -> dict:
     return {"date": l.date, "dep": l.dep_time, "arr": l.arr_time, "duration": l.duration,
-            "airline": l.airline, "flight_no": l.flight_no, "price": l.price}
+            "airline": l.airline, "flight_no": l.flight_no}
 
 
 def deal_dict(d: Deal, origin_name: str, city: str, url: str, new: bool, now: datetime | None = None) -> dict:
@@ -80,7 +80,7 @@ def merge_deals(previous: list[dict], deals: list[dict], searched: set[str], tod
                 budget: int, min_stay: float = 0) -> list[dict]:
     """이번에 검색한 일정은 새 결과로 바꾸고, 검색하지 않은 일정은 이전 결과를 유지.
 
-    shards 로 노선을 나눠 검색하거나 --dest 등으로 일부만 검색해도 목록 전체가 유지된다.
+    --dest 등으로 일부만 검색해도 목록 전체가 유지된다.
     지난 출발일·종료일 이후 일정, 예산을 넘거나 현지 체류가 min_stay 시간보다 짧은 이전 결과는 뺀다.
     """
     kept = [dict(d, new=False) for d in previous

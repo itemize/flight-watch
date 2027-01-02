@@ -3,7 +3,7 @@ from datetime import date
 
 from flightwatch.dates import Trip, weekend_trips
 from flightwatch.google import Leg, parse_html
-from flightwatch.match import best_deal, sort_deals
+from flightwatch.match import RoundTrip, best_round_trip, sort_deals
 from flightwatch import state as st
 
 TRIPS = [
@@ -15,6 +15,11 @@ TRIPS = [
 
 def leg(price, dep="10:00", dur=110, date_="2026-11-21", fno="7C1"):
     return Leg("ICN", "KIX", date_, dep, "12:00", dur, "제주항공", fno, price)
+
+
+def rt(total, out_dep="10:00", dur=110, out_fno="7C1", back_fno="7C2", back_dep="18:00"):
+    """왕복 조합 하나 (편도 가격은 따로 없다)."""
+    return RoundTrip(leg(0, out_dep, dur, fno=out_fno), leg(0, back_dep, date_="2026-11-22", fno=back_fno), total)
 
 
 def test_weekend_trips_range():
@@ -33,41 +38,46 @@ def test_weekend_trips_after_end():
     assert weekend_trips(date(2027, 1, 1), date(2026, 12, 31), TRIPS) == []
 
 
-def test_best_deal_filters():
+def test_best_round_trip_filters():
     t = Trip("2박3일", date(2026, 11, 20), date(2026, 11, 22), 18)
-    outs = [leg(100_000, dep="09:00"), leg(300_000, dep="19:00"), leg(200_000, dep="20:00", dur=300)]
-    backs = [leg(400_000), leg(500_000)]
-    d = best_deal(t, "ICN", "KIX", outs, backs, 1_000_000, 240, True)
-    assert d.out.price == 300_000 and d.back.price == 400_000 and d.total == 700_000
-    assert best_deal(t, "ICN", "KIX", outs, backs, 600_000, 240, True) is None
+    options = [rt(500_000, out_dep="09:00"),            # 출발이 너무 이름 (18시 이후만)
+               rt(700_000, out_dep="19:00"),
+               rt(600_000, out_dep="20:00", dur=300)]   # 비행시간 초과
+    d = best_round_trip(t, "ICN", "KIX", options, 1_000_000, 240, True)
+    assert (d.out.dep_time, d.total, d.key) == ("19:00", 700_000, "ICN-KIX-2026-11-20-2026-11-22")
+    assert best_round_trip(t, "ICN", "KIX", options, 600_000, 240, True) is None  # 예산 초과
+    assert best_round_trip(t, "ICN", "KIX", [], 10**7, 240, True) is None
 
 
-def test_best_deal_same_airline():
+def test_best_round_trip_same_airline_and_ties():
     t = Trip("1박2일", date(2026, 11, 21), date(2026, 11, 22), 0)
-    outs = [leg(100_000, fno="7C1"), leg(300_000, fno="MM2")]
-    backs = [leg(500_000, fno="7C3"), leg(200_000, fno="MM4"), leg(50_000, fno="RS5")]
-    mixed = best_deal(t, "ICN", "KIX", outs, backs, 10**7, 240, True)
+    options = [rt(550_000, out_fno="7C1", back_fno="RS5"), rt(800_000, out_fno="MM2", back_fno="MM4")]
+    mixed = best_round_trip(t, "ICN", "KIX", options, 10**7, 240, True)
     assert (mixed.out.flight_no, mixed.back.flight_no) == ("7C1", "RS5")
-    same = best_deal(t, "ICN", "KIX", outs, backs, 10**7, 240, True, same_airline=True)
-    assert (same.out.flight_no, same.back.flight_no) == ("MM2", "MM4") and same.total == 500_000
-    assert best_deal(t, "ICN", "KIX", outs[:1], backs[1:], 10**7, 240, True, same_airline=True) is None
+    same = best_round_trip(t, "ICN", "KIX", options, 10**7, 240, True, same_airline=True)
+    assert (same.out.flight_no, same.back.flight_no, same.total) == ("MM2", "MM4", 800_000)
+    assert best_round_trip(t, "ICN", "KIX", options[:1], 10**7, 240, True, same_airline=True) is None
+    # 값이 같으면 일찍 가고 늦게 오는 편
+    tied = [rt(500_000, out_dep="11:00", back_dep="20:00"), rt(500_000, out_dep="08:00", back_dep="15:00"), rt(500_000, out_dep="08:00", back_dep="21:00")]
+    best = best_round_trip(t, "ICN", "KIX", tied, 10**7, 240, True)
+    assert (best.out.dep_time, best.back.dep_time) == ("08:00", "21:00")
 
 
 def test_sort_japan_first():
     t = Trip("1박2일", date(2026, 11, 21), date(2026, 11, 22), 0)
-    jp = best_deal(t, "ICN", "KIX", [leg(400_000)], [leg(400_000)], 10**7, 240, True)
-    tw = best_deal(t, "ICN", "TPE", [leg(100_000)], [leg(100_000)], 10**7, 240, False)
+    jp = best_round_trip(t, "ICN", "KIX", [rt(800_000)], 10**7, 240, True)
+    tw = best_round_trip(t, "ICN", "TPE", [rt(200_000)], 10**7, 240, False)
     assert sort_deals([tw, jp]) == [jp, tw]
 
 
 def test_state_dedup():
     t = Trip("1박2일", date(2026, 11, 21), date(2026, 11, 22), 0)
-    d = best_deal(t, "ICN", "KIX", [leg(400_000)], [leg(400_000)], 10**7, 240, True)
+    d = best_round_trip(t, "ICN", "KIX", [rt(800_000)], 10**7, 240, True)
     state = {}
     assert st.select_new([d], state, 0.05) == [d]
     st.record(state, [d])
     assert st.select_new([d], state, 0.05) == []
-    cheaper = best_deal(t, "ICN", "KIX", [leg(350_000)], [leg(400_000)], 10**7, 240, True)
+    cheaper = best_round_trip(t, "ICN", "KIX", [rt(750_000)], 10**7, 240, True)
     assert st.select_new([cheaper], state, 0.05) == [cheaper]
     assert st.prune(state, date(2026, 11, 22)) == {}
 

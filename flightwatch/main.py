@@ -7,9 +7,8 @@
   python -m flightwatch.main --list [--send]  # 마지막 검색의 예산 안 항공권 전체 목록 (검색 안 함)
 """
 
-import json
-
 import argparse
+import json
 import os
 import sys
 import time
@@ -25,8 +24,6 @@ from .match import best_round_trip, departed, sort_deals
 
 ROOT = Path(__file__).resolve().parent.parent
 KST = timezone(timedelta(hours=9))
-PROBE = gcheck.PROBE
-try_google = gcheck.try_google
 
 
 def log(*args):
@@ -108,11 +105,6 @@ def main() -> int:
 
     routes = [(o, d) for o, oc in cfg["origins"].items() if not args.origin or o in args.origin
               for d in oc["destinations"] if not args.dest or d in args.dest]
-    shards = int(cfg.get("shards", 1))
-    if shards > 1:
-        idx = int(time.time() // (4 * 3600)) % shards
-        routes = [r for i, r in enumerate(routes) if i % shards == idx]
-        log(f"샤드 {idx + 1}/{shards}")
     log(f"오늘 {today} | 일정 {len(trips)}개 | 노선 {len(routes)}개 | 예산 {budget:,}원")
 
     # 이 시간이 지나면 남은 조회를 건너뜀 (Actions 제한 시간 전에 기록을 저장하도록)

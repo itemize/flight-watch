@@ -18,8 +18,7 @@ import requests
 from . import kiwi
 from .dates import Trip
 from .google import Leg
-from .match import airline_code
-from .match import RoundTrip
+from .match import RoundTrip, airline_code
 
 URL = "https://aviaseek.com/mcp"
 HEADERS = {"accept": "application/json, text/event-stream"}

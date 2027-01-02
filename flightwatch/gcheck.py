@@ -73,7 +73,7 @@ def try_google(jobs, pax, delay, deadline, limit: int = 20, cap: int | None = No
             combos = google.search_round_trip(o, d, dep, ret, pax, cap=cap, ok_out=ok_out, delay=delay, how=how)
             url = google.round_trip_url(o, d, dep, ret, pax)
             with lock:
-                # 왕복 운임이라 편도별 가격은 없다 (0 이면 화면에서 숨김)
+                # Leg.price 는 구글이 준 왕복 총액이지 편도 가격이 아니라서 남기지 않는다
                 results[job] = [RoundTrip(replace(a, price=0), replace(b, price=0), total, source="google", url=url)
                                 for a, b, total in combos]
                 st["streak"] = 0

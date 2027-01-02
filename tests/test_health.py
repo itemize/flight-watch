@@ -26,8 +26,10 @@ def test_refused_query_is_retried_but_empty_is_final(monkeypatch):
     from flightwatch import google
 
     calls = []
-    leg = google.Leg("ICN", "KIX", "2027-01-09", "09:00", "11:00", 120, "제주항공", "7C1", 300000)
-    answers = [google.FetchError("거절"), google.FetchError("거절"), [leg]]
+    out = google.Leg("ICN", "KIX", "2027-01-09", "09:00", "11:00", 120, "제주항공", "7C1", 300000)
+    back = google.Leg("KIX", "ICN", "2027-01-10", "18:00", "20:00", 120, "제주항공", "7C2", 310000)
+    answers = [google.FetchError("거절"), google.FetchError("거절"), [out], [back]]
+    ask = lambda: google.search_round_trip("ICN", "KIX", "2027-01-09", "2027-01-10", {"adults": 2, "children": 1})
 
     def fetch(q, how):
         calls.append(1)
@@ -38,13 +40,13 @@ def test_refused_query_is_retried_but_empty_is_final(monkeypatch):
     monkeypatch.setattr(google, "fetch_legs", fetch)
     monkeypatch.setattr(google, "method", "fast-flights")
     monkeypatch.setattr(google.time, "sleep", lambda s: None)
-    assert google.search_one_way("ICN", "KIX", "2027-01-09", {"adults": 2, "children": 1}) == [leg]
-    assert len(calls) == 3
+    assert ask() == [(out, back, 310000)]
+    assert len(calls) == 4  # 가는 편 목록은 세 번째에 받고, 오는 편은 한 번에
 
     calls.clear()
     monkeypatch.setattr(google, "fetch_legs", lambda q, how: calls.append(1) or [])
     with pytest.raises(google.EmptyResult):
-        google.search_one_way("ICN", "KIX", "2027-01-09", {"adults": 2, "children": 1})
+        ask()
     assert len(calls) == 1  # 0건은 답을 받은 것이라 다시 묻지 않음
 
 
@@ -109,7 +111,7 @@ def test_fast_flights_page_without_results_is_not_an_empty_day(monkeypatch):
     monkeypatch.setattr(google.time, "sleep", lambda s: None)
     monkeypatch.setattr(google, "method", "fast-flights")
     with pytest.raises(google.EmptyResult):
-        google.search_one_way("ICN", "KIX", "2027-01-09", {"adults": 2, "children": 1})
+        google.search_round_trip("ICN", "KIX", "2027-01-09", "2027-01-10", {"adults": 2, "children": 1})
     assert pages == []
     with pytest.raises(ValueError):
         google.configure("curl")

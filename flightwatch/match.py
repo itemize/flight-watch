@@ -1,4 +1,4 @@
-"""가는 편 + 오는 편 조합 및 조건 필터."""
+"""왕복 조합 고르기와 조건 필터."""
 
 from dataclasses import dataclass
 from datetime import datetime, timedelta
@@ -26,14 +26,10 @@ class Deal:
     out: Leg
     back: Leg
     japan: bool
-    fare: int = 0  # 왕복 운임 총액 (편도 가격을 따로 알 수 없을 때)
+    total: int  # 전체 인원 왕복 총액 (원)
     source: str = ""  # 가격을 가져온 곳: kiwi, google, aviaseek
     url: str = ""  # 예약 링크
     at: str = ""  # 가격을 확인한 시각 (비어 있으면 이번 실행)
-
-    @property
-    def total(self) -> int:
-        return self.fare or self.out.price + self.back.price
 
     @property
     def key(self) -> str:
@@ -47,26 +43,6 @@ def ok_leg(leg: Leg, max_duration: int, min_depart_hour: int = 0) -> bool:
 def airline_code(leg: Leg) -> str:
     """편명 앞 2자리 (예: 7C1305 → 7C). 편명이 없으면 항공사 이름."""
     return leg.flight_no[:2] if leg.flight_no else leg.airline
-
-
-def best_deal(trip: Trip, origin: str, dest: str, outs: list[Leg], backs: list[Leg],
-              budget: int, max_duration: int, japan: bool, same_airline: bool = False) -> Deal | None:
-    """조건에 맞는 가장 싼 왕복 조합 하나 (없으면 None)."""
-    outs = [l for l in outs if ok_leg(l, max_duration, trip.min_depart_hour)]
-    backs = [l for l in backs if ok_leg(l, max_duration)]
-    pick_out = lambda ls: min(ls, key=lambda l: (l.price, l.dep_time))
-    pick_back = lambda ls: min(ls, key=lambda l: (l.price, -int(l.dep_time.replace(":", ""))))  # 같은 값이면 늦게 오는 편
-
-    if same_airline:
-        candidates = []
-        for code in {airline_code(l) for l in outs} & {airline_code(l) for l in backs}:
-            candidates.append(Deal(trip, origin, dest,
-                                   pick_out([l for l in outs if airline_code(l) == code]),
-                                   pick_back([l for l in backs if airline_code(l) == code]), japan))
-        deal = min(candidates, key=lambda d: d.total, default=None)
-    else:
-        deal = Deal(trip, origin, dest, pick_out(outs), pick_back(backs), japan) if outs and backs else None
-    return deal if deal and deal.total <= budget else None
 
 
 def stay_hours(out_date: str, out_dep: str, out_arr: str, back_date: str, back_dep: str) -> float:
@@ -97,7 +73,7 @@ def best_round_trip(trip: Trip, origin: str, dest: str, options: list, budget: i
     best = min(ok, key=lambda r: (r.total, r.out.dep_time, -int(r.back.dep_time.replace(":", ""))), default=None)
     if best is None or best.total > budget:
         return None
-    return Deal(trip, origin, dest, best.out, best.back, japan, fare=best.total,
+    return Deal(trip, origin, dest, best.out, best.back, japan, best.total,
                 source=best.source, url=best.url, at=best.at)
 
 

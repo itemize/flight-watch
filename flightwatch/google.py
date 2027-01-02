@@ -1,4 +1,4 @@
-"""Google Flights 직항 검색 (편도, 왕복).
+"""Google Flights 왕복 직항 검색.
 
 검색 주소는 fast-flights 로 만들고, 결과는 세 가지 방법으로 읽는다 (config.yaml 의 google.method).
 
@@ -48,7 +48,7 @@ class Leg:
     duration: int      # 분
     airline: str
     flight_no: str     # 예: 7C1305
-    price: int         # 전체 인원 합산, KRW
+    price: int         # 구글 조회에서만 씀: 그 편을 골랐을 때의 전체 인원 왕복 총액(원). 다른 출처와 저장된 기록은 0
 
     @property
     def dep_hour(self) -> int:
@@ -75,13 +75,8 @@ def _hhmm(value) -> str:
     return f"{padded[0] or 0:02d}:{padded[1] or 0:02d}"
 
 
-def build_query(legs: list[tuple[str, str, str]], passengers: dict, trip: str = "one-way",
-                min_depart_hour: int | None = None):
-    flights = [
-        FlightQuery(date=d, from_airport=o, to_airport=t, max_stops=0,
-                    earliest_departure_hour=(min_depart_hour if i == 0 else None))
-        for i, (o, t, d) in enumerate(legs)
-    ]
+def build_query(legs: list[tuple[str, str, str]], passengers: dict, trip: str = "round-trip"):
+    flights = [FlightQuery(date=d, from_airport=o, to_airport=t, max_stops=0) for o, t, d in legs]
     return create_query(
         flights=flights,
         trip=trip,
@@ -251,31 +246,6 @@ def fetch_legs(q, how: str = "fast-flights") -> list[Leg]:
 
 def close() -> None:
     _browser.close()
-
-
-def search_one_way(origin: str, dest: str, date: str, passengers: dict,
-                   min_depart_hour: int | None = None, retries: int = 4,
-                   delay: float = 1.0) -> list[Leg]:
-    """편도 직항 목록. 항공편(또는 인원수만큼의 좌석)이 없으면 EmptyResult.
-
-    auto 에서는 fast-flights 로 항공편을 못 받았을 때 browser 로 다시 묻는다.
-    """
-    q = build_query([(origin, dest, date)], passengers, min_depart_hour=min_depart_hour or None)
-    legs, last = [], None
-    for how in _ways():
-        try:
-            legs = _ask(q, retries, delay, how)
-        except Blocked:
-            raise
-        except FetchError as e:
-            last = e
-            continue
-        last = None
-        if legs:
-            return legs
-    if last:
-        raise FetchError(f"{origin}->{dest} {date}: {last}")
-    raise EmptyResult(f"{origin}->{dest} {date}: 항공편 0건")
 
 
 def _ways() -> list[str]:
