@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T19:52+09:00",
+ "updated": "2027-01-02T20:44+09:00",
  "budget": 1000000,
  "passengers": {
   "adults": 2,
@@ -9,6 +9,905 @@
  "partial": true,
  "min_stay_hours": 12.0,
  "deals": [
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "KIX",
+   "city": "오사카",
+   "japan": true,
+   "trip": "2박3일(금~일)",
+   "depart": "2027-02-12",
+   "ret": "2027-02-14",
+   "total": 908100,
+   "url": "https://flight.naver.com/flights/international/ICN:airport-KIX:airport-20270212/KIX:airport-ICN:airport-20270214?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": false,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-02-12",
+    "dep": "18:50",
+    "arr": "20:40",
+    "duration": 110,
+    "airline": "에어서울",
+    "flight_no": "RS379"
+   },
+   "back": {
+    "date": "2027-02-14",
+    "dep": "10:00",
+    "arr": "11:55",
+    "duration": 115,
+    "airline": "에어서울",
+    "flight_no": "RS302"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "HIJ",
+   "city": "히로시마",
+   "japan": true,
+   "trip": "3박4일(금~월)",
+   "depart": "2027-02-19",
+   "ret": "2027-02-22",
+   "total": 925858,
+   "url": "https://flight.naver.com/flights/international/ICN:airport-HIJ:airport-20270219/HIJ:airport-ICN:airport-20270222?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": false,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-02-19",
+    "dep": "07:45",
+    "arr": "09:30",
+    "duration": 105,
+    "airline": "제주항공",
+    "flight_no": "7C1615"
+   },
+   "back": {
+    "date": "2027-02-22",
+    "dep": "16:15",
+    "arr": "18:05",
+    "duration": 110,
+    "airline": "제주항공",
+    "flight_no": "7C1618"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "KIX",
+   "city": "오사카",
+   "japan": true,
+   "trip": "2박3일(토~월)",
+   "depart": "2027-01-30",
+   "ret": "2027-02-01",
+   "total": 932867,
+   "url": "https://flight.naver.com/flights/international/ICN:airport-KIX:airport-20270130/KIX:airport-ICN:airport-20270201?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": false,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-01-30",
+    "dep": "19:10",
+    "arr": "21:00",
+    "duration": 110,
+    "airline": "제주항공",
+    "flight_no": "7C1395"
+   },
+   "back": {
+    "date": "2027-02-01",
+    "dep": "08:50",
+    "arr": "11:00",
+    "duration": 130,
+    "airline": "제주항공",
+    "flight_no": "7C1396"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "KIX",
+   "city": "오사카",
+   "japan": true,
+   "trip": "2박3일(토~월)",
+   "depart": "2027-02-20",
+   "ret": "2027-02-22",
+   "total": 940400,
+   "url": "https://flight.naver.com/flights/international/ICN:airport-KIX:airport-20270220/KIX:airport-ICN:airport-20270222?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": true,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-02-20",
+    "dep": "21:00",
+    "arr": "22:45",
+    "duration": 105,
+    "airline": "대한항공",
+    "flight_no": "KE739"
+   },
+   "back": {
+    "date": "2027-02-22",
+    "dep": "08:50",
+    "arr": "10:55",
+    "duration": 125,
+    "airline": "대한항공",
+    "flight_no": "KE736"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "HIJ",
+   "city": "히로시마",
+   "japan": true,
+   "trip": "2박3일(토~월)",
+   "depart": "2027-02-20",
+   "ret": "2027-02-22",
+   "total": 964704,
+   "url": "https://flight.naver.com/flights/international/ICN:airport-HIJ:airport-20270220/HIJ:airport-ICN:airport-20270222?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": true,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-02-20",
+    "dep": "13:40",
+    "arr": "15:15",
+    "duration": 95,
+    "airline": "제주항공",
+    "flight_no": "7C1617"
+   },
+   "back": {
+    "date": "2027-02-22",
+    "dep": "16:15",
+    "arr": "18:05",
+    "duration": 110,
+    "airline": "제주항공",
+    "flight_no": "7C1618"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "HIJ",
+   "city": "히로시마",
+   "japan": true,
+   "trip": "2박3일(금~일)",
+   "depart": "2027-01-29",
+   "ret": "2027-01-31",
+   "total": 965500,
+   "url": "https://flight.naver.com/flights/international/ICN:airport-HIJ:airport-20270129/HIJ:airport-ICN:airport-20270131?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": false,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-01-29",
+    "dep": "07:45",
+    "arr": "09:30",
+    "duration": 105,
+    "airline": "제주항공",
+    "flight_no": "7C1615"
+   },
+   "back": {
+    "date": "2027-01-31",
+    "dep": "10:30",
+    "arr": "12:20",
+    "duration": 110,
+    "airline": "제주항공",
+    "flight_no": "7C1616"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "KIX",
+   "city": "오사카",
+   "japan": true,
+   "trip": "3박4일(금~월)",
+   "depart": "2027-01-22",
+   "ret": "2027-01-25",
+   "total": 972865,
+   "url": "https://flight.naver.com/flights/international/ICN:airport-KIX:airport-20270122/KIX:airport-ICN:airport-20270125?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": false,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-01-22",
+    "dep": "19:10",
+    "arr": "21:00",
+    "duration": 110,
+    "airline": "제주항공",
+    "flight_no": "7C1395"
+   },
+   "back": {
+    "date": "2027-01-25",
+    "dep": "10:50",
+    "arr": "12:55",
+    "duration": 125,
+    "airline": "제주항공",
+    "flight_no": "7C1392"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "KIX",
+   "city": "오사카",
+   "japan": true,
+   "trip": "2박3일(토~월)",
+   "depart": "2027-01-16",
+   "ret": "2027-01-18",
+   "total": 976100,
+   "url": "https://flight.naver.com/flights/international/ICN:airport-KIX:airport-20270116/KIX:airport-ICN:airport-20270118?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": false,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-01-16",
+    "dep": "20:40",
+    "arr": "22:25",
+    "duration": 105,
+    "airline": "진에어",
+    "flight_no": "LJ383"
+   },
+   "back": {
+    "date": "2027-01-18",
+    "dep": "10:50",
+    "arr": "13:05",
+    "duration": 135,
+    "airline": "진에어",
+    "flight_no": "LJ314"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "KIX",
+   "city": "오사카",
+   "japan": true,
+   "trip": "3박4일(금~월)",
+   "depart": "2027-01-15",
+   "ret": "2027-01-18",
+   "total": 985800,
+   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDEtMTUoAGoFEgNJQ05yBRIDS0lYGhwSCjIwMjctMDEtMTgoAGoFEgNLSVhyBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
+   "new": false,
+   "source": "google",
+   "checked": "2027-01-02T16:14+09:00",
+   "out": {
+    "date": "2027-01-15",
+    "dep": "15:20",
+    "arr": "17:00",
+    "duration": 100,
+    "airline": "에어서울",
+    "flight_no": "RS381"
+   },
+   "back": {
+    "date": "2027-01-18",
+    "dep": "10:00",
+    "arr": "11:55",
+    "duration": 115,
+    "airline": "에어서울",
+    "flight_no": "RS302"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "TAO",
+   "city": "칭다오",
+   "japan": false,
+   "trip": "2박3일(토~월)",
+   "depart": "2027-01-16",
+   "ret": "2027-01-18",
+   "total": 670100,
+   "url": "https://aviaseek.com/en/results?flightSearch=ICN0116TAO0118y210&currency=USD",
+   "new": false,
+   "source": "aviaseek",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-01-16",
+    "dep": "23:20",
+    "arr": "23:50",
+    "duration": 90,
+    "airline": "칭다오항공",
+    "flight_no": "QW902"
+   },
+   "back": {
+    "date": "2027-01-18",
+    "dep": "08:00",
+    "arr": "10:15",
+    "duration": 75,
+    "airline": "칭다오항공",
+    "flight_no": "QW939"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "TAO",
+   "city": "칭다오",
+   "japan": false,
+   "trip": "2박3일(토~월)",
+   "depart": "2027-02-13",
+   "ret": "2027-02-15",
+   "total": 685000,
+   "url": "https://flight.naver.com/flights/international/ICN:airport-TAO:airport-20270213/TAO:airport-ICN:airport-20270215?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": false,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-02-13",
+    "dep": "07:20",
+    "arr": "08:15",
+    "duration": 115,
+    "airline": "진에어",
+    "flight_no": "LJ841"
+   },
+   "back": {
+    "date": "2027-02-15",
+    "dep": "09:20",
+    "arr": "11:50",
+    "duration": 90,
+    "airline": "진에어",
+    "flight_no": "LJ842"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "TAO",
+   "city": "칭다오",
+   "japan": false,
+   "trip": "2박3일(금~일)",
+   "depart": "2027-01-15",
+   "ret": "2027-01-17",
+   "total": 713800,
+   "url": "https://flight.naver.com/flights/international/ICN:airport-TAO:airport-20270115/TAO:airport-ICN:airport-20270117?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": false,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-01-15",
+    "dep": "23:20",
+    "arr": "23:50",
+    "duration": 90,
+    "airline": "칭다오항공",
+    "flight_no": "QW902"
+   },
+   "back": {
+    "date": "2027-01-17",
+    "dep": "08:00",
+    "arr": "10:15",
+    "duration": 75,
+    "airline": "칭다오항공",
+    "flight_no": "QW939"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "TAO",
+   "city": "칭다오",
+   "japan": false,
+   "trip": "3박4일(금~월)",
+   "depart": "2027-01-29",
+   "ret": "2027-02-01",
+   "total": 719000,
+   "url": "https://flight.naver.com/flights/international/ICN:airport-TAO:airport-20270129/TAO:airport-ICN:airport-20270201?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": false,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-01-29",
+    "dep": "07:20",
+    "arr": "08:15",
+    "duration": 115,
+    "airline": "진에어",
+    "flight_no": "LJ841"
+   },
+   "back": {
+    "date": "2027-02-01",
+    "dep": "09:20",
+    "arr": "11:50",
+    "duration": 90,
+    "airline": "진에어",
+    "flight_no": "LJ842"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "TAO",
+   "city": "칭다오",
+   "japan": false,
+   "trip": "2박3일(금~일)",
+   "depart": "2027-02-19",
+   "ret": "2027-02-21",
+   "total": 724200,
+   "url": "https://aviaseek.com/en/results?flightSearch=ICN0219TAO0221y210&currency=USD",
+   "new": false,
+   "source": "aviaseek",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-02-19",
+    "dep": "12:00",
+    "arr": "12:55",
+    "duration": 115,
+    "airline": "중국동방항공",
+    "flight_no": "MU2040"
+   },
+   "back": {
+    "date": "2027-02-21",
+    "dep": "13:15",
+    "arr": "15:50",
+    "duration": 95,
+    "airline": "중국동방항공",
+    "flight_no": "MU559"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "TAO",
+   "city": "칭다오",
+   "japan": false,
+   "trip": "2박3일(금~일)",
+   "depart": "2027-02-26",
+   "ret": "2027-02-28",
+   "total": 730100,
+   "url": "https://flight.naver.com/flights/international/ICN:airport-TAO:airport-20270226/TAO:airport-ICN:airport-20270228?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": false,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-02-26",
+    "dep": "13:15",
+    "arr": "14:00",
+    "duration": 105,
+    "airline": "상하이항공",
+    "flight_no": "FM3080"
+   },
+   "back": {
+    "date": "2027-02-28",
+    "dep": "10:00",
+    "arr": "12:15",
+    "duration": 75,
+    "airline": "상하이항공",
+    "flight_no": "FM3079"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "TAO",
+   "city": "칭다오",
+   "japan": false,
+   "trip": "2박3일(금~일)",
+   "depart": "2027-02-12",
+   "ret": "2027-02-14",
+   "total": 774300,
+   "url": "https://flight.naver.com/flights/international/ICN:airport-TAO:airport-20270212/TAO:airport-ICN:airport-20270214?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": true,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-02-12",
+    "dep": "06:55",
+    "arr": "07:25",
+    "duration": 90,
+    "airline": "산동항공",
+    "flight_no": "SC4624"
+   },
+   "back": {
+    "date": "2027-02-14",
+    "dep": "18:30",
+    "arr": "21:10",
+    "duration": 100,
+    "airline": "산동항공",
+    "flight_no": "SC4619"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "TAO",
+   "city": "칭다오",
+   "japan": false,
+   "trip": "3박4일(금~월)",
+   "depart": "2027-01-22",
+   "ret": "2027-01-25",
+   "total": 780100,
+   "url": "https://flight.naver.com/flights/international/ICN:airport-TAO:airport-20270122/TAO:airport-ICN:airport-20270125?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": false,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-01-22",
+    "dep": "07:20",
+    "arr": "08:15",
+    "duration": 115,
+    "airline": "진에어",
+    "flight_no": "LJ841"
+   },
+   "back": {
+    "date": "2027-01-25",
+    "dep": "09:20",
+    "arr": "11:50",
+    "duration": 90,
+    "airline": "진에어",
+    "flight_no": "LJ842"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "TAO",
+   "city": "칭다오",
+   "japan": false,
+   "trip": "3박4일(금~월)",
+   "depart": "2027-02-05",
+   "ret": "2027-02-08",
+   "total": 781125,
+   "url": "https://flight.naver.com/flights/international/ICN:airport-TAO:airport-20270205/TAO:airport-ICN:airport-20270208?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": true,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-02-05",
+    "dep": "14:00",
+    "arr": "14:40",
+    "duration": 100,
+    "airline": "중국국제항공",
+    "flight_no": "CA8856"
+   },
+   "back": {
+    "date": "2027-02-08",
+    "dep": "12:00",
+    "arr": "14:25",
+    "duration": 85,
+    "airline": "중국국제항공",
+    "flight_no": "CA8891"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "TAO",
+   "city": "칭다오",
+   "japan": false,
+   "trip": "2박3일(금~일)",
+   "depart": "2027-01-22",
+   "ret": "2027-01-24",
+   "total": 783700,
+   "url": "https://flight.naver.com/flights/international/ICN:airport-TAO:airport-20270122/TAO:airport-ICN:airport-20270124?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": false,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-01-22",
+    "dep": "23:20",
+    "arr": "23:50",
+    "duration": 90,
+    "airline": "칭다오항공",
+    "flight_no": "QW902"
+   },
+   "back": {
+    "date": "2027-01-24",
+    "dep": "08:00",
+    "arr": "10:15",
+    "duration": 75,
+    "airline": "칭다오항공",
+    "flight_no": "QW939"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "DLC",
+   "city": "다롄",
+   "japan": false,
+   "trip": "2박3일(토~월)",
+   "depart": "2027-01-30",
+   "ret": "2027-02-01",
+   "total": 793100,
+   "url": "https://flight.naver.com/flights/international/ICN:airport-DLC:airport-20270130/DLC:airport-ICN:airport-20270201?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": true,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-01-30",
+    "dep": "22:55",
+    "arr": "23:25",
+    "duration": 90,
+    "airline": "중국남방항공",
+    "flight_no": "CZ676"
+   },
+   "back": {
+    "date": "2027-02-01",
+    "dep": "19:30",
+    "arr": "21:55",
+    "duration": 85,
+    "airline": "중국남방항공",
+    "flight_no": "CZ675"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "DLC",
+   "city": "다롄",
+   "japan": false,
+   "trip": "2박3일(금~일)",
+   "depart": "2027-02-19",
+   "ret": "2027-02-21",
+   "total": 829700,
+   "url": "https://flight.naver.com/flights/international/ICN:airport-DLC:airport-20270219/DLC:airport-ICN:airport-20270221?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": false,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-02-19",
+    "dep": "22:55",
+    "arr": "23:25",
+    "duration": 90,
+    "airline": "중국남방항공",
+    "flight_no": "CZ676"
+   },
+   "back": {
+    "date": "2027-02-21",
+    "dep": "08:00",
+    "arr": "10:20",
+    "duration": 80,
+    "airline": "중국남방항공",
+    "flight_no": "CZ685"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "DLC",
+   "city": "다롄",
+   "japan": false,
+   "trip": "2박3일(토~월)",
+   "depart": "2027-01-16",
+   "ret": "2027-01-18",
+   "total": 842142,
+   "url": "https://kiwi.com/u/gk763tjszt",
+   "new": false,
+   "source": "kiwi",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-01-16",
+    "dep": "12:50",
+    "arr": "13:15",
+    "duration": 85,
+    "airline": "대한항공",
+    "flight_no": "KE873"
+   },
+   "back": {
+    "date": "2027-01-18",
+    "dep": "11:00",
+    "arr": "13:15",
+    "duration": 75,
+    "airline": "대한항공",
+    "flight_no": "KE872"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "PEK",
+   "city": "베이징",
+   "japan": false,
+   "trip": "2박3일(금~일)",
+   "depart": "2027-01-08",
+   "ret": "2027-01-10",
+   "total": 857696,
+   "url": "https://flight.naver.com/flights/international/ICN:airport-PEK:airport-20270108/PEK:airport-ICN:airport-20270110?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": true,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-01-08",
+    "dep": "10:45",
+    "arr": "12:00",
+    "duration": 135,
+    "airline": "중국국제항공",
+    "flight_no": "CA710"
+   },
+   "back": {
+    "date": "2027-01-10",
+    "dep": "19:00",
+    "arr": "21:55",
+    "duration": 115,
+    "airline": "중국국제항공",
+    "flight_no": "CA709"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "PEK",
+   "city": "베이징",
+   "japan": false,
+   "trip": "3박4일(금~월)",
+   "depart": "2027-01-08",
+   "ret": "2027-01-11",
+   "total": 869600,
+   "url": "https://aviaseek.com/en/results?flightSearch=ICN0108PEK0111y210&currency=USD",
+   "new": true,
+   "source": "aviaseek",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-01-08",
+    "dep": "10:45",
+    "arr": "12:00",
+    "duration": 135,
+    "airline": "중국국제항공",
+    "flight_no": "CA710"
+   },
+   "back": {
+    "date": "2027-01-11",
+    "dep": "19:00",
+    "arr": "21:55",
+    "duration": 115,
+    "airline": "중국국제항공",
+    "flight_no": "CA709"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "PEK",
+   "city": "베이징",
+   "japan": false,
+   "trip": "2박3일(금~일)",
+   "depart": "2027-01-29",
+   "ret": "2027-01-31",
+   "total": 880300,
+   "url": "https://aviaseek.com/en/results?flightSearch=ICN0129PEK0131y210&currency=USD",
+   "new": false,
+   "source": "aviaseek",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-01-29",
+    "dep": "07:55",
+    "arr": "09:25",
+    "duration": 150,
+    "airline": "대한항공",
+    "flight_no": "KE851"
+   },
+   "back": {
+    "date": "2027-01-31",
+    "dep": "18:55",
+    "arr": "21:55",
+    "duration": 120,
+    "airline": "대한항공",
+    "flight_no": "KE852"
+   }
+  },
+  {
+   "origin": "CJJ",
+   "origin_name": "청주",
+   "dest": "PVG",
+   "city": "상하이",
+   "japan": false,
+   "trip": "2박3일(토~월)",
+   "depart": "2027-01-16",
+   "ret": "2027-01-18",
+   "total": 898300,
+   "url": "https://flight.naver.com/flights/international/CJJ:airport-PVG:airport-20270116/PVG:airport-CJJ:airport-20270118?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": true,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-01-16",
+    "dep": "12:10",
+    "arr": "12:55",
+    "duration": 105,
+    "airline": "중국동방항공",
+    "flight_no": "MU5084"
+   },
+   "back": {
+    "date": "2027-01-18",
+    "dep": "07:30",
+    "arr": "10:30",
+    "duration": 120,
+    "airline": "중국동방항공",
+    "flight_no": "MU5083"
+   }
+  },
+  {
+   "origin": "ICN",
+   "origin_name": "인천",
+   "dest": "TAO",
+   "city": "칭다오",
+   "japan": false,
+   "trip": "2박3일(토~월)",
+   "depart": "2027-02-06",
+   "ret": "2027-02-08",
+   "total": 918199,
+   "url": "https://kiwi.com/u/5z793c79uz",
+   "new": false,
+   "source": "kiwi",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-02-06",
+    "dep": "20:20",
+    "arr": "20:55",
+    "duration": 95,
+    "airline": "중국국제항공",
+    "flight_no": "CA8860"
+   },
+   "back": {
+    "date": "2027-02-08",
+    "dep": "08:55",
+    "arr": "11:20",
+    "duration": 85,
+    "airline": "중국국제항공",
+    "flight_no": "CA8887"
+   }
+  },
+  {
+   "origin": "CJJ",
+   "origin_name": "청주",
+   "dest": "PVG",
+   "city": "상하이",
+   "japan": false,
+   "trip": "2박3일(토~월)",
+   "depart": "2027-02-13",
+   "ret": "2027-02-15",
+   "total": 918459,
+   "url": "https://flight.naver.com/flights/international/CJJ:airport-PVG:airport-20270213/PVG:airport-CJJ:airport-20270215?adult=2&fareType=Y&child=1&isDirect=true",
+   "new": true,
+   "source": "naver",
+   "checked": "2027-01-02T20:01+09:00",
+   "out": {
+    "date": "2027-02-13",
+    "dep": "12:00",
+    "arr": "13:15",
+    "duration": 135,
+    "airline": "춘추 항공",
+    "flight_no": "9C7050"
+   },
+   "back": {
+    "date": "2027-02-15",
+    "dep": "10:55",
+    "arr": "14:05",
+    "duration": 130,
+    "airline": "춘추 항공",
+    "flight_no": "9C7049"
+   }
+  },
+  {
+   "origin": "CJJ",
+   "origin_name": "청주",
+   "dest": "PVG",
+   "city": "상하이",
+   "japan": false,
+   "trip": "2박3일(금~일)",
+   "depart": "2027-02-12",
+   "ret": "2027-02-14",
+   "total": 963384,
+   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTIoAGoFEgNDSkpyBRIDUFZHGhwSCjIwMjctMDItMTQoAGoFEgNQVkdyBRIDQ0pKQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
+   "new": false,
+   "source": "google",
+   "checked": "2027-01-02T16:14+09:00",
+   "out": {
+    "date": "2027-02-12",
+    "dep": "14:55",
+    "arr": "16:00",
+    "duration": 125,
+    "airline": "스프링항공",
+    "flight_no": "9C7050"
+   },
+   "back": {
+    "date": "2027-02-14",
+    "dep": "10:55",
+    "arr": "14:05",
+    "duration": 130,
+    "airline": "스프링항공",
+    "flight_no": "9C7049"
+   }
+  },
   {
    "origin": "ICN",
    "origin_name": "인천",
@@ -51,7 +950,7 @@
    "ret": "2027-02-14",
    "total": 910400,
    "url": "https://aviaseek.com/en/results?flightSearch=ICN0212HIJ0214y210&currency=USD",
-   "new": true,
+   "new": false,
    "source": "aviaseek",
    "checked": "2027-01-02T19:23+09:00",
    "out": {
@@ -108,99 +1007,6 @@
    "dest": "KIX",
    "city": "오사카",
    "japan": true,
-   "trip": "2박3일(금~일)",
-   "depart": "2027-02-12",
-   "ret": "2027-02-14",
-   "total": 940800,
-   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTIoAGoFEgNJQ05yBRIDS0lYGhwSCjIwMjctMDItMTQoAGoFEgNLSVhyBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
-   "new": false,
-   "source": "google",
-   "checked": "2027-01-02T20:21+09:00",
-   "out": {
-    "date": "2027-02-12",
-    "dep": "15:20",
-    "arr": "17:00",
-    "duration": 100,
-    "airline": "에어서울",
-    "flight_no": "RS381"
-   },
-   "back": {
-    "date": "2027-02-14",
-    "dep": "10:00",
-    "arr": "11:55",
-    "duration": 115,
-    "airline": "에어서울",
-    "flight_no": "RS302"
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "KIX",
-   "city": "오사카",
-   "japan": true,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-01-30",
-   "ret": "2027-02-01",
-   "total": 973200,
-   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDEtMzAoAGoFEgNJQ05yBRIDS0lYGhwSCjIwMjctMDItMDEoAGoFEgNLSVhyBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
-   "new": false,
-   "source": "google",
-   "checked": "2027-01-02T16:14+09:00",
-   "out": {
-    "date": "2027-01-30",
-    "dep": "19:10",
-    "arr": "21:00",
-    "duration": 110,
-    "airline": "제주항공",
-    "flight_no": "7C1395"
-   },
-   "back": {
-    "date": "2027-02-01",
-    "dep": "09:50",
-    "arr": "11:55",
-    "duration": 125,
-    "airline": "제주항공",
-    "flight_no": "7C1302"
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "KIX",
-   "city": "오사카",
-   "japan": true,
-   "trip": "3박4일(금~월)",
-   "depart": "2027-01-15",
-   "ret": "2027-01-18",
-   "total": 985800,
-   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDEtMTUoAGoFEgNJQ05yBRIDS0lYGhwSCjIwMjctMDEtMTgoAGoFEgNLSVhyBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
-   "new": false,
-   "source": "google",
-   "checked": "2027-01-02T16:14+09:00",
-   "out": {
-    "date": "2027-01-15",
-    "dep": "15:20",
-    "arr": "17:00",
-    "duration": 100,
-    "airline": "에어서울",
-    "flight_no": "RS381"
-   },
-   "back": {
-    "date": "2027-01-18",
-    "dep": "10:00",
-    "arr": "11:55",
-    "duration": 115,
-    "airline": "에어서울",
-    "flight_no": "RS302"
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "KIX",
-   "city": "오사카",
-   "japan": true,
    "trip": "1박2일(토~일)",
    "depart": "2027-02-13",
    "ret": "2027-02-14",
@@ -229,37 +1035,6 @@
   {
    "origin": "ICN",
    "origin_name": "인천",
-   "dest": "KIX",
-   "city": "오사카",
-   "japan": true,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-02-20",
-   "ret": "2027-02-22",
-   "total": 989900,
-   "url": "https://aviaseek.com/en/results?flightSearch=ICN0220KIX0222y210&currency=USD",
-   "new": false,
-   "source": "aviaseek",
-   "checked": "2027-01-02T19:23+09:00",
-   "out": {
-    "date": "2027-02-20",
-    "dep": "15:20",
-    "arr": "17:00",
-    "duration": 100,
-    "airline": "에어서울",
-    "flight_no": "RS381"
-   },
-   "back": {
-    "date": "2027-02-22",
-    "dep": "10:00",
-    "arr": "11:55",
-    "duration": 115,
-    "airline": "에어서울",
-    "flight_no": "RS302"
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
    "dest": "TAO",
    "city": "칭다오",
    "japan": false,
@@ -268,7 +1043,7 @@
    "ret": "2027-02-21",
    "total": 652200,
    "url": "https://flight.naver.com/flights/international/ICN:airport-TAO:airport-20270220/TAO:airport-ICN:airport-20270221?adult=2&fareType=Y&child=1&isDirect=true",
-   "new": true,
+   "new": false,
    "source": "naver",
    "checked": "2027-01-02T19:23+09:00",
    "out": {
@@ -286,37 +1061,6 @@
     "duration": 85,
     "airline": "산동항공",
     "flight_no": "SC4613"
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-02-13",
-   "ret": "2027-02-15",
-   "total": 707700,
-   "url": "https://aviaseek.com/en/results?flightSearch=ICN0213TAO0215y210&currency=USD",
-   "new": false,
-   "source": "aviaseek",
-   "checked": "2027-01-02T19:23+09:00",
-   "out": {
-    "date": "2027-02-13",
-    "dep": "07:20",
-    "arr": "08:15",
-    "duration": 115,
-    "airline": "진에어",
-    "flight_no": "LJ841"
-   },
-   "back": {
-    "date": "2027-02-15",
-    "dep": "09:20",
-    "arr": "11:50",
-    "duration": 90,
-    "airline": "진에어",
-    "flight_no": "LJ842"
    }
   },
   {
@@ -415,37 +1159,6 @@
   {
    "origin": "ICN",
    "origin_name": "인천",
-   "dest": "DLC",
-   "city": "다롄",
-   "japan": false,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-01-16",
-   "ret": "2027-01-18",
-   "total": 788252,
-   "url": "https://kiwi.com/u/3nnwb3mupq",
-   "new": false,
-   "source": "kiwi",
-   "checked": "2027-01-02T19:23+09:00",
-   "out": {
-    "date": "2027-01-16",
-    "dep": "12:50",
-    "arr": "13:15",
-    "duration": 85,
-    "airline": "대한항공",
-    "flight_no": "KE873"
-   },
-   "back": {
-    "date": "2027-01-18",
-    "dep": "11:00",
-    "arr": "13:15",
-    "duration": 75,
-    "airline": "대한항공",
-    "flight_no": "KE872"
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
    "dest": "TAO",
    "city": "칭다오",
    "japan": false,
@@ -454,7 +1167,7 @@
    "ret": "2027-02-07",
    "total": 815500,
    "url": "https://flight.naver.com/flights/international/ICN:airport-TAO:airport-20270205/TAO:airport-ICN:airport-20270207?adult=2&fareType=Y&child=1&isDirect=true",
-   "new": true,
+   "new": false,
    "source": "naver",
    "checked": "2027-01-02T19:23+09:00",
    "out": {
@@ -485,7 +1198,7 @@
    "ret": "2027-02-22",
    "total": 866700,
    "url": "https://flight.naver.com/flights/international/CJJ:airport-TPE:airport-20270220/TPE:airport-CJJ:airport-20270222?adult=2&fareType=Y&child=1&isDirect=true",
-   "new": true,
+   "new": false,
    "source": "naver",
    "checked": "2027-01-02T19:23+09:00",
    "out": {
@@ -516,7 +1229,7 @@
    "ret": "2027-01-24",
    "total": 890800,
    "url": "https://aviaseek.com/en/results?flightSearch=ICN0122PEK0124y210&currency=USD",
-   "new": true,
+   "new": false,
    "source": "aviaseek",
    "checked": "2027-01-02T19:23+09:00",
    "out": {
@@ -570,68 +1283,6 @@
   {
    "origin": "ICN",
    "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
-   "trip": "3박4일(금~월)",
-   "depart": "2027-01-22",
-   "ret": "2027-01-25",
-   "total": 917989,
-   "url": "https://kiwi.com/u/rhu6pyp43p",
-   "new": false,
-   "source": "kiwi",
-   "checked": "2027-01-02T19:23+09:00",
-   "out": {
-    "date": "2027-01-22",
-    "dep": "08:55",
-    "arr": "09:45",
-    "duration": 110,
-    "airline": "대한항공",
-    "flight_no": "KE841"
-   },
-   "back": {
-    "date": "2027-01-25",
-    "dep": "10:55",
-    "arr": "13:25",
-    "duration": 90,
-    "airline": "대한항공",
-    "flight_no": "KE842"
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-02-06",
-   "ret": "2027-02-08",
-   "total": 918199,
-   "url": "https://kiwi.com/u/63xpb8nwfv",
-   "new": false,
-   "source": "kiwi",
-   "checked": "2027-01-02T19:23+09:00",
-   "out": {
-    "date": "2027-02-06",
-    "dep": "20:20",
-    "arr": "20:55",
-    "duration": 95,
-    "airline": "중국국제항공",
-    "flight_no": "CA8860"
-   },
-   "back": {
-    "date": "2027-02-08",
-    "dep": "08:55",
-    "arr": "11:20",
-    "duration": 85,
-    "airline": "중국국제항공",
-    "flight_no": "CA8887"
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
    "dest": "TPE",
    "city": "타이베이",
    "japan": false,
@@ -666,68 +1317,6 @@
    "dest": "PVG",
    "city": "상하이",
    "japan": false,
-   "trip": "2박3일(금~일)",
-   "depart": "2027-02-12",
-   "ret": "2027-02-14",
-   "total": 963384,
-   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTIoAGoFEgNDSkpyBRIDUFZHGhwSCjIwMjctMDItMTQoAGoFEgNQVkdyBRIDQ0pKQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
-   "new": false,
-   "source": "google",
-   "checked": "2027-01-02T20:21+09:00",
-   "out": {
-    "date": "2027-02-12",
-    "dep": "14:55",
-    "arr": "16:00",
-    "duration": 125,
-    "airline": "스프링항공",
-    "flight_no": "9C7050"
-   },
-   "back": {
-    "date": "2027-02-14",
-    "dep": "10:55",
-    "arr": "14:05",
-    "duration": 130,
-    "airline": "스프링항공",
-    "flight_no": "9C7049"
-   }
-  },
-  {
-   "origin": "CJJ",
-   "origin_name": "청주",
-   "dest": "PVG",
-   "city": "상하이",
-   "japan": false,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-02-13",
-   "ret": "2027-02-15",
-   "total": 963384,
-   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTMoAGoFEgNDSkpyBRIDUFZHGhwSCjIwMjctMDItMTUoAGoFEgNQVkdyBRIDQ0pKQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
-   "new": false,
-   "source": "google",
-   "checked": "2027-01-02T20:21+09:00",
-   "out": {
-    "date": "2027-02-13",
-    "dep": "12:00",
-    "arr": "13:15",
-    "duration": 135,
-    "airline": "스프링항공",
-    "flight_no": "9C7050"
-   },
-   "back": {
-    "date": "2027-02-15",
-    "dep": "10:55",
-    "arr": "14:05",
-    "duration": 130,
-    "airline": "스프링항공",
-    "flight_no": "9C7049"
-   }
-  },
-  {
-   "origin": "CJJ",
-   "origin_name": "청주",
-   "dest": "PVG",
-   "city": "상하이",
-   "japan": false,
    "trip": "1박2일(토~일)",
    "depart": "2027-02-13",
    "ret": "2027-02-14",
@@ -751,37 +1340,6 @@
     "duration": 130,
     "airline": "스프링항공",
     "flight_no": "9C7049"
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "HIJ",
-   "city": "히로시마",
-   "japan": true,
-   "trip": "3박4일(금~월)",
-   "depart": "2027-02-19",
-   "ret": "2027-02-22",
-   "total": 927200,
-   "url": "https://aviaseek.com/en/results?flightSearch=ICN0219HIJ0222y210&currency=USD",
-   "new": false,
-   "source": "aviaseek",
-   "checked": "2027-01-02T18:30+09:00",
-   "out": {
-    "date": "2027-02-19",
-    "dep": "07:45",
-    "arr": "09:30",
-    "duration": 105,
-    "airline": "제주항공",
-    "flight_no": "7C1615"
-   },
-   "back": {
-    "date": "2027-02-22",
-    "dep": "16:15",
-    "arr": "18:05",
-    "duration": 110,
-    "airline": "제주항공",
-    "flight_no": "7C1618"
    }
   },
   {
@@ -1066,37 +1624,6 @@
   {
    "origin": "ICN",
    "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
-   "trip": "3박4일(금~월)",
-   "depart": "2027-02-05",
-   "ret": "2027-02-08",
-   "total": 914922,
-   "url": "https://kiwi.com/u/qjj2gh6put",
-   "new": false,
-   "source": "kiwi",
-   "checked": "2027-01-02T18:30+09:00",
-   "out": {
-    "date": "2027-02-05",
-    "dep": "14:00",
-    "arr": "14:40",
-    "duration": 100,
-    "airline": "중국국제항공",
-    "flight_no": "CA8856"
-   },
-   "back": {
-    "date": "2027-02-08",
-    "dep": "08:55",
-    "arr": "11:20",
-    "duration": 85,
-    "airline": "중국국제항공",
-    "flight_no": "CA8887"
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
    "dest": "HIJ",
    "city": "히로시마",
    "japan": true,
@@ -1190,39 +1717,6 @@
     "duration": 90,
     "airline": "진에어",
     "flight_no": "LJ842",
-    "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "DLC",
-   "city": "다롄",
-   "japan": false,
-   "trip": "2박3일(금~일)",
-   "depart": "2027-02-19",
-   "ret": "2027-02-21",
-   "total": 830900,
-   "url": "https://aviaseek.com/en/results?flightSearch=ICN0219DLC0221y210&currency=USD",
-   "new": false,
-   "source": "aviaseek",
-   "checked": "2027-01-02T15:39+09:00",
-   "out": {
-    "date": "2027-02-19",
-    "dep": "22:55",
-    "arr": "23:25",
-    "duration": 90,
-    "airline": "중국남방항공",
-    "flight_no": "CZ676",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-02-21",
-    "dep": "08:00",
-    "arr": "10:20",
-    "duration": 80,
-    "airline": "중국남방항공",
-    "flight_no": "CZ685",
     "price": 0
    }
   },
@@ -1595,39 +2089,6 @@
    "dest": "TAO",
    "city": "칭다오",
    "japan": false,
-   "trip": "2박3일(금~일)",
-   "depart": "2027-01-15",
-   "ret": "2027-01-17",
-   "total": 808800,
-   "url": "https://aviaseek.com/en/results?flightSearch=ICN0115TAO0117y210&currency=USD",
-   "new": false,
-   "source": "aviaseek",
-   "checked": "2027-01-02T08:45+09:00",
-   "out": {
-    "date": "2027-01-15",
-    "dep": "07:20",
-    "arr": "08:15",
-    "duration": 115,
-    "airline": "진에어",
-    "flight_no": "LJ841",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-01-17",
-    "dep": "09:20",
-    "arr": "11:50",
-    "duration": 90,
-    "airline": "진에어",
-    "flight_no": "LJ842",
-    "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
    "trip": "1박2일(토~일)",
    "depart": "2027-02-27",
    "ret": "2027-02-28",
@@ -1922,39 +2383,6 @@
   {
    "origin": "ICN",
    "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
-   "trip": "3박4일(금~월)",
-   "depart": "2027-01-29",
-   "ret": "2027-02-01",
-   "total": 737800,
-   "url": "https://aviaseek.com/en/results?flightSearch=ICN0129TAO0201y210&currency=USD",
-   "new": false,
-   "source": "aviaseek",
-   "checked": "2027-01-01T17:27+09:00",
-   "out": {
-    "date": "2027-01-29",
-    "dep": "07:20",
-    "arr": "08:15",
-    "duration": 115,
-    "airline": "진에어",
-    "flight_no": "LJ841",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-02-01",
-    "dep": "09:20",
-    "arr": "11:50",
-    "duration": 90,
-    "airline": "진에어",
-    "flight_no": "LJ842",
-    "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
    "dest": "DLC",
    "city": "다롄",
    "japan": false,
@@ -1982,39 +2410,6 @@
     "duration": 75,
     "airline": "대한항공",
     "flight_no": "KE872",
-    "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
-   "trip": "2박3일(금~일)",
-   "depart": "2027-02-26",
-   "ret": "2027-02-28",
-   "total": 809600,
-   "url": "https://aviaseek.com/en/results?flightSearch=ICN0226TAO0228y210&currency=USD",
-   "new": false,
-   "source": "aviaseek",
-   "checked": "2027-01-01T17:27+09:00",
-   "out": {
-    "date": "2027-02-26",
-    "dep": "07:20",
-    "arr": "08:15",
-    "duration": 115,
-    "airline": "진에어",
-    "flight_no": "LJ841",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-02-28",
-    "dep": "09:20",
-    "arr": "11:50",
-    "duration": 90,
-    "airline": "진에어",
-    "flight_no": "LJ842",
     "price": 0
    }
   },
@@ -2114,39 +2509,6 @@
     "duration": 75,
     "airline": "대한항공",
     "flight_no": "KE872",
-    "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
-   "trip": "2박3일(금~일)",
-   "depart": "2027-01-22",
-   "ret": "2027-01-24",
-   "total": 809400,
-   "url": "https://aviaseek.com/en/results?flightSearch=ICN0122TAO0124y210&currency=USD",
-   "new": false,
-   "source": "aviaseek",
-   "checked": "2027-01-01T09:44+09:00",
-   "out": {
-    "date": "2027-01-22",
-    "dep": "11:15",
-    "arr": "11:55",
-    "duration": 100,
-    "airline": "칭다오항공",
-    "flight_no": "QW940",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-01-24",
-    "dep": "08:00",
-    "arr": "10:15",
-    "duration": 75,
-    "airline": "칭다오항공",
-    "flight_no": "QW939",
     "price": 0
    }
   },
@@ -2351,72 +2713,6 @@
   {
    "origin": "ICN",
    "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-01-16",
-   "ret": "2027-01-18",
-   "total": 679500,
-   "url": "https://aviaseek.com/en/results?flightSearch=ICN0116TAO0118y210&currency=USD",
-   "new": false,
-   "source": "aviaseek",
-   "checked": "2027-01-01T03:50+09:00",
-   "out": {
-    "date": "2027-01-16",
-    "dep": "23:20",
-    "arr": "23:50",
-    "duration": 90,
-    "airline": "칭다오항공",
-    "flight_no": "QW902",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-01-18",
-    "dep": "08:00",
-    "arr": "10:15",
-    "duration": 75,
-    "airline": "칭다오항공",
-    "flight_no": "QW939",
-    "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
-   "trip": "2박3일(금~일)",
-   "depart": "2027-02-19",
-   "ret": "2027-02-21",
-   "total": 735900,
-   "url": "https://aviaseek.com/en/results?flightSearch=ICN0219TAO0221y210&currency=USD",
-   "new": false,
-   "source": "aviaseek",
-   "checked": "2027-01-01T03:50+09:00",
-   "out": {
-    "date": "2027-02-19",
-    "dep": "08:30",
-    "arr": "09:20",
-    "duration": 110,
-    "airline": "중국동방항공",
-    "flight_no": "MU2044",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-02-21",
-    "dep": "18:10",
-    "arr": "20:40",
-    "duration": 90,
-    "airline": "중국동방항공",
-    "flight_no": "MU2043",
-    "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
    "dest": "DLC",
    "city": "다롄",
    "japan": false,
@@ -2483,39 +2779,6 @@
   {
    "origin": "ICN",
    "origin_name": "인천",
-   "dest": "HIJ",
-   "city": "히로시마",
-   "japan": true,
-   "trip": "3박4일(금~월)",
-   "depart": "2027-01-29",
-   "ret": "2027-02-01",
-   "total": 915000,
-   "url": "https://aviaseek.com/en/results?flightSearch=ICN0129HIJ0201y210&currency=USD",
-   "new": false,
-   "source": "aviaseek",
-   "checked": "2026-12-31T20:05+09:00",
-   "out": {
-    "date": "2027-01-29",
-    "dep": "07:45",
-    "arr": "09:30",
-    "duration": 105,
-    "airline": "제주항공",
-    "flight_no": "7C1615",
-    "price": 0
-   },
-   "back": {
-    "date": "2027-02-01",
-    "dep": "10:30",
-    "arr": "12:20",
-    "duration": 110,
-    "airline": "제주항공",
-    "flight_no": "7C1616",
-    "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
    "dest": "DLC",
    "city": "다롄",
    "japan": false,
@@ -2544,130 +2807,6 @@
     "airline": "중국남방항공",
     "flight_no": "CZ675",
     "price": 0
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
-   "trip": "2박3일(금~일)",
-   "depart": "2027-02-12",
-   "ret": "2027-02-14",
-   "total": 800900,
-   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTIoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDItMTQoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
-   "new": false,
-   "source": "google",
-   "checked": "2027-01-02T20:16+09:00",
-   "out": {
-    "date": "2027-02-12",
-    "dep": "06:55",
-    "arr": "07:25",
-    "duration": 90,
-    "airline": "산둥항공",
-    "flight_no": "SC4624"
-   },
-   "back": {
-    "date": "2027-02-14",
-    "dep": "18:30",
-    "arr": "21:10",
-    "duration": 100,
-    "airline": "산둥항공",
-    "flight_no": "SC4619"
-   }
-  },
-  {
-   "origin": "CJJ",
-   "origin_name": "청주",
-   "dest": "PVG",
-   "city": "상하이",
-   "japan": false,
-   "trip": "3박4일(금~월)",
-   "depart": "2027-02-12",
-   "ret": "2027-02-15",
-   "total": 963384,
-   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTIoAGoFEgNDSkpyBRIDUFZHGhwSCjIwMjctMDItMTUoAGoFEgNQVkdyBRIDQ0pKQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
-   "new": false,
-   "source": "google",
-   "checked": "2027-01-02T20:21+09:00",
-   "out": {
-    "date": "2027-02-12",
-    "dep": "14:55",
-    "arr": "16:00",
-    "duration": 125,
-    "airline": "스프링항공",
-    "flight_no": "9C7050"
-   },
-   "back": {
-    "date": "2027-02-15",
-    "dep": "10:55",
-    "arr": "14:05",
-    "duration": 130,
-    "airline": "스프링항공",
-    "flight_no": "9C7049"
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
-   "trip": "3박4일(금~월)",
-   "depart": "2027-02-26",
-   "ret": "2027-03-01",
-   "total": 743900,
-   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMjYoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDMtMDEoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
-   "new": false,
-   "source": "google",
-   "checked": "2027-01-02T20:21+09:00",
-   "out": {
-    "date": "2027-02-26",
-    "dep": "13:15",
-    "arr": "14:00",
-    "duration": 105,
-    "airline": "동방항공",
-    "flight_no": "MU2034"
-   },
-   "back": {
-    "date": "2027-03-01",
-    "dep": "08:25",
-    "arr": "11:00",
-    "duration": 95,
-    "airline": "동방항공",
-    "flight_no": "MU2039"
-   }
-  },
-  {
-   "origin": "ICN",
-   "origin_name": "인천",
-   "dest": "TAO",
-   "city": "칭다오",
-   "japan": false,
-   "trip": "2박3일(토~월)",
-   "depart": "2027-02-27",
-   "ret": "2027-03-01",
-   "total": 771400,
-   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMjcoAGoFEgNJQ05yBRIDVEFPGhwSCjIwMjctMDMtMDEoAGoFEgNUQU9yBRIDSUNOQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
-   "new": false,
-   "source": "google",
-   "checked": "2027-01-02T20:21+09:00",
-   "out": {
-    "date": "2027-02-27",
-    "dep": "13:15",
-    "arr": "14:00",
-    "duration": 105,
-    "airline": "동방항공",
-    "flight_no": "MU2034"
-   },
-   "back": {
-    "date": "2027-03-01",
-    "dep": "08:25",
-    "arr": "11:00",
-    "duration": 95,
-    "airline": "동방항공",
-    "flight_no": "MU2039"
    }
   }
  ]
