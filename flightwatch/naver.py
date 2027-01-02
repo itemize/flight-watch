@@ -31,6 +31,7 @@ KST = timezone(timedelta(hours=9))
 LIMIT = 50     # 검색 한 번에 받을 조합 수 (baenggipyo 0.9.0 의 상한)
 TIMEOUT = 150  # 조회 한 번의 시간 상한 (초)
 CONFIRM = 2    # 조합마다 광고 가격을 상세 조회로 확인할 횟수
+RETRY_WAIT = 5  # 실패한 조회를 다시 묻기 전에 쉬는 시간 (초)
 
 
 class NaverError(Exception):
@@ -130,8 +131,10 @@ def settle(found: list[Found], choose, detail=offers, tries: int = CONFIRM) -> l
 
 
 def check(keys: list[str], jobs: dict, pax: dict, deadline: float, choose, ask=search, detail=offers,
-          max_fail: int = 3, failed: list | None = None, report=None) -> tuple[dict, str]:
+          max_fail: int = 3, failed: list | None = None, report=None, wait: float = RETRY_WAIT) -> tuple[dict, str]:
     """{키: [RoundTrip]} 와 마지막 오류. 연달아 max_fail 번 실패하면 그만둔다.
+
+    네이버가 가끔 500 오류를 내고 바로 다시 물으면 답하므로, 실패한 조회는 wait 초 뒤에 한 번 더 묻는다.
 
     choose((출발, 도착, 일정), 조합 목록) 은 조건에 맞는 최저가 조합(없으면 None)을 돌려준다. 광고 가격을 확인할 때 쓴다.
     failed 를 주면 조회에 실패한 키를 담는다 (부르는 쪽이 물어본 것으로 적어 뒤로 보낸다).
@@ -143,7 +146,12 @@ def check(keys: list[str], jobs: dict, pax: dict, deadline: float, choose, ask=s
         o, d, t = jobs[k]
         t0 = time.time()
         try:
-            found = parse(ask(o, d, t.depart.isoformat(), t.ret.isoformat(), pax), o, d)
+            try:
+                data = ask(o, d, t.depart.isoformat(), t.ret.isoformat(), pax)
+            except NaverError:
+                time.sleep(wait)
+                data = ask(o, d, t.depart.isoformat(), t.ret.isoformat(), pax)
+            found = parse(data, o, d)
             results[k] = settle(found, lambda options: choose(jobs[k], options), detail)
             streak = 0
             if report:

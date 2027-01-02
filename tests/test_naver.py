@@ -78,10 +78,24 @@ def test_check_stops_after_repeated_failures():
     def ask(*a):
         calls.append(a)
         raise naver.NaverError("응답 없음")
-    results, error = naver.check(list(jobs), jobs, PAX, 1e12, choose, ask=ask, failed=failed)
-    assert (results, error, len(calls)) == ({}, "응답 없음", 3)
+    results, error = naver.check(list(jobs), jobs, PAX, 1e12, choose, ask=ask, failed=failed, wait=0)
+    assert (results, error, len(calls)) == ({}, "응답 없음", 6)  # 조합마다 한 번씩 다시 물음
     assert failed == ["ICN-KIX-0", "ICN-KIX-1", "ICN-KIX-2"]
 
 
 def test_check_respects_deadline():
     assert naver.check(list(JOBS), JOBS, PAX, 0, choose, ask=lambda *a: 1 / 0) == ({}, "")
+
+
+def test_failed_search_is_asked_once_more():
+    """네이버가 가끔 내는 오류는 다시 물으면 답한다."""
+    calls, failed = [], []
+
+    def ask(*a):
+        calls.append(a)
+        if len(calls) == 1:
+            raise naver.NaverError("500")
+        return answer(item(900_000))
+    results, error = naver.check(list(JOBS), JOBS, PAX, 1e12, choose, ask=ask, failed=failed, wait=0)
+    assert (len(calls), error, failed) == (2, "", [])
+    assert [r.total for r in results["ICN-KIX-2027-02-19-2027-02-21"]] == [900_000]
