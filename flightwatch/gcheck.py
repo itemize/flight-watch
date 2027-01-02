@@ -29,7 +29,7 @@ from .naver import RoundTrip
 ROOT = Path(__file__).resolve().parent.parent
 KST = timezone(timedelta(hours=9))
 PROBE = 3  # 연달아 이만큼 실패하면 막힌 것으로 보고 그만둠
-KEEP = 5   # 조합마다 남겨 둘 왕복 조합 수 (싼 순)
+KEEP = 3   # 조합마다 남겨 둘 왕복 조합 수 (싼 순)
 
 
 def try_google(jobs, pax, delay, deadline, limit: int = 20, cap: int | None = None, max_dur: int | None = None) -> tuple[dict, str]:
