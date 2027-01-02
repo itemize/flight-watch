@@ -890,7 +890,7 @@
    "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTIoAGoFEgNDSkpyBRIDUFZHGhwSCjIwMjctMDItMTQoAGoFEgNQVkdyBRIDQ0pKQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
    "new": false,
    "source": "google",
-   "checked": "2027-01-02T16:14+09:00",
+   "checked": "2027-01-02T21:17+09:00",
    "out": {
     "date": "2027-02-12",
     "dep": "14:55",
@@ -2807,6 +2807,192 @@
     "airline": "중국남방항공",
     "flight_no": "CZ675",
     "price": 0
+   }
+  },
+  {
+   "origin": "CJJ",
+   "origin_name": "청주",
+   "dest": "PVG",
+   "city": "상하이",
+   "japan": false,
+   "trip": "3박4일(토~화)",
+   "depart": "2027-01-09",
+   "ret": "2027-01-12",
+   "total": 963054,
+   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDEtMDkoAGoFEgNDSkpyBRIDUFZHGhwSCjIwMjctMDEtMTIoAGoFEgNQVkdyBRIDQ0pKQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
+   "new": false,
+   "source": "google",
+   "checked": "2027-01-02T21:17+09:00",
+   "out": {
+    "date": "2027-01-09",
+    "dep": "12:00",
+    "arr": "13:15",
+    "duration": 135,
+    "airline": "스프링항공",
+    "flight_no": "9C7050"
+   },
+   "back": {
+    "date": "2027-01-12",
+    "dep": "08:25",
+    "arr": "11:35",
+    "duration": 130,
+    "airline": "스프링항공",
+    "flight_no": "9C7049"
+   }
+  },
+  {
+   "origin": "CJJ",
+   "origin_name": "청주",
+   "dest": "PVG",
+   "city": "상하이",
+   "japan": false,
+   "trip": "3박4일(토~화)",
+   "depart": "2027-01-16",
+   "ret": "2027-01-19",
+   "total": 956391,
+   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDEtMTYoAGoFEgNDSkpyBRIDUFZHGhwSCjIwMjctMDEtMTkoAGoFEgNQVkdyBRIDQ0pKQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
+   "new": false,
+   "source": "google",
+   "checked": "2027-01-02T21:17+09:00",
+   "out": {
+    "date": "2027-01-16",
+    "dep": "12:00",
+    "arr": "13:15",
+    "duration": 135,
+    "airline": "스프링항공",
+    "flight_no": "9C7050"
+   },
+   "back": {
+    "date": "2027-01-19",
+    "dep": "08:25",
+    "arr": "11:35",
+    "duration": 130,
+    "airline": "스프링항공",
+    "flight_no": "9C7049"
+   }
+  },
+  {
+   "origin": "CJJ",
+   "origin_name": "청주",
+   "dest": "PVG",
+   "city": "상하이",
+   "japan": false,
+   "trip": "3박4일(토~화)",
+   "depart": "2027-01-30",
+   "ret": "2027-02-02",
+   "total": 902061,
+   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDEtMzAoAGoFEgNDSkpyBRIDUFZHGhwSCjIwMjctMDItMDIoAGoFEgNQVkdyBRIDQ0pKQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
+   "new": false,
+   "source": "google",
+   "checked": "2027-01-02T21:17+09:00",
+   "out": {
+    "date": "2027-01-30",
+    "dep": "12:00",
+    "arr": "13:15",
+    "duration": 135,
+    "airline": "스프링항공",
+    "flight_no": "9C7050"
+   },
+   "back": {
+    "date": "2027-02-02",
+    "dep": "08:25",
+    "arr": "11:35",
+    "duration": 130,
+    "airline": "스프링항공",
+    "flight_no": "9C7049"
+   }
+  },
+  {
+   "origin": "CJJ",
+   "origin_name": "청주",
+   "dest": "PVG",
+   "city": "상하이",
+   "japan": false,
+   "trip": "3박4일(목~일)",
+   "depart": "2027-02-11",
+   "ret": "2027-02-14",
+   "total": 783384,
+   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTEoAGoFEgNDSkpyBRIDUFZHGhwSCjIwMjctMDItMTQoAGoFEgNQVkdyBRIDQ0pKQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
+   "new": false,
+   "source": "google",
+   "checked": "2027-01-02T21:17+09:00",
+   "out": {
+    "date": "2027-02-11",
+    "dep": "12:00",
+    "arr": "13:15",
+    "duration": 135,
+    "airline": "스프링항공",
+    "flight_no": "9C7050"
+   },
+   "back": {
+    "date": "2027-02-14",
+    "dep": "10:55",
+    "arr": "14:05",
+    "duration": 130,
+    "airline": "스프링항공",
+    "flight_no": "9C7049"
+   }
+  },
+  {
+   "origin": "CJJ",
+   "origin_name": "청주",
+   "dest": "PVG",
+   "city": "상하이",
+   "japan": false,
+   "trip": "3박4일(토~화)",
+   "depart": "2027-02-13",
+   "ret": "2027-02-16",
+   "total": 963384,
+   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTMoAGoFEgNDSkpyBRIDUFZHGhwSCjIwMjctMDItMTYoAGoFEgNQVkdyBRIDQ0pKQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
+   "new": false,
+   "source": "google",
+   "checked": "2027-01-02T21:17+09:00",
+   "out": {
+    "date": "2027-02-13",
+    "dep": "12:00",
+    "arr": "13:15",
+    "duration": 135,
+    "airline": "스프링항공",
+    "flight_no": "9C7050"
+   },
+   "back": {
+    "date": "2027-02-16",
+    "dep": "08:25",
+    "arr": "11:35",
+    "duration": 130,
+    "airline": "스프링항공",
+    "flight_no": "9C7049"
+   }
+  },
+  {
+   "origin": "CJJ",
+   "origin_name": "청주",
+   "dest": "PVG",
+   "city": "상하이",
+   "japan": false,
+   "trip": "3박4일(금~월)",
+   "depart": "2027-02-12",
+   "ret": "2027-02-15",
+   "total": 963384,
+   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMTIoAGoFEgNDSkpyBRIDUFZHGhwSCjIwMjctMDItMTUoAGoFEgNQVkdyBRIDQ0pKQgMBAQJIAZgBAQ==&hl=ko&curr=KRW",
+   "new": false,
+   "source": "google",
+   "checked": "2027-01-02T21:17+09:00",
+   "out": {
+    "date": "2027-02-12",
+    "dep": "14:55",
+    "arr": "16:00",
+    "duration": 125,
+    "airline": "스프링항공",
+    "flight_no": "9C7050"
+   },
+   "back": {
+    "date": "2027-02-15",
+    "dep": "10:55",
+    "arr": "14:05",
+    "duration": 130,
+    "airline": "스프링항공",
+    "flight_no": "9C7049"
    }
   }
  ]
