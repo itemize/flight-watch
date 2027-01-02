@@ -105,6 +105,8 @@ main { display: flex; flex-direction: column; gap: 10px; padding: 0 16px; }
 .slim .l { padding: 11px 8px 11px 16px; }
 .slim .name { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 18px; line-height: 24px; font-weight: 700; }
 .old { opacity: .5; }
+.age { font-weight: 700; color: var(--blue); }
+.age.late { color: var(--on-jp); }
 .slim .t { margin-top: 3px; font-size: 13px; line-height: 19px; color: var(--soft); }
 .slim .r { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; padding: 8px 14px 8px 0; border-left: 2px dashed var(--dash); font-size: 13px; line-height: 18px; color: var(--soft); text-align: right; }
 .slim .r em { font-style: normal; font-weight: 700; color: var(--blue); }
@@ -231,7 +233,8 @@ const time = l => `${l.dep}~${l.arr < l.dep ? "다음날 " : ""}${l.arr}`;
 const STALE_HOURS = 48; // 확인한 지 이보다 오래된 가격은 흐리게
 const age = d => d.checked ? (Date.now() - new Date(d.checked)) / 36e5 : Infinity; // 가격을 확인한 지 몇 시간
 const stale = d => age(d) > STALE_HOURS;
-const ageLabel = d => { const h = age(d); return h === Infinity ? "확인 시각 모름" : h < 1 ? "방금 확인" : h < 48 ? `${Math.floor(h)}시간 전 확인` : `${Math.floor(h / 24)}일 전 확인`; };
+const ageText = d => { const h = age(d); return h === Infinity ? "확인 시각 모름" : h < 1 ? "방금 확인" : h < 48 ? `${Math.floor(h)}시간 전 확인` : `${Math.floor(h / 24)}일 전 확인`; };
+const ageLabel = d => `<span class="age${stale(d) ? " late" : ""}">${ageText(d)}</span>`; // 확인 시각은 색으로 구분 (오래됐으면 붉게)
 const cheapest = ds => ds.reduce((a, b) => (b.total < a.total ? b : a));
 const low = ds => cheapest(ds.some(d => !stale(d)) ? ds.filter(d => !stale(d)) : ds); // 최근 확인한 가격이 있으면 그중 최저가
 const $ = id => document.getElementById(id);

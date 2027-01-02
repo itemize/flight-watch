@@ -7,6 +7,7 @@ Google 은 GitHub Actions 같은 서버에서 온 조회를 거절해서, 구글
   python -m flightwatch.gcheck              # 확인 + 저장소에 올리기 (git pull → 확인 → commit → push)
   python -m flightwatch.gcheck --no-push    # 확인만 하고 파일만 고침
   python -m flightwatch.gcheck --limit 5 --no-push
+  python -m flightwatch.gcheck --method fast-flights --limit 200 --minutes 40   # Chrome 없이 전체 후보를 한 번에
 
 - 무엇을 확인할지: Actions 검색이 Kiwi.com 으로 추린 후보(state/candidates.json) 중 확인한 지 오래된 것부터
 - 기록: state/google.json (언제 물어봤는지), state/google_deals.json (받은 왕복 조합). 이 두 파일은 PC 만 고친다
@@ -97,6 +98,8 @@ def main() -> int:
     ap.add_argument("--config", default=str(ROOT / "config.yaml"))
     ap.add_argument("--state-dir", default=str(ROOT / "state"))
     ap.add_argument("--limit", type=int, help="확인할 왕복 건수 (기본: config 의 google.max_per_run)")
+    ap.add_argument("--method", choices=google.METHODS, help="구글을 읽는 방법 (기본: config 의 google.method)")
+    ap.add_argument("--minutes", type=float, help="최대 시간(분) (기본: config 의 google.time_budget_min)")
     ap.add_argument("--no-push", action="store_true", help="저장소에 올리지 않음 (git 을 건드리지 않음)")
     args = ap.parse_args()
     push = not args.no_push
@@ -105,7 +108,7 @@ def main() -> int:
 
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
     gc = cfg.get("google") or {}
-    google.configure(gc.get("method", "auto"))
+    google.configure(args.method or gc.get("method", "auto"))
     now = datetime.now(KST)
     end = cfg["end_date"] if isinstance(cfg["end_date"], date) else date.fromisoformat(str(cfg["end_date"]))
     budget, pax = int(cfg["budget_krw"]), cfg["passengers"]
@@ -122,7 +125,7 @@ def main() -> int:
     keys = aviaseek.pick(prices, asked, args.limit or int(gc.get("max_per_run", 30)))
     t0 = time.time()
     results, error = try_google([jobs[k] for k in keys], pax, float(cfg.get("request_delay_sec", 1.0)),
-                                t0 + float(gc.get("time_budget_min", 12)) * 60, limit=len(keys),
+                                t0 + float(args.minutes or gc.get("time_budget_min", 12)) * 60, limit=len(keys),
                                 cap=budget, max_dur=int(cfg["max_duration_minutes"]))
     stamp = now.isoformat(timespec="minutes")
     for (o, d, t), options in results.items():
