@@ -92,8 +92,8 @@ def to_round_trip(it: dict) -> RoundTrip | None:
         return None
 
 
-def sweep(routes, trips, pax, cap, group=5, workers=2, tries=6, wait=1.0, deadline=None, ask=query) -> Sweep:
-    """모든 노선×일정에서 cap 이하인 왕복 직항 최저가를 모은다."""
+def sweep(routes, trips, pax, cap, group=5, workers=2, tries=6, wait=1.0, deadline=None, ask=query, report=None) -> Sweep:
+    """모든 노선×일정에서 cap 이하인 왕복 직항 최저가를 모은다. report(글) 를 주면 10% 마다 진행 상황을 알린다."""
     out = Sweep()
     dests_of = defaultdict(list)
     for o, d in routes:
@@ -130,8 +130,12 @@ def sweep(routes, trips, pax, cap, group=5, workers=2, tries=6, wait=1.0, deadli
     jobs = [(o, ds[i:i + group], t) for t in trips
             for o, ds in dests_of.items() for i in range(0, len(ds), group)]
     random.shuffle(jobs)  # 시간이 모자라 못 본 묶음이 늘 같은 날짜로 몰리지 않게
+    t0, step = time.time(), max(1, len(jobs) // 10)
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        for (o, _, t), its in zip(jobs, pool.map(lambda j: run(*j), jobs)):
+        for n, ((o, _, t), its) in enumerate(zip(jobs, pool.map(lambda j: run(*j), jobs)), 1):
+            if report and (n % step == 0 or n == len(jobs)):
+                report(f"Kiwi.com 훑기 {n}/{len(jobs)}묶음 ({100 * n // len(jobs)}%) | 실패 {out.failed}개 | "
+                       f"후보 {len(out.prices)}개 | {time.time() - t0:.0f}초")
             for it in its:
                 dest = it["outbound"]["segments"][-1]["to"]
                 if it["inbound"]["segments"][0]["from"] != dest or it["inbound"]["segments"][-1]["to"] != o:

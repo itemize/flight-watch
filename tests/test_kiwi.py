@@ -69,3 +69,9 @@ def test_running_out_of_time_is_not_counted_as_failure():
     assert "시간이 모자라" in health.problem(ok=100, fail=10, legs_found=300, skipped=200)
     assert health.problem(ok=100, fail=200, legs_found=300, skipped=10).startswith("조회 310건 중 200건 실패")
     assert health.problem(ok=200, fail=10, legs_found=300, skipped=80) is None  # 절반 넘게 봤으면 쓴다
+
+
+def test_sweep_reports_progress():
+    lines = []
+    kiwi.sweep([("ICN", "KIX")], trips(20), {}, 1000, ask=lambda *a: [], report=lines.append)
+    assert len(lines) == 10 and lines[-1].startswith("Kiwi.com 훑기 20/20묶음 (100%) | 실패 0개 | 후보 0개")

@@ -131,16 +131,19 @@ def settle(found: list[Found], choose, detail=offers, tries: int = CONFIRM) -> l
 
 
 def check(keys: list[str], jobs: dict, pax: dict, deadline: float, choose, ask=search, detail=offers,
-          max_fail: int = 3, failed: list | None = None, report=None, wait: float = RETRY_WAIT) -> tuple[dict, str]:
+          max_fail: int = 3, failed: list | None = None, report=None, wait: float = RETRY_WAIT,
+          progress=None) -> tuple[dict, str]:
     """{키: [RoundTrip]} 와 마지막 오류. 연달아 max_fail 번 실패하면 그만둔다.
 
     네이버가 가끔 500 오류를 내고 바로 다시 물으면 답하므로, 실패한 조회는 wait 초 뒤에 한 번 더 묻는다.
 
     choose((출발, 도착, 일정), 조합 목록) 은 조건에 맞는 최저가 조합(없으면 None)을 돌려준다. 광고 가격을 확인할 때 쓴다.
     failed 를 주면 조회에 실패한 키를 담는다 (부르는 쪽이 물어본 것으로 적어 뒤로 보낸다).
+    report(글) 는 조합마다, progress(글) 는 10% 마다 진행 상황을 알린다.
     """
     results, error, streak = {}, "", 0
-    for k in keys:
+    start, step, hits, fails = time.time(), max(1, len(keys) // 10), 0, 0
+    for n, k in enumerate(keys, 1):
         if streak >= max_fail or time.time() > deadline:
             break
         o, d, t = jobs[k]
@@ -153,15 +156,18 @@ def check(keys: list[str], jobs: dict, pax: dict, deadline: float, choose, ask=s
                 data = ask(o, d, t.depart.isoformat(), t.ret.isoformat(), pax)
             found = parse(data, o, d)
             results[k] = settle(found, lambda options: choose(jobs[k], options), detail)
-            streak = 0
+            streak, hits = 0, hits + bool(choose(jobs[k], results[k]))
             if report:
                 report(f"네이버 {k}: 조합 {len(found)}건 ({time.time() - t0:.0f}초)")
         except NaverError as e:
-            error, streak = str(e), streak + 1
+            error, streak, fails = str(e), streak + 1, fails + 1
             if failed is not None:
                 failed.append(k)
             if report:
                 report(f"네이버 {k}: 실패 — {error[:200]}")
+        if progress and (n % step == 0 or n == len(keys)):
+            progress(f"네이버 확인 {n}/{len(keys)}건 ({100 * n // len(keys)}%) | 예산 안 {hits}건 | 실패 {fails}건 | "
+                     f"{time.time() - start:.0f}초")
     return results, error
 
 

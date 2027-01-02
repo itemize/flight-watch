@@ -99,3 +99,11 @@ def test_failed_search_is_asked_once_more():
     results, error = naver.check(list(JOBS), JOBS, PAX, 1e12, choose, ask=ask, failed=failed, wait=0)
     assert (len(calls), error, failed) == (2, "", [])
     assert [r.total for r in results["ICN-KIX-2027-02-19-2027-02-21"]] == [900_000]
+
+
+def test_progress_is_reported_every_tenth():
+    jobs = {f"ICN-KIX-{i}": ("ICN", "KIX", TRIP) for i in range(20)}
+    lines = []
+    naver.check(list(jobs), jobs, PAX, 1e12, choose, ask=lambda *a: answer(item(900_000)), progress=lines.append)
+    assert len(lines) == 10 and lines[0].startswith("네이버 확인 2/20건 (10%) | 예산 안 2건 | 실패 0건")
+    assert lines[-1].startswith("네이버 확인 20/20건 (100%) | 예산 안 20건")

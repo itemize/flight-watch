@@ -122,7 +122,7 @@ def main() -> int:
     # 1) Kiwi.com 으로 전체 노선×주말을 훑는다. 여기서 받은 항공편이 목록의 바탕이고, 후보 가격은 구글·AviaSeek·네이버 확인 순서에 쓴다
     kc = cfg.get("kiwi") or {}
     sw = kiwi.sweep(routes, trips, pax, cap=int(budget * float(kc.get("price_margin", 1.2))),
-                    deadline=t0 + float(kc.get("time_budget_min", 8)) * 60)
+                    deadline=t0 + float(kc.get("time_budget_min", 8)) * 60, report=log)
     prices = {k: round(price) for (o, d, dep, ret), price in sw.prices.items() if (k := f"{o}-{d}-{dep}-{ret}") in all_jobs}
     log(f"Kiwi.com 훑기 ({time.time() - t0:.0f}초, 호출 {sw.calls}번) | 묶음 {sw.total}개 중 실패 {sw.failed}개, 시간 부족 {sw.skipped}개 | 후보 {len(prices)}개")
     reason = health.problem(sw.total - sw.failed - sw.skipped, sw.failed, len(sw.options), skipped=sw.skipped)  # 훑기를 못 믿으면 이전 목록을 그대로 둔다
@@ -179,7 +179,7 @@ def main() -> int:
             keys = aviaseek.pick(prices, asked, int(nc.get("max_per_run", 20)))
             n_failed, n0 = [], time.time()
             n_results, n_error = naver.check(keys, all_jobs, pax, min(deadline, n0 + float(nc.get("time_budget_min", 8)) * 60),
-                                             lambda job, options: pick_best(*job, options), failed=n_failed)
+                                             lambda job, options: pick_best(*job, options), failed=n_failed, progress=log)
             log(f"네이버 {len(n_results)}/{len(keys)}건 성공 ({time.time() - n0:.0f}초)"
                 + (f" | 마지막 오류: {n_error[:200]}" if n_error else ""))
             stamp = now.isoformat(timespec="minutes")
