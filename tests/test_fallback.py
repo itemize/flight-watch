@@ -77,7 +77,7 @@ def test_google_is_retried_and_stops_when_blocked(monkeypatch):
         raise google.FetchError("거절")
     monkeypatch.setattr(google, "close", lambda: None)
     monkeypatch.setattr(google, "search_round_trip", blocked)
-    assert main.try_google(jobs, {}, 0, 9e12) == ({}, "거절") and len(calls) == 1  # 처음부터 안 되면 바로 그만둠
+    assert main.try_google(jobs, {}, 0, 9e12) == ({}, "거절") and len(calls) == main.PROBE
 
     calls.clear()
     ok_leg = lambda a, b, day: google.Leg(a, b, day, "09:00", "11:00", 120, "진에어", "LJ1", 400000)
@@ -125,3 +125,14 @@ def test_sweep_drops_open_jaw_and_shifted_dates():
     (options,) = sw.options.values()
     assert list(sw.options) == [("CJJ", "PVG", "2027-01-01", "2027-01-04")]
     assert {(r.back.origin, r.back.date) for r in options} == {("PVG", "2027-01-04")}
+
+
+def test_google_prices_from_pc_are_used_while_fresh():
+    from flightwatch import gcheck, google
+    from flightwatch.naver import RoundTrip
+    leg = lambda a, b, day: google.Leg(a, b, day, "09:00", "11:00", 120, "진에어", "LJ1", 0)
+    r = RoundTrip(leg("ICN", "KIX", "2027-02-19"), leg("KIX", "ICN", "2027-02-22"), 900000, source="google", url="https://www.google.com/x")
+    store = {"new": {"at": ago(3), "options": [gcheck.to_dict(r)]}, "old": {"at": ago(20), "options": [gcheck.to_dict(r)]},
+             "none": {"at": ago(1), "options": []}, "broken": {"at": ago(1)}}
+    seen = gcheck.fresh(store, NOW, 12)
+    assert seen == {"new": [r], "none": []}

@@ -67,6 +67,20 @@ Actions 탭 → **항공권 검색** → Run workflow. `budget`에 `3000000`처�
 `config.yaml`만 고치면 됩니다: 예산, 인원, 목적지, 일정(출발 요일·박 수·최소 출발 시각), 검색 종료일 등.
 훑기 범위와 재확인 간격은 `kiwi:` 항목에서 조절합니다. 네이버 조회가 안 되면(먼저 물어본 3건이 모두 실패) 훑으면서 받은 Kiwi.com 항공편으로 목록과 알림을 대신 만들고 "Kiwi 가격"이라고 표시합니다. 이때 AviaSeek(하루 50건 무료, 달러 가격을 환산)으로도 실행마다 9건씩 확인해 더 싼 쪽을 씁니다(`config.yaml`의 `aviaseek:`). 네이버가 다시 되면 저절로 돌아옵니다. Kiwi.com 훑기가 절반 넘게 실패하면 오래전에 본 조합부터 네이버로 45건씩 순환 조회합니다.
 
+## 구글 가격 확인 (집 PC)
+Actions 검색이 Kiwi.com 으로 추린 후보(`state/candidates.json`)를 PC 가 구글 왕복 검색으로 확인해 `state/google_deals.json` 에 올리면, 다음 Actions 검색이 12시간(`google.fresh_hours`) 안에 확인된 구글 가격을 Kiwi.com·AviaSeek 과 비교해 싼 쪽을 목록과 알림에 씁니다("구글 가격" 표시).
+```bash
+pip install -r requirements-pc.txt     # 한 번만. Chrome 이 설치돼 있어야 함
+python -m flightwatch.gcheck           # git pull → 확인 → commit → push
+python -m flightwatch.gcheck --no-push --limit 5   # 시험: 저장소에 올리지 않음
+```
+- 실행하면 Chrome 창이 떴다 닫힙니다. 조회의 절반쯤은 Google 이 거절해서 다시 묻기 때문에 왕복 한 건에 10~60초가 걸리고, 한 번에 30건·12분(`config.yaml`의 `google:`)까지만 확인합니다. 3건 연달아 실패하면 그만둡니다.
+- 자주·많이 돌릴수록 거절이 늘어납니다. 하루 몇 번 정도가 적당합니다.
+- 정해진 시각에 자동으로 돌리려면 Windows 작업 스케줄러에 등록합니다 (예: 매일 8시·14시·20시). 저장소 폴더에서 PowerShell 로:
+  ```powershell
+  schtasks /Create /TN "flight-watch 구글 가격" /SC DAILY /ST 08:00 /RI 360 /DU 12:01 /TR "cmd /c cd /d $PWD && .venv\Scripts\python -m flightwatch.gcheck"
+  ```
+
 ## 로컬 실행
 ```bash
 pip install -r requirements.txt
@@ -77,6 +91,6 @@ pytest
 
 ## 참고
 - 네이버 항공권 사이트가 쓰는 비공식 검색 API를 부르기 때문에 네이버 쪽이 바뀌거나 차단되면 실패할 수 있습니다 (`flightwatch/naver.py`만 고치면 됨). 조회가 절반 넘게 실패하거나 결과가 전부 비면 텔레그램으로 경고를 보냅니다(하루 한 번).
-- 구글 항공권(`flightwatch/google.py`)은 네이버 조회가 안 될 때 씁니다. 2026년 12월부터 Google 이 결과를 페이지에 넣어 보내지 않고 브라우저 확인을 거친 뒤 따로 받아 오게 바뀌어서, 실제 Chrome 을 띄워(Playwright, 서버에서는 `xvfb-run`) 왕복 검색 페이지를 열고 결과를 읽습니다. 가는 편 목록을 받은 뒤 왕복 최저가가 예산 안인 가는 편 2개까지만 오는 편과 왕복 총액을 받아 옵니다. 조회가 느리고 절반쯤은 거절됐다가 다시 물어야 답해서, 실행마다 오래전에 확인한 후보부터 30건(`config.yaml`의 `google:`)까지만 확인하고 3번 연속 실패하면 그만둡니다. Kiwi.com·AviaSeek 보다 싸면 "구글 가격"으로 표시합니다. **GitHub Actions 에서는 Google 이 서버 접속을 매번 거절해서 구글 가격이 나오지 않습니다**(첫 조합만 물어보고 그만둠). 집 PC처럼 일반 인터넷 회선에서 실행할 때만 되고, 그때도 조회를 많이 하면 거절이 늘어납니다. PC에서 실행하면 Chrome 창이 떴다 닫힙니다(Chrome 설치 필요).
+- 구글 항공권(`flightwatch/google.py`)은 네이버 조회가 안 될 때 씁니다. 2026년 12월부터 Google 이 결과를 페이지에 넣어 보내지 않고 브라우저 확인을 거친 뒤 따로 받아 오게 바뀌어서, 실제 Chrome 을 띄워(Playwright) 왕복 검색 페이지를 열고 결과를 읽습니다. 가는 편 목록을 받은 뒤 왕복 최저가가 예산 안인 가는 편 2개까지만 오는 편과 왕복 총액을 받아 옵니다. **GitHub Actions 같은 서버에서는 Google 이 조회를 매번 거절해서, 구글 가격은 집 PC 에서만 확인할 수 있습니다** (아래 '구글 가격 확인' 참고).
 - 네이버 항공권은 2026-12-30부터 검색 API(`flight-api.naver.com`)가 프로그램이 보낸 요청에는 내용과 상관없이 500 오류만 돌려줍니다(브라우저의 사전 확인 요청까지 포함). 요청 형식 문제가 아니라 네이버가 자동 조회를 막은 것이라 고칠 수 있는 부분이 없고, 실행마다 3건씩 물어보다가 다시 답하면 저절로 네이버 가격으로 돌아옵니다.
 - 가격은 네이버 항공권에 나온 왕복 직항 운임으로, 성인 운임×2 + 어린이 운임입니다. 특정 카드 할인 운임은 빼고 계산합니다.

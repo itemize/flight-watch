@@ -66,8 +66,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           BUDGET: ${{ github.event.inputs.budget }}
-        # 구글 항공권은 창이 있는 Chrome 으로만 읽을 수 있어서 가상 화면(xvfb)에서 실행
-        run: xvfb-run -a python -m flightwatch.main ${BUDGET:+--budget "$BUDGET"}
+        run: python -m flightwatch.main ${BUDGET:+--budget "$BUDGET"}
 
       - name: 알림 기록 저장
         if: always()

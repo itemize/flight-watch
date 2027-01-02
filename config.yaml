@@ -47,13 +47,13 @@ max_queries_per_run: 45  # 네이버는 GitHub Actions에서 실행 한 번에 5
                          # 오래전에 본 조합부터, 예산에 가까웠던 조합을 더 자주 조회 (flightwatch/schedule.py)
 
 # Kiwi.com 으로 전체 노선×주말을 먼저 훑고, 싼 후보만 네이버로 확인 (전체를 실행마다 한 번씩 봄)
-# 네이버가 안 될 때 쓰는 구글 항공권 왕복 검색 (실제 Chrome 으로 페이지를 열어 읽음)
-# 가는 편 목록을 받고, 왕복 최저가가 예산 안인 가는 편 2개까지만 오는 편을 받아 옴. 조합 하나에 10~40초가 걸려서
-# 실행마다 오래전에 확인한 후보부터 조금씩 확인
+# 네이버가 안 될 때 쓰는 구글 항공권 왕복 검색
+# GitHub Actions 에서는 Google 이 조회를 거절해서, 집 PC 가 확인해 올려 둔 가격을 쓴다 (python -m flightwatch.gcheck, README 참고)
 google:
   enabled: true
-  max_per_run: 30       # 실행마다 확인할 왕복 건수
-  time_budget_min: 12   # 구글 조회에 쓸 최대 시간(분)
+  fresh_hours: 12       # PC 가 확인한 지 이 시간 안의 구글 가격만 목록에 씀
+  max_per_run: 30       # PC 가 한 번에 확인할 왕복 건수 (확인한 지 오래된 후보부터)
+  time_budget_min: 12   # PC 가 한 번에 쓸 최대 시간(분)
 
 # 네이버가 안 될 때만 쓰는 AviaSeek (하루 50건 무료라 실행마다 조금씩)
 aviaseek:

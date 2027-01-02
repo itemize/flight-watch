@@ -14,21 +14,21 @@ import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import replace
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
 import yaml
 
-from . import aviaseek, google, health, kiwi, notify, schedule, site, state as st
+from . import aviaseek, gcheck, health, kiwi, notify, schedule, site, state as st
 from .dates import weekend_trips
 from .naver import RoundTrip, booking_url, search_round_trip
 from .match import best_round_trip, sort_deals
 
 ROOT = Path(__file__).resolve().parent.parent
 KST = timezone(timedelta(hours=9))
-PROBE = 3  # 네이버가 되는지 먼저 확인해 보는 건수
+PROBE = gcheck.PROBE  # 네이버가 되는지 먼저 확인해 보는 건수
+try_google = gcheck.try_google
 
 
 def log(*args):
@@ -73,40 +73,6 @@ def show_list(send: bool) -> int:
         for m in msgs:
             log("-" * 40 + "\n" + m)
     return 0
-
-
-def try_google(jobs, pax, delay, deadline, limit: int = 20, cap: int | None = None, max_dur: int | None = None) -> tuple[dict, str]:
-    """구글 항공권 왕복 검색. 연달아 PROBE 번 실패하면 막힌 것으로 보고 그만둔다.
-
-    cap(예산)을 넘는 가는 편은 오는 편을 받아 오지 않는다 (그 조합은 빈 목록).
-    """
-    results, error, streak = {}, "", 0
-    ok_out = (lambda leg: leg.duration <= max_dur) if max_dur else None
-    try:
-        for o, d, t in jobs[:limit]:
-            # 한 번도 답을 못 받았으면 첫 조합만 물어보고 그만둔다 (GitHub Actions 에서는 Google 이 늘 거절해서)
-            if streak >= (PROBE if results else 1) or time.time() > deadline:
-                break
-            try:
-                dep, ret = t.depart.isoformat(), t.ret.isoformat()
-                combos = google.search_round_trip(o, d, dep, ret, pax, cap=cap, ok_out=ok_out, delay=delay)
-                url = google.round_trip_url(o, d, dep, ret, pax)
-                # 왕복 운임이라 편도별 가격은 없다 (0 이면 화면에서 숨김)
-                results[(o, d, t)] = [RoundTrip(replace(a, price=0), replace(b, price=0), total, source="google", url=url)
-                                      for a, b, total in combos]
-                streak = 0
-            except google.EmptyResult as e:
-                # 항공편(또는 3인 좌석)이 없는 날. 조회 자체는 된 것이라 막힌 것으로 세지 않는다
-                results[(o, d, t)] = []
-                error, streak = str(e), 0
-            except google.Blocked as e:
-                error = str(e)  # 접속 위치 때문에 막힌 것이라 더 물어도 같다
-                break
-            except Exception as e:
-                error, streak = str(e), streak + 1
-    finally:
-        google.close()
-    return results, error
 
 
 def main() -> int:
@@ -185,6 +151,8 @@ def main() -> int:
             if k in all_jobs:
                 prices[k] = round(price)
         swept = sw.failed * 2 < sw.total  # 절반 넘게 실패하면 못 믿으므로 아래에서 네이버 순환 조회로 채움
+        if swept and not args.dry_run and not (args.origin or args.dest or args.limit_weekends):
+            schedule.save(Path(args.state).parent / "candidates.json", prices)  # PC 의 구글 확인(gcheck.py)이 읽음
         log(f"Kiwi.com 훑기 ({time.time() - t0:.0f}초, 호출 {sw.calls}번) | 묶음 {sw.total}개 중 실패 {sw.failed}개 | 후보 {len(prices)}개")
     # 2) 후보를 네이버로 확인. 남는 몫은 오래된 조합 순환 (훑기가 됐으면 조금만)
     picked = schedule.pick_candidates(prices, history, now, budget, limit, float(kc.get("recheck_hours", 6)))
@@ -239,24 +207,15 @@ def main() -> int:
         if not found:
             searched = set()  # 전부 0건이면 믿을 수 없는 답이므로 조회하지 않은 것으로 봄
         by_key = {}
-        # 구글도 매번 다시 시도한다. 되면 Kiwi.com 과 비교해 싼 쪽을 씀
-        # 실행마다 확인한 지 오래된 후보부터 (기록: state/google.json)
+        # 구글 가격은 집 PC 에서 확인해 올려 둔 것을 쓴다 (GitHub Actions 에서는 Google 이 조회를 거절함 → gcheck.py)
         gc = cfg.get("google") or {}
-        g_path = Path(args.state).parent / "google.json"
-        g_asked = {k: v for k, v in schedule.load(g_path).items() if k in all_jobs}
-        g_keys = aviaseek.pick(prices, g_asked, history, now, int(gc.get("max_per_run", 30)), site.KEEP_HOURS) if gc.get("enabled", True) else []
-        t1 = time.time()
-        g_results, g_error = try_google([all_jobs[k] for k in g_keys], pax, delay,
-                                        min(deadline, t1 + float(gc.get("time_budget_min", 12)) * 60), limit=len(g_keys),
-                                        cap=budget, max_dur=max_dur)
-        log(f"구글 {len(g_results)}/{len(g_keys)}건 성공 ({time.time() - t1:.0f}초)" + (f" | 마지막 오류: {g_error[:200]}" if g_error else ""))
-        for job, options in g_results.items():
-            g_asked[schedule.key(job[0], job[1], job[2].depart, job[2].ret)] = now.isoformat(timespec="minutes")
-            best = pick_best(*job, options, budget)
-            if best:
-                by_key[best.key] = best
-        if not args.dry_run:
-            schedule.save(g_path, g_asked)
+        g_seen = gcheck.fresh(schedule.load(Path(args.state).parent / "google_deals.json"), now, float(gc.get("fresh_hours", 12))) if gc.get("enabled", True) else {}
+        for k, options in g_seen.items():
+            if k in all_jobs:
+                best = pick_best(*all_jobs[k], options, budget)
+                if best:
+                    by_key[k] = best
+        log(f"구글(PC에서 확인한 가격) {len(g_seen)}건 중 조건 충족 {len(by_key)}건")
         ac = cfg.get("aviaseek") or {}
         if ac.get("enabled"):
             asked_path = Path(args.state).parent / "aviaseek.json"
