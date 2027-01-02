@@ -74,7 +74,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/ docs/
-          git diff --cached --quiet || (git commit -m "알림 기록 갱신" && git pull --rebase -q && git push)
+          # PC 의 구글 가격 확인(gcheck)이 그사이 목록을 고쳐 올렸으면 이번 검색의 목록을 남긴다 (-X theirs = 지금 올리는 커밋 쪽)
+          git diff --cached --quiet || (git commit -m "알림 기록 갱신" && git pull --rebase -X theirs -q && git push)
 
       # 웹페이지 (Settings → Pages → Source: GitHub Actions 설정 필요)
       - uses: actions/upload-pages-artifact@v3

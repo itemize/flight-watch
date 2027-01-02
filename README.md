@@ -68,10 +68,11 @@ Actions 탭 → **항공권 검색** → Run workflow. `budget`에 `3000000`처�
 AviaSeek(하루 50건 무료, 달러 가격을 환산)은 실행마다 9건씩, Kiwi.com 가격이 예산의 1.2배 이하인 후보를 물어본 지 오래된 순서로 확인합니다(`config.yaml`의 `aviaseek:`, `kiwi.price_margin`). 구글 가격은 집 PC 가 확인해 올린 것을 씁니다(아래).
 
 ## 구글 가격 확인 (집 PC)
-Actions 검색이 Kiwi.com 으로 추린 후보(`state/candidates.json`)를 PC 가 구글 왕복 검색으로 확인해 `state/google_deals.json` 에 올리면, 다음 Actions 검색이 12시간(`google.fresh_hours`) 안에 확인된 구글 가격을 Kiwi.com·AviaSeek 과 비교해 싼 쪽을 목록과 알림에 씁니다("구글 가격" 표시).
+Actions 검색이 Kiwi.com 으로 추린 후보(`state/candidates.json`)를 PC 가 구글 왕복 검색으로 확인해 `state/google_deals.json` 에 올립니다. 기존 목록보다 싸거나 새로 찾은 조합은 이때 웹페이지 목록에도 바로 넣어 올려서 1~2분 뒤 웹페이지에 보입니다("구글 가격" 표시). 텔레그램 알림은 다음 Actions 검색(최대 1시간 뒤)이 보내고, 그 검색은 12시간(`google.fresh_hours`) 안에 확인된 구글 가격을 Kiwi.com·AviaSeek 과 비교해 싼 쪽을 씁니다. 어느 브랜치에서 돌리든 `main` 에서 받고 `main` 에 올립니다.
 ```bash
 pip install -r requirements-pc.txt     # 한 번만. Chrome 이 설치돼 있어야 함
 python -m flightwatch.gcheck           # git pull → 확인 → commit → push
+python -m flightwatch.gcheck --method fast-flights --limit 200   # Chrome 없이 전체 후보 (2~3분)
 python -m flightwatch.gcheck --no-push --limit 5   # 시험: 저장소에 올리지 않음
 ```
 - 실행하면 Chrome 창이 떴다 닫힙니다. 조회의 절반쯤은 Google 이 거절해서 다시 묻기 때문에 왕복 한 건에 10~60초가 걸리고, 한 번에 30건·12분(`config.yaml`의 `google:`)까지만 확인합니다. 3건 연달아 실패하면 그만둡니다.

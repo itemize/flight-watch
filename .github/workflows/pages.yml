@@ -1,10 +1,11 @@
 name: 웹페이지 배포
 
-# 화면(docs/, 데이터 제외)을 고치면 검색을 기다리지 않고 바로 배포. 항공권 데이터는 마지막 검색 결과를 그대로 씀
+# docs/ 를 고쳐 올리면 검색을 기다리지 않고 바로 배포 (화면 수정, PC 가 올린 구글 가격).
+# Actions 검색이 올리는 커밋은 워크플로를 깨우지 않으므로, 검색 결과는 검색 워크플로가 직접 배포한다
 on:
   push:
     branches: [main]
-    paths: [docs/**, '!docs/data/**', .github/workflows/pages.yml]
+    paths: [docs/**, .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:

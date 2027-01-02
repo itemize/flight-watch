@@ -173,7 +173,8 @@ def main() -> int:
         for key_, options in sw.options.items():
             offer("-".join(key_), options)
         show, drop = site.blend(site.load_deals(), {k: d.total for k, d in by_key.items()},
-                                {"-".join(m) for m in sw.missed}, now)
+                                {"-".join(m) for m in sw.missed}, now,
+                                refreshed={k for k, d in by_key.items() if d.source == "google"})
         deals = sort_deals([by_key[k] for k in show])
         searched = drop | show
         log(f"조건 충족 {len(by_key)}건 중 {len(show)}건을 목록에 넣음 (나머지는 이전에 확인한 더 싼 가격을 유지)")

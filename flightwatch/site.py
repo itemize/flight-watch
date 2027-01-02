@@ -39,12 +39,14 @@ def recent(checked: str | None, now: datetime) -> bool:
     return bool(checked) and now - datetime.fromisoformat(checked) <= timedelta(hours=KEEP_HOURS)
 
 
-def blend(previous: list[dict], found: dict[str, int], missed: set[str], now: datetime) -> tuple[set, set]:
+def blend(previous: list[dict], found: dict[str, int], missed: set[str], now: datetime, refreshed: set[str] = frozenset()) -> tuple[set, set]:
     """이전 목록과 이번 결과(found: {키: 가격})를 어떻게 섞을지.
 
     - 이전 구글·AviaSeek 가격은 매번 다시 묻지 못하므로, 이번 가격보다 비싸지 않으면 그대로 둔다.
       확인한 지 오래됐으면(KEEP_HOURS) 이번 가격으로 바꾸되, 이번에 가격이 없으면 지우지 않고 남긴다 (웹페이지가 흐리게 표시).
     - 이전 Kiwi.com 가격은 이번에 답을 못 받은 것만 남긴다 (답을 받았는데 없으면 사라진 것이므로 뺀다).
+    - refreshed: 이번 결과가 구글 가격인 키. 이전 것도 구글 가격이면 이번 것으로 바꾼다
+      (PC 가 목록에 바로 넣은 가격을 검색이 다시 확인하면서 알림을 보낼 수 있게).
     돌려주는 값: (이번 결과 중 목록에 넣을 키, 이전 목록에서 뺄 키)
     """
     show, drop = set(found), set()
@@ -53,7 +55,8 @@ def blend(previous: list[dict], found: dict[str, int], missed: set[str], now: da
         if d.get("source") == "kiwi":
             keep = k in missed and k not in found
         else:
-            keep = k not in found or (recent(d.get("checked"), now) and found[k] >= d["total"])
+            keep = k not in found or (recent(d.get("checked"), now) and found[k] >= d["total"]
+                                      and not (d.get("source") == "google" and k in refreshed))
         if keep:
             show.discard(k)
         else:

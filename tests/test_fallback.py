@@ -161,3 +161,31 @@ def test_google_prices_from_pc_are_used_while_fresh():
     seen = gcheck.fresh(store, NOW, 12)
     from dataclasses import replace
     assert seen == {"new": [replace(r, at=ago(3))], "none": []}  # 확인한 시각이 따라온다
+
+
+def test_pc_puts_google_prices_on_the_page_and_next_search_reemits_them(tmp_path):
+    from datetime import date
+    from flightwatch import gcheck, google
+    from flightwatch.dates import Trip
+    from flightwatch.match import RoundTrip
+    trip = Trip("2박3일(금~일)", date(2027, 2, 19), date(2027, 2, 21), 0)
+    leg = lambda a, b, day, dep: google.Leg(a, b, day, dep, "11:00", 120, "진에어", "LJ1", 0)
+    rt = lambda dest, total: RoundTrip(leg("ICN", dest, "2027-02-19", "09:00"), leg(dest, "ICN", "2027-02-21", "20:00"), total, source="google", url="u")
+    cfg = {"budget_krw": 1000, "max_duration_minutes": 240, "same_airline": True, "min_stay_hours": 12,
+           "origins": {"ICN": {"name": "인천"}}, "airports": {"KIX": {"city": "오사카", "japan": True}}}
+    row = lambda dest, total, source: dict(prev(dest, total, source, ago(5))[0], depart="2027-02-19", ret="2027-02-21")
+    site._write("deals.json", {"updated": "x", "deals": [row("KIX", 900, "kiwi"), row("FUK", 700, "aviaseek"), row("TAO", 600, "google")]}, tmp_path)
+    results = {("ICN", "KIX", trip): [rt("KIX", 850)],    # 더 쌈 → 바꿈
+               ("ICN", "FUK", trip): [rt("FUK", 750)],    # 목록이 더 쌈 → 그대로
+               ("ICN", "TAO", trip): [rt("TAO", 650)],    # 이전 구글 가격 → 새 가격으로
+               ("ICN", "NRT", trip): [rt("NRT", 990)],    # 목록에 없던 조합 → 추가
+               ("ICN", "TPE", trip): [rt("TPE", 1200)],   # 예산 초과
+               ("ICN", "HKG", trip): []}
+    assert gcheck.apply_to_page(results, cfg, NOW, tmp_path) == 3
+    page = {d["dest"]: (d["total"], d["source"], d["checked"]) for d in site.load_deals(tmp_path)}
+    stamp = NOW.isoformat(timespec="minutes")
+    assert page == {"KIX": (850, "google", stamp), "FUK": (700, "aviaseek", ago(5)), "TAO": (650, "google", stamp), "NRT": (990, "google", stamp)}
+    # 다음 검색: 구글 가격이 이번 결과에도 있으면 이전 구글 가격을 그대로 두지 않고 다시 내보낸다 (알림 대상이 되도록)
+    k = "ICN-KIX-2027-02-19-2027-02-21"
+    assert site.blend(site.load_deals(tmp_path), {k: 850}, set(), NOW, refreshed={k}) == ({k}, {k})
+    assert site.blend(site.load_deals(tmp_path), {k: 950}, set(), NOW) == (set(), set())  # 구글 가격이 없어졌으면 이전 것 유지

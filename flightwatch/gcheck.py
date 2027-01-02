@@ -1,19 +1,23 @@
 """집 PC 에서 구글 항공권 가격을 확인해 저장소에 올린다.
 
 Google 은 GitHub Actions 같은 서버에서 온 조회를 거절해서, 구글 가격은 일반 인터넷 회선의 PC 에서만 읽을 수 있다.
-그래서 PC 가 (작업 스케줄러 등으로) 이 모듈을 돌려 가격을 state/google_deals.json 에 올려 두면,
-1시간마다 도는 Actions 검색(main.py)이 그 가격을 목록과 알림에 쓴다.
+그래서 PC 가 (작업 스케줄러 등으로) 이 모듈을 돌려 가격을 state/google_deals.json 에 올린다.
+웹페이지 목록(docs/data/deals.json)에는 이때 바로 넣어 올리고, 텔레그램 알림은 1시간마다 도는 Actions 검색(main.py)이
+그 가격을 다시 읽으면서 보낸다.
 
-  python -m flightwatch.gcheck              # 확인 + 저장소에 올리기 (git pull → 확인 → commit → push)
+  python -m flightwatch.gcheck              # 확인 + 저장소(main)에 올리기 (git pull → 확인 → commit → push)
   python -m flightwatch.gcheck --no-push    # 확인만 하고 파일만 고침
   python -m flightwatch.gcheck --limit 5 --no-push
   python -m flightwatch.gcheck --method fast-flights --limit 200 --minutes 40   # Chrome 없이 전체 후보를 한 번에
 
 - 무엇을 확인할지: Actions 검색이 Kiwi.com 으로 추린 후보(state/candidates.json) 중 확인한 지 오래된 것부터
 - 기록: state/google.json (언제 물어봤는지), state/google_deals.json (받은 왕복 조합). 이 두 파일은 PC 만 고친다
+- docs/data/deals.json 은 Actions 검색도 고친다. 그쪽이 먼저 올렸으면 받아서 다시 넣고, 겹치면 Actions 쪽 목록이 남는다
+  (그때 빠진 구글 가격은 다음 Actions 검색이 state/google_deals.json 에서 다시 넣는다)
 """
 
 import argparse
+import json
 import subprocess
 import sys
 import threading
@@ -25,14 +29,16 @@ from pathlib import Path
 
 import yaml
 
-from . import aviaseek, google, schedule
+from . import aviaseek, google, schedule, site
 from .dates import weekend_trips
-from .match import RoundTrip
+from .match import RoundTrip, best_round_trip
 
 ROOT = Path(__file__).resolve().parent.parent
 KST = timezone(timedelta(hours=9))
 PROBE = 3  # 연달아 이만큼 실패하면 막힌 것으로 보고 그만둠
 KEEP = 3   # 조합마다 남겨 둘 왕복 조합 수 (싼 순)
+BRANCH = "main"  # Actions 검색과 웹페이지가 읽는 브랜치. 어느 브랜치에서 돌리든 여기서 받고 여기에 올린다
+FILES = ["state/google.json", "state/google_deals.json", "docs/data/deals.json"]  # PC 가 고쳐 올리는 파일
 
 
 def try_google(jobs, pax, delay, deadline, limit: int = 20, cap: int | None = None, max_dur: int | None = None,
@@ -121,6 +127,52 @@ def git(*args: str) -> bool:
     return r.returncode == 0
 
 
+def apply_to_page(results: dict, cfg: dict, now: datetime, data_dir: Path = site.DATA_DIR) -> int:
+    """이번에 확인한 구글 가격을 웹페이지 목록(docs/data/deals.json)에 바로 넣고, 넣은 건수를 돌려준다.
+
+    Actions 검색과 같은 조건으로 고른 조합만, 목록에 없거나 목록의 가격보다 쌀 때 넣는다 (이전 구글 가격은 새 가격으로 바꿈).
+    텔레그램 알림은 보내지 않는다. 다음 Actions 검색이 이 가격을 다시 확인하면서 보낸다.
+    """
+    path = data_dir / "deals.json"
+    if not path.exists():
+        return 0
+    data = json.loads(path.read_text(encoding="utf-8"))
+    by_id = {site.deal_id(d): d for d in data["deals"]}
+    airports, stamp, n = cfg["airports"], now.isoformat(timespec="minutes"), 0
+    for (o, d, t), options in results.items():
+        best = best_round_trip(t, o, d, [replace(r, at=stamp) for r in options], int(cfg["budget_krw"]),
+                               int(cfg["max_duration_minutes"]), japan=bool(airports.get(d, {}).get("japan")),
+                               same_airline=bool(cfg.get("same_airline", False)), min_stay=float(cfg.get("min_stay_hours", 0)))
+        old = by_id.get(best.key) if best else None
+        if not best or (old and old.get("source") != "google" and old["total"] <= best.total):
+            continue
+        by_id[best.key] = site.deal_dict(best, cfg["origins"][o].get("name", o), airports.get(d, {}).get("city", d),
+                                         best.url, bool(old and old.get("new")))
+        n += 1
+    if n:
+        data["deals"] = list(by_id.values())
+        site._write("deals.json", data, data_dir)
+    return n
+
+
+def publish(write) -> bool:
+    """최신 저장소 위에 write() 로 파일을 고쳐 올린다. Actions 가 그사이 먼저 올렸으면 받아서 다시 고친다."""
+    for _ in range(3):
+        if not git("pull", "--rebase", "--autostash", "-q", "origin", BRANCH):
+            return False
+        write()
+        git("add", *FILES)
+        if not subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode:
+            return True  # 바뀐 것이 없음
+        if not git("commit", "-q", "-m", "구글 가격 갱신"):
+            return False
+        if git("push", "-q", "origin", f"HEAD:{BRANCH}"):
+            return True
+        git("reset", "-q", "--mixed", "HEAD~1")  # 방금 커밋만 되돌리고, 우리가 고친 세 파일을 받은 상태로 돌려 다시 시도
+        git("checkout", "--", *FILES)
+    return False
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=str(ROOT / "config.yaml"))
@@ -132,7 +184,7 @@ def main() -> int:
     ap.add_argument("--no-push", action="store_true", help="저장소에 올리지 않음 (git 을 건드리지 않음)")
     args = ap.parse_args()
     push = not args.no_push
-    if push and not git("pull", "--rebase", "--autostash", "-q"):
+    if push and not git("pull", "--rebase", "--autostash", "-q", "origin", BRANCH):
         return 1
 
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
@@ -150,31 +202,35 @@ def main() -> int:
         print("후보 없음 (state/candidates.json 은 Actions 검색이 만든다)", flush=True)
         return 0
     asked = {k: v for k, v in schedule.load(state / "google.json").items() if k in jobs}
-    store = {k: v for k, v in schedule.load(state / "google_deals.json").items() if k in jobs}
     keys = aviaseek.pick(prices, asked, args.limit or int(gc.get("max_per_run", 30)))
     t0 = time.time()
     results, error = try_google([jobs[k] for k in keys], pax, float(cfg.get("request_delay_sec", 1.0)),
                                 t0 + float(args.minutes or gc.get("time_budget_min", 12)) * 60, limit=len(keys),
                                 cap=budget, max_dur=int(cfg["max_duration_minutes"]),
                                 workers=args.workers or int(gc.get("workers", 3)))
-    stamp = now.isoformat(timespec="minutes")
-    for (o, d, t), options in results.items():
-        k = schedule.key(o, d, t.depart, t.ret)
-        asked[k] = stamp
-        store[k] = {"at": stamp, "options": [to_dict(r) for r in sorted(options, key=lambda r: r.total)[:KEEP]]}
     found = sum(1 for o in results.values() if o)
     print(f"구글 {len(results)}/{len(keys)}건 확인 ({time.time() - t0:.0f}초) | 예산 안 {found}건"
           + (f" | 마지막 오류: {error[:200]}" if error else ""), flush=True)
     if not results:
         return 1
-    schedule.save(state / "google.json", asked)
-    schedule.save(state / "google_deals.json", store)
-    if push:
-        git("add", "state/google.json", "state/google_deals.json")
-        if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode:
-            if not (git("commit", "-q", "-m", "구글 가격 갱신") and git("pull", "--rebase", "--autostash", "-q") and git("push", "-q")):
-                return 1
-    return 0
+
+    def write():  # 저장소를 새로 받은 뒤에 다시 불릴 수 있어서, 파일은 그때마다 새로 읽는다
+        stamp = now.isoformat(timespec="minutes")
+        asked = {k: v for k, v in schedule.load(state / "google.json").items() if k in jobs}
+        store = {k: v for k, v in schedule.load(state / "google_deals.json").items() if k in jobs}
+        for (o, d, t), options in results.items():
+            k = schedule.key(o, d, t.depart, t.ret)
+            asked[k] = stamp
+            store[k] = {"at": stamp, "options": [to_dict(r) for r in sorted(options, key=lambda r: r.total)[:KEEP]]}
+        schedule.save(state / "google.json", asked)
+        schedule.save(state / "google_deals.json", store)
+        if gc.get("enabled", True):
+            print(f"웹페이지 목록에 {apply_to_page(results, cfg, now)}건 반영", flush=True)
+
+    if not push:
+        write()
+        return 0
+    return 0 if publish(write) else 1
 
 
 if __name__ == "__main__":
